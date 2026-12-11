@@ -683,6 +683,49 @@
       color: var(--primary);
     }
 
+
+    /* Pronunciation */
+    .pron-main-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: #F8F6FF;
+      border: 1px solid #D0BFFF;
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      margin-bottom: 10px;
+    }
+    .pron-jp {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--text);
+    }
+    .pron-jp strong {
+      color: #6741D9;
+      text-decoration: underline;
+      text-decoration-color: #B197FC;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 2px;
+    }
+    .pron-guide {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #5F3DC4;
+      background: #F3F0FF;
+      border: 1px solid #D0BFFF;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .pron-tip {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin: 0 0 12px;
+    }
+
     /* Before/After */
     .card-meta-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .tag-pill {
@@ -1045,7 +1088,7 @@
           </div>
           <div>
             <p class="bookmark-banner-title">즐겨찾기 모아보기</p>
-            <p class="bookmark-banner-sub">별표 친 단어·문법·패턴만 날짜 상관없이 복습해요</p>
+            <p class="bookmark-banner-sub">별표 친 단어·발음·문법·패턴만 날짜 상관없이 복습해요</p>
           </div>
         </div>
         <span id="homeBookmarkCount" class="bookmark-banner-count">0개 →</span>
@@ -1096,6 +1139,7 @@
         <nav class="tabs-scroll" role="tablist" aria-label="학습 섹션">
           <button type="button" class="tab-btn active" data-tab="summary" role="tab" aria-selected="true">핵심 요약</button>
           <button type="button" class="tab-btn" data-tab="vocab" role="tab" aria-selected="false">새 단어 (14)</button>
+          <button type="button" class="tab-btn" data-tab="pronunciation" role="tab" aria-selected="false">발음 연습 (6)</button>
           <button type="button" class="tab-btn" data-tab="grammar" role="tab" aria-selected="false">문법 교정 (12)</button>
           <button type="button" class="tab-btn" data-tab="patterns" role="tab" aria-selected="false">반복 패턴 (4)</button>
           <button type="button" class="tab-btn" data-tab="quiz" role="tab" aria-selected="false">5분 퀴즈 (6)</button>
@@ -1143,6 +1187,10 @@
             <span id="quickNavVocab" class="quick-nav-count">14개 단어 · 음성지원</span>
             <span class="quick-nav-label">새 단어 복습 →</span>
           </button>
+          <button type="button" class="quick-nav-btn" data-jump="pronunciation">
+            <span id="quickNavPron" class="quick-nav-count">6개 포인트 · 장음·버벅임</span>
+            <span class="quick-nav-label">발음 연습 →</span>
+          </button>
           <button type="button" class="quick-nav-btn" data-jump="grammar">
             <span id="quickNavGrammar" class="quick-nav-count">12개 문장 · Before/After</span>
             <span class="quick-nav-label">문법 교정 →</span>
@@ -1151,9 +1199,9 @@
             <span id="quickNavPatterns" class="quick-nav-count">4가지 습관 · 비상문장</span>
             <span class="quick-nav-label">반복 패턴 →</span>
           </button>
-          <button type="button" class="quick-nav-btn" data-jump="quiz">
+          <button type="button" class="quick-nav-btn" data-jump="quiz" style="grid-column: 1 / -1; background: var(--primary-soft); border-color: var(--primary-border);">
             <span id="quickNavQuiz" class="quick-nav-count">6문항 · 말하기 테스트</span>
-            <span class="quick-nav-label">5분 퀴즈 →</span>
+            <span class="quick-nav-label">5분 퀴즈 (작문·말하기) →</span>
           </button>
         </div>
 
@@ -1176,6 +1224,18 @@
           </div>
         </div>
         <div id="vocabList"></div>
+      </section>
+
+      <!-- 2.5 PRONUNCIATION -->
+      <section id="panel-pronunciation" class="tab-panel" role="tabpanel">
+        <div class="section-intro">
+          <div>
+            <h2 class="section-heading">발음 집중 연습 (장음·탁음·버벅인 단어)</h2>
+            <p class="section-sub">수업 중 자주 막히거나 길이가 흔들린 단어·문장을 소리 내어 따라 해 보세요.</p>
+          </div>
+        </div>
+        <div id="pronFilters" class="filter-row"></div>
+        <div id="pronList"></div>
       </section>
 
       <!-- 3. GRAMMAR -->
@@ -1284,6 +1344,74 @@
             {
               "title": "한국식 '이번 역'과 일본식 '次の駅' 차이 알기",
               "desc": "곧 내릴 정류장을 말할 때 일본에서는 <strong class=\"jp\">今回</strong>가 아니라 <strong class=\"jp\">次（つぎ）止まります / 次の停留所</strong>라고 말해요."
+            }
+          ],
+          "pronunciation": [
+            {
+              "id": "1209_pr1",
+              "category": "탁음·청음",
+              "jpHtml": "<strong>バ</strong>ス<ruby>停<rt>てい</rt></ruby>",
+              "speakWord": "ばすてい",
+              "guide": "바스-테이 (× 파스테이)",
+              "tip": "수업 중 'パステイ'처럼 첫 음이 청음(パ)으로 들리는 경우가 많았어요. 입술을 울려 탁음 'バ(바)'를 분명히 내고, 끝의 'てい'도 또박또박 발음해 보세요.",
+              "exHtml": "<ruby>次<rt>つぎ</rt></ruby>の<strong>バス<ruby>停<rt>てい</rt></ruby></strong>で<ruby>降<rt>お</rt></ruby>りたいです。",
+              "speakEx": "次のバス停で降りたいです。",
+              "exKr": "다음 버스 정류장에서 내리고 싶어요."
+            },
+            {
+              "id": "1209_pr2",
+              "category": "장음 주의",
+              "jpHtml": "<ruby><strong>降</strong><rt>こう</rt></ruby><ruby>車<rt>しゃ</rt></ruby>ボタン",
+              "speakWord": "こうしゃボタン",
+              "guide": "코—샤 보탄 (장음 'こう' 2박)",
+              "tip": "'こう' 장음이 짧아지면 다른 단어로 뭉개지기 쉬워요. '코—'를 두 박자 길게 빼고 'しゃ(샤)'로 이어 주세요.",
+              "exHtml": "この<strong><ruby>降車<rt>こうしゃ</rt></ruby>ボタン</strong>を<ruby>押<rt>お</rt></ruby>してください。",
+              "speakEx": "この降車ボタンを押してください。",
+              "exKr": "이 하차 버튼을 눌러 주세요."
+            },
+            {
+              "id": "1209_pr3",
+              "category": "장음 주의",
+              "jpHtml": "<ruby>停<rt>てい</rt></ruby><ruby><strong>留</strong><rt>りゅう</rt></ruby><ruby>所<rt>じょ</rt></ruby>",
+              "speakWord": "ていりゅうじょ",
+              "guide": "테이-류—-죠 (장음 'りゅう' 주의)",
+              "tip": "선생님이 새로 알려준 단어예요. 가운데 'りゅう(류—)'를 길게 늘여서 '테이 / 류— / 죠' 세 덩어리로 끊어 연습하면 편해요.",
+              "exHtml": "<ruby>次<rt>つぎ</rt></ruby>の<strong><ruby>停留所<rt>ていりゅうじょ</rt></ruby></strong>で<ruby>止<rt>と</rt></ruby>まります。",
+              "speakEx": "次の停留所で止まります。",
+              "exKr": "다음 정류장에서 정차해요."
+            },
+            {
+              "id": "1209_pr4",
+              "category": "장음 주의",
+              "jpHtml": "<strong>カー</strong>ド",
+              "speakWord": "カード",
+              "guide": "카—도 (× 카도)",
+              "tip": "장음 'ー'가 짧아져서 '角(かど)'처럼 들리는 습관이 반복됐어요. '카·아·도' 세 박자로 생각하고 길게 발음해 보세요.",
+              "exHtml": "<ruby>降<rt>お</rt></ruby>りる<ruby>時<rt>とき</rt></ruby>にもう一度<strong>カード</strong>をタッチします。",
+              "speakEx": "降りる時にもう一度カードをタッチします。",
+              "exKr": "내릴 때 한 번 더 카드를 태그해요."
+            },
+            {
+              "id": "1209_pr5",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby>押<rt>お</rt></ruby>す / <ruby>降<rt>お</rt></ruby>ります",
+              "speakWord": "おす、おります",
+              "guide": "오스 / 오리마스 (첫 음 'お' 또박또박)",
+              "tip": "수업에서 '押し押したこと', 'おり、お、おります'처럼 동사 첫 음절에서 여러 번 버벅였어요. 짧고 가볍게 한 번에 이어 말하는 연습을 해 보세요.",
+              "exHtml": "ボタンを<strong><ruby>押<rt>お</rt></ruby>して</strong>、<ruby>前<rt>まえ</rt></ruby>のドアから<strong><ruby>降<rt>お</rt></ruby>ります</strong>。",
+              "speakEx": "ボタンを押して、前のドアから降ります。",
+              "exKr": "버튼을 누르고 앞문으로 내려요."
+            },
+            {
+              "id": "1209_pr6",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby>危<rt>あぶ</rt></ruby>なく<ruby>見<rt>み</rt></ruby>えます",
+              "speakWord": "あぶなくみえます",
+              "guide": "아부나쿠 미에마스",
+              "tip": "'危な、危ない、見えるです'로 끊기며 버벅였던 표현이에요. '아부나쿠'와 '미에마스'를 한 호흡으로 이어서 따라 읽어 보세요.",
+              "exHtml": "<ruby>人<rt>ひと</rt></ruby>がたくさんいて、ちょっと<strong><ruby>危<rt>あぶ</rt></ruby>なく<ruby>見<rt>み</rt></ruby>えます</strong>。",
+              "speakEx": "人がたくさんいて、ちょっと危なく見えます。",
+              "exKr": "사람이 많아서 조금 위험해 보여요."
             }
           ],
           "vocab": [
@@ -1635,6 +1763,74 @@
               "desc": "<strong class=\"jp\">両替機</strong>(환전기), <strong class=\"jp\">崩す</strong>(잔돈으로 깨다), <strong class=\"jp\">お釣り</strong>(거스름돈), <strong class=\"jp\">まとめて</strong>(한꺼번에)를 실제 상황에서 바로 꺼낼 수 있게 익혀요."
             }
           ],
+          "pronunciation": [
+            {
+              "id": "1207_pr1",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby><strong>両</strong><rt>りょう</rt></ruby><ruby>替<rt>が</rt></ruby>え / <ruby><strong>両</strong><rt>りょう</rt></ruby><ruby>替<rt>が</rt></ruby>え<ruby>機<rt>き</rt></ruby>",
+              "speakWord": "りょうがえ、りょうがえき",
+              "guide": "료—가에 / 료—가에키 (× 료가와에키)",
+              "tip": "수업에서 '両側駅(りょうがわえき)'나 '了解'처럼 여러 번 꼬였던 단어예요. 장음 '료—' 뒤에 '가에'를 또렷하게 붙여 보세요.",
+              "exHtml": "バスの<ruby>前<rt>まえ</rt></ruby>にある<strong><ruby>両替機<rt>りょうがえき</rt></ruby></strong>で<strong><ruby>両替<rt>りょうがえ</rt></ruby></strong>できます。",
+              "speakEx": "バスの前にある両替機で両替できます。",
+              "exKr": "버스 앞쪽에 있는 환전기에서 환전할 수 있어요."
+            },
+            {
+              "id": "1207_pr2",
+              "category": "탁음·청음",
+              "jpHtml": "<ruby>小<rt>こ</rt></ruby><ruby><strong>銭</strong><rt>ぜに</rt></ruby>",
+              "speakWord": "こぜに",
+              "guide": "코-제-니 (× 제니 / 고주니)",
+              "tip": "앞의 'こ(코)'가 약해지거나 탁음 'ぜ(제)'가 뭉개지기 쉬웠어요. '코·제·니' 세 글자를 같은 길이로 또박또박 끊어 발음해요.",
+              "exHtml": "<strong><ruby>小銭<rt>こぜに</rt></ruby></strong>がないので、<ruby>両替<rt>りょうがえ</rt></ruby>できますか？",
+              "speakEx": "小銭がないので、両替できますか？",
+              "exKr": "동전이 없는데 환전할 수 있나요?"
+            },
+            {
+              "id": "1207_pr3",
+              "category": "리듬·받침",
+              "jpHtml": "1000<ruby>円<rt>えん</rt></ruby><ruby>札<rt>さつ</rt></ruby>",
+              "speakWord": "せんえんさつ",
+              "guide": "센-엔-사츠 (× 세이넨사츠)",
+              "tip": "'せんえん'이 이어질 때 '青年(せいねん)'처럼 뭉개졌어요. '센 / 엔 / 사츠'로 받침 'ん'을 한 박자씩 살려 주면 아주 선명해져요.",
+              "exHtml": "<strong>1000<ruby>円札<rt>えんさつ</rt></ruby></strong>を100<ruby>円玉<rt>えんだま</rt></ruby>に<ruby>崩<rt>くず</rt></ruby>してください。",
+              "speakEx": "千円札を百円玉に崩してください。",
+              "exKr": "천 엔 지폐를 100엔 동전으로 바꿔 주세요."
+            },
+            {
+              "id": "1207_pr4",
+              "category": "발음 교정",
+              "jpHtml": "<ruby><strong>少</strong><rt>すく</rt></ruby>ない",
+              "speakWord": "すくない",
+              "guide": "스-쿠-나-이 (× 소라나이)",
+              "tip": "수업 중 '少ない金額'을 말할 때 발음이 뭉개져서 선생님이 되물었던 단어예요. 가운데 'く(쿠)'를 빠뜨리지 말고 4박자로 천천히 말해 보세요.",
+              "exHtml": "<strong><ruby>少<rt>すく</rt></ruby>ない</strong><ruby>金額<rt>きんがく</rt></ruby>でもカードが<ruby>使<rt>つか</rt></ruby>えます。",
+              "speakEx": "少ない金額でもカードが使えます。",
+              "exKr": "적은 금액이라도 카드를 쓸 수 있어요."
+            },
+            {
+              "id": "1207_pr5",
+              "category": "촉음 주의",
+              "jpHtml": "<ruby>切<rt>き</rt></ruby><strong>っ</strong><ruby>符<rt>ぷ</rt></ruby>",
+              "speakWord": "きっぷ",
+              "guide": "킵-뿌 (작은 'っ'에서 1박 쉬기)",
+              "tip": "작은 'っ' 없이 급하게 넘기면 다른 단어처럼 들려요. 'き' 다음에 입술을 다물고 한 박자 멈춘 뒤 'ぷ'를 터뜨려 주세요.",
+              "exHtml": "<ruby>機械<rt>きかい</rt></ruby>に<strong><ruby>切符<rt>きっぷ</rt></ruby></strong>を<ruby>入<rt>い</rt></ruby>れてください。",
+              "speakEx": "機械に切符を入れてください。",
+              "exKr": "기계에 표를 넣어 주세요."
+            },
+            {
+              "id": "1207_pr6",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby>崩<rt>くず</rt></ruby>す / まとめて",
+              "speakWord": "くずす、まとめて",
+              "guide": "쿠즈스 / 마토메테",
+              "tip": "처음 접해서 첫 음절이 흔들렸던 두 동사예요. '쿠즈스(탁음 ず)'와 '마토메테(청음 4박)'를 입에 익을 때까지 반복해 보세요.",
+              "exHtml": "お<ruby>札<rt>さつ</rt></ruby>を<strong><ruby>崩<rt>くず</rt></ruby>して</strong>、<ruby>小銭<rt>こぜに</rt></ruby>を<strong>まとめて</strong><ruby>入<rt>い</rt></ruby>れます。",
+              "speakEx": "お札を崩して、小銭をまとめて入れます。",
+              "exKr": "지폐를 잔돈으로 바꿔서 동전을 한꺼번에 넣어요."
+            }
+          ],
           "vocab": [
             {
               "id": "1207_v1",
@@ -1965,6 +2161,63 @@
             {
               "title": "목적어 조사 を와 자연스러운 회화 어휘 쓰기",
               "desc": "<strong class=\"jp\">猫が探す</strong>→<strong class=\"jp\">猫を探す</strong>, <strong class=\"jp\">ガソリン金額</strong>→<strong class=\"jp\">ガソリン代</strong>, <strong class=\"jp\">使用する</strong>→<strong class=\"jp\">使う</strong>로 자연스럽게 다듬어요."
+            }
+          ],
+          "pronunciation": [
+            {
+              "id": "1202_pr1",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby>少<rt>すこ</rt></ruby>し<strong>ずつ</strong>",
+              "speakWord": "すこしずつ",
+              "guide": "스코시-즈츠 (× 즈츠우 / 스코시마츠)",
+              "tip": "수업 중 여러 번 버벅이고 '頭痛(ずつう)'와 헷갈렸던 표현이에요. 뒤의 'ずつ'는 '즈(탁음) + 츠(청음)'로 짧게 끝나요.",
+              "exHtml": "バスが<ruby>進<rt>すす</rt></ruby>むと、<ruby>料金<rt>りょうきん</rt></ruby>が<strong><ruby>少<rt>すこ</rt></ruby>しずつ</strong><ruby>上<rt>あ</rt></ruby>がります。",
+              "speakEx": "バスが進むと、料金が少しずつ上がります。",
+              "exKr": "버스가 앞으로 갈수록 요금이 조금씩 올라가요."
+            },
+            {
+              "id": "1202_pr2",
+              "category": "탁음·청음",
+              "jpHtml": "<ruby>負<rt>ふ</rt></ruby><ruby><strong>担</strong><rt>たん</rt></ruby> vs <ruby>普<rt>ふ</rt></ruby><ruby><strong>段</strong><rt>だん</rt></ruby>",
+              "speakWord": "ふたん、ふだん",
+              "guide": "후탄(부담·청음) vs 후단(평소·탁음)",
+              "tip": "선생님이 '負担になりませんか?'라고 물었을 때 '普段(평소)'과 헷갈렸어요! 가운데 글자가 청음 'た(타)'면 부담, 탁음 'だ(다)'면 평소예요.",
+              "exHtml": "<ruby>普段<rt>ふだん</rt></ruby>の<ruby>交通費<rt>こうつうひ</rt></ruby>がちょっと<strong><ruby>負担<rt>ふたん</rt></ruby></strong>になります。",
+              "speakEx": "普段の交通費がちょっと負担になります。",
+              "exKr": "평소 교통비가 조금 부담이 돼요."
+            },
+            {
+              "id": "1202_pr3",
+              "category": "버벅인 문형",
+              "jpHtml": "<ruby>払<rt>はら</rt></ruby>わなければいけません",
+              "speakWord": "はらわなければいけません",
+              "guide": "하라와 / 나케레바 / 이케마센",
+              "tip": "길어서 '腹では払はなければ'처럼 혀가 꼬였던 문형이에요. 3덩어리로 리듬을 나눠 천천히 속도를 올려 보세요.",
+              "exHtml": "<ruby>自分<rt>じぶん</rt></ruby>で<strong><ruby>払<rt>はら</rt></ruby>わなければいけません</strong>。",
+              "speakEx": "自分で払わなければいけません。",
+              "exKr": "직접 내야 해요."
+            },
+            {
+              "id": "1202_pr4",
+              "category": "장음 주의",
+              "jpHtml": "<ruby>電<rt>でん</rt></ruby><ruby><strong>光</strong><rt>こう</rt></ruby><ruby>掲<rt>けい</rt></ruby><ruby>示<rt>じ</rt></ruby><ruby>板<rt>ばん</rt></ruby>",
+              "speakWord": "でんこうけいじばん",
+              "guide": "덴코— / 케이지 / 반",
+              "tip": "긴 복합어라 중간의 'けいじ(게이지)'가 빠지고 '電候版'처럼 짧아졌어요. '덴코—(장음)' + '케이지' + '반' 세 마디로 읽으면 쉬워요.",
+              "exHtml": "<ruby>運転席<rt>うんてんせき</rt></ruby>の<ruby>上<rt>うえ</rt></ruby>に<strong><ruby>電光掲示板<rt>でんこうけいじばん</rt></ruby></strong>があります。",
+              "speakEx": "運転席の上に電光掲示板があります。",
+              "exKr": "운전석 위에 전광판이 있어요."
+            },
+            {
+              "id": "1202_pr5",
+              "category": "장음 주의",
+              "jpHtml": "<ruby>運<rt>うん</rt></ruby><ruby>賃<rt>ちん</rt></ruby><ruby><strong>表</strong><rt>ひょう</rt></ruby> / <ruby>進<rt>すす</rt></ruby>む",
+              "speakWord": "うんちんひょう、すすむ",
+              "guide": "운친-효— / 스스무",
+              "tip": "'うんちん'의 받침 'ん'을 빼먹지 않도록 주의하고, 'ひょう(효—)' 장음을 끝까지 끌어요. 'すすむ'도 끝의 'む'까지 또박또박!",
+              "exHtml": "バスが<strong><ruby>進<rt>すす</rt></ruby>む</strong>と、<strong><ruby>運賃表<rt>うんちんひょう</rt></ruby></strong>の<ruby>金額<rt>きんがく</rt></ruby>が<ruby>変<rt>か</rt></ruby>わります。",
+              "speakEx": "バスが進むと、運賃表の金額が変わります。",
+              "exKr": "버스가 앞으로 가면 운임표의 금액이 바뀌어요."
             }
           ],
           "vocab": [
@@ -2324,6 +2577,74 @@
             {
               title: '단어가 막힐 때 일본어로 되묻기',
               desc: '한국어가 바로 나오기 전에 <strong class="jp">「○○」は日本語で何と言いますか？</strong>를 먼저 꺼내는 습관을 들이면 대화가 끊기지 않아요.'
+            }
+          ],
+          "pronunciation": [
+            {
+              "id": "1130_pr1",
+              "category": "탁음·청음",
+              "jpHtml": "<ruby><strong>時</strong><rt>と</rt></ruby><ruby><strong>々</strong><rt>きどき</rt></ruby>",
+              "speakWord": "ときどき",
+              "guide": "토키도키 (× 도키도키)",
+              "tip": "여러 수업에 걸쳐 'ドキドキ(두근두근)'처럼 첫 음까지 탁음으로 발음하는 습관이 나왔어요. 첫 글자는 청음 'と(토)', 셋째 글자만 탁음 'ど(도)'예요!",
+              "exHtml": "<ruby>運転手<rt>うんてんしゅ</rt></ruby>さんが<strong><ruby>時々<rt>ときどき</rt></ruby></strong>そのまま<ruby>乗<rt>の</rt></ruby>せてくれます。",
+              "speakEx": "運転手さんが時々そのまま乗せてくれます。",
+              "exKr": "기사님이 가끔 그냥 태워 주시기도 해요."
+            },
+            {
+              "id": "1130_pr2",
+              "category": "탁음·청음",
+              "jpHtml": "<strong>バ</strong>ス / <strong>カ</strong>ード",
+              "speakWord": "バス、カード",
+              "guide": "바스 (× 파스) / 카—도 (× 카도)",
+              "tip": "수업 중 가장 자주 나온 두 단어예요. 'バス'는 첫 음 탁음 'バ(바)'를 분명히, 'カード'는 장음 'ー'를 길게 늘여 3박자로 발음해요.",
+              "exHtml": "<strong>バス</strong>に<ruby>乗<rt>の</rt></ruby>る<ruby>時<rt>とき</rt></ruby>、IC<strong>カード</strong>をかざします。",
+              "speakEx": "バスに乗る時、ICカードをかざします。",
+              "exKr": "버스를 탈 때 IC카드를 가까이 대요."
+            },
+            {
+              "id": "1130_pr3",
+              "category": "장음 주의",
+              "jpHtml": "<ruby><strong>料</strong><rt>りょう</rt></ruby><ruby>金<rt>きん</rt></ruby><ruby><strong>表</strong><rt>ひょう</rt></ruby>",
+              "speakWord": "りょうきんひょう",
+              "guide": "료—킨-효— (앞뒤 모두 장음!)",
+              "tip": "'りょう'와 'ひょう' 두 군데 모두 장음이에요. 길이를 줄이지 않고 '료— / 킨 / 효—' 리듬으로 읽으면 훨씬 자연스러워요.",
+              "exHtml": "バスの<ruby>前<rt>まえ</rt></ruby>に<strong><ruby>料金表<rt>りょうきんひょう</rt></ruby></strong>がありました。",
+              "speakEx": "バスの前に料金表がありました。",
+              "exKr": "버스 앞쪽에 요금표가 있었어요."
+            },
+            {
+              "id": "1130_pr4",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby>整<rt>せい</rt></ruby><ruby>理<rt>り</rt></ruby><ruby>券<rt>けん</rt></ruby>",
+              "speakWord": "せいりけん",
+              "guide": "세이-리-켄 (× 세이리케이)",
+              "tip": "대본 읽기에서 '整理系(せいりけい)'처럼 끝 받침 'ん'이 빠지곤 했어요. 마지막 'けん(켄)'의 받침을 딱 닫아 주세요.",
+              "exHtml": "<strong><ruby>整理券<rt>せいりけん</rt></ruby></strong>を<ruby>取<rt>と</rt></ruby>らないでカードをタッチしてください。",
+              "speakEx": "整理券を取らないでカードをタッチしてください。",
+              "exKr": "정리권을 뽑지 말고 카드를 태그해 주세요."
+            },
+            {
+              "id": "1130_pr5",
+              "category": "장음 주의",
+              "jpHtml": "<ruby>時間<rt>じかん</rt></ruby><ruby><strong>通</strong><rt>どお</rt></ruby>りに",
+              "speakWord": "じかんどおりに",
+              "guide": "지칸-도—리니 (장음 'どお' 2박)",
+              "tip": "'どおり'는 'お'가 두 번 이어지는 장음이에요. '도—리'로 길게 빼면서 한 덩어리로 말하면 원어민 느낌이 확 살아나요.",
+              "exHtml": "<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>渋滞<rt>じゅうたい</rt></ruby>がないので<strong><ruby>時間通<rt>じかんどお</rt></ruby>りに</strong><ruby>来<rt>き</rt></ruby>ます。",
+              "speakEx": "電車は渋滞がないので時間通りに来ます。",
+              "exKr": "전철은 차 막힘이 없어서 제시간에 와요."
+            },
+            {
+              "id": "1130_pr6",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby><strong>週</strong><rt>しゅう</rt></ruby><ruby>末<rt>まつ</rt></ruby> / <ruby><strong>交</strong><rt>こう</rt></ruby><ruby>代<rt>たい</rt></ruby><ruby>勤<rt>きん</rt></ruby><ruby>務<rt>む</rt></ruby>",
+              "speakWord": "しゅうまつ、こうたいきんむ",
+              "guide": "슈—마츠 / 코—타이킨무",
+              "tip": "'週前、週、週末'처럼 버벅였던 단어예요. 앞의 'しゅう(슈—)'와 'こう(코—)' 장음을 여유 있게 끌고 넘어가세요.",
+              "exHtml": "<strong><ruby>交代勤務<rt>こうたいきんむ</rt></ruby></strong>なので、<ruby>平日<rt>へいじつ</rt></ruby>も<strong><ruby>週末<rt>しゅうまつ</rt></ruby></strong>も<ruby>関係<rt>かんけい</rt></ruby>なく<ruby>働<rt>はたら</rt></ruby>きます。",
+              "speakEx": "交代勤務なので、平日も週末も関係なく働きます。",
+              "exKr": "교대근무라서 평일이든 주말이든 상관없이 일해요."
             }
           ],
           vocab: [
@@ -2753,6 +3074,74 @@
               "desc": "<strong class=\"jp\">京都駅に行く行きのバス</strong>→<strong class=\"jp\">京都駅行きのバス</strong>, <strong class=\"jp\">妻と私、2人で</strong>→<strong class=\"jp\">妻と2人で</strong>처럼 군더더기를 덜어내요."
             }
           ],
+          "pronunciation": [
+            {
+              "id": "1127_pr1",
+              "category": "장음 주의",
+              "jpHtml": "<ruby>妻<rt>つま</rt></ruby> vs <strong>コー</strong><strong>ヒー</strong>",
+              "speakWord": "つま、コーヒー",
+              "guide": "츠마(짧게! × 츠—마) vs 코—히—(길게! × 코이)",
+              "tip": "'妻'는 'ツーマ'처럼 길어졌고, 반대로 'コーヒー'는 '濃い(코이)'처럼 장음 두 개가 다 짧아졌어요. 짧은 음과 긴 음의 대비를 의식해 보세요!",
+              "exHtml": "<ruby>朝<rt>あさ</rt></ruby>、<strong><ruby>妻<rt>つま</rt></ruby></strong>と2<ruby>人<rt>ふたり</rt></ruby>でドリップ<strong>コーヒー</strong>を<ruby>飲<rt>の</rt></ruby>みます。",
+              "speakEx": "朝、妻と二人でドリップコーヒーを飲みます。",
+              "exKr": "아침에 아내와 둘이서 드립 커피를 마셔요."
+            },
+            {
+              "id": "1127_pr2",
+              "category": "탁음·청음",
+              "jpHtml": "<ruby><strong>時</strong><rt>と</rt></ruby><ruby><strong>々</strong><rt>きどき</rt></ruby>",
+              "speakWord": "ときどき",
+              "guide": "토키도키 (× 도키도키)",
+              "tip": "이 수업에서도 'ドキドキ聞きます', 'ドッキドキ'로 첫 음이 탁음으로 나왔어요. 'と'는 맑은 청음(토), 'ど'만 탁음(도)!",
+              "exHtml": "<ruby>日本<rt>にほん</rt></ruby>の<ruby>音楽<rt>おんがく</rt></ruby>も<strong><ruby>時々<rt>ときどき</rt></ruby></strong><ruby>聞<rt>き</rt></ruby>きます。",
+              "speakEx": "日本の音楽も時々聞きます。",
+              "exKr": "일본 음악도 가끔 들어요."
+            },
+            {
+              "id": "1127_pr3",
+              "category": "장음·탁음",
+              "jpHtml": "<ruby><strong>時</strong><rt>じ</rt></ruby><ruby>刻<rt>こく</rt></ruby><ruby><strong>表</strong><rt>ひょう</rt></ruby>",
+              "speakWord": "じこくひょう",
+              "guide": "지-코-쿠-효— (× 치코쿠효)",
+              "tip": "'自国表 / 遅刻表'처럼 앞 탁음 'じ'가 흔들리거나 중간 'く'가 뭉개졌어요. '지 / 코쿠 / 효—'로 또렷하게 읽어 보세요.",
+              "exHtml": "バス<ruby>停<rt>てい</rt></ruby>の<strong><ruby>時刻表<rt>じこくひょう</rt></ruby></strong>を<ruby>見<rt>み</rt></ruby>てください。",
+              "speakEx": "バス停の時刻表を見てください。",
+              "exKr": "버스 정류장의 시간표를 봐 주세요."
+            },
+            {
+              "id": "1127_pr4",
+              "category": "발음 교정",
+              "jpHtml": "<ruby><strong>使</strong><rt>つか</rt></ruby>います",
+              "speakWord": "つかいます",
+              "guide": "츠카이마스 (× 치카이마스)",
+              "tip": "수업 중 '誓います(ちかいます)'처럼 'つ'가 'ち'에 가깝게 들렸어요. 혀끝을 윗니 뒤에 살짝 대며 '츠(つ)' 소리를 또렷이 내 보세요.",
+              "exHtml": "<ruby>電車<rt>でんしゃ</rt></ruby>と<ruby>地下鉄<rt>ちかてつ</rt></ruby>をよく<strong><ruby>使<rt>つか</rt></ruby>います</strong>。",
+              "speakEx": "電車と地下鉄をよく使います。",
+              "exKr": "전철과 지하철을 자주 이용해요."
+            },
+            {
+              "id": "1127_pr5",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby>土<rt>ど</rt></ruby><ruby>日<rt>にち</rt></ruby><ruby><strong>祝</strong><rt>しゅく</rt></ruby> / <ruby><strong>祝</strong><rt>しゅく</rt></ruby><ruby>日<rt>じつ</rt></ruby>",
+              "speakWord": "どにちしゅく、しゅくじつ",
+              "guide": "도니치슈쿠 / 슈쿠지츠 (× 쇼쿠지)",
+              "tip": "요음 'しゅ(슈)'가 'しょ(쇼)'로 흔들리기 쉬운 단어예요. 입술을 살짝 오므려 '슈쿠'를 분명히 발음해 보세요.",
+              "exHtml": "<ruby>平日<rt>へいじつ</rt></ruby>と<strong><ruby>土日祝<rt>どにちしゅく</rt></ruby></strong>で<ruby>時間<rt>じかん</rt></ruby>が<ruby>変<rt>か</rt></ruby>わります。",
+              "speakEx": "平日と土日祝で時間が変わります。",
+              "exKr": "평일과 토·일·공휴일에 시간이 바뀌어요."
+            },
+            {
+              "id": "1127_pr6",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby><strong>聞</strong><rt>き</rt></ruby>きます",
+              "speakWord": "ききます",
+              "guide": "키-키-마스 (× 키마스)",
+              "tip": "'音楽をきます'처럼 'き'를 한 번만 말해서 '옵니다(来ます)'처럼 들렸어요. '키키마스'로 'き'를 꼭 두 번 또박또박 발음해요!",
+              "exHtml": "バスを<ruby>待<rt>ま</rt></ruby>つ<ruby>時<rt>とき</rt></ruby>は<ruby>音楽<rt>おんがく</rt></ruby>を<strong><ruby>聞<rt>き</rt></ruby>きます</strong>。",
+              "speakEx": "バスを待つ時は音楽を聞きます。",
+              "exKr": "버스를 기다릴 때는 음악을 들어요."
+            }
+          ],
           "vocab": [
             {
               "id": "1127_v1",
@@ -3103,6 +3492,63 @@
             {
               "title": "유통기한·보관법·음식 핵심 표현 입에 붙이기",
               "desc": "<strong class=\"jp\">未開封</strong>, <strong class=\"jp\">期限が切れる</strong>, <strong class=\"jp\">匂いを嗅ぐ</strong>, <strong class=\"jp\">〜ことにした</strong>(~하기로 했다)를 바로 써먹을 수 있게 정리해요."
+            }
+          ],
+          "pronunciation": [
+            {
+              "id": "1116_pr1",
+              "category": "탁음·청음",
+              "jpHtml": "<ruby><strong>開</strong><rt>あ</rt></ruby>けたら (vs <ruby>上<rt>あ</rt></ruby>げたら)",
+              "speakWord": "あけたら",
+              "guide": "아케타라 (청음 'け'! × 아게타라)",
+              "tip": "지문 읽기에서 '開けたら'를 탁음 '上げたら(아게타라)'로 읽었어요. 뚜껑·포장을 '열면'은 반드시 맑은 청음 'け(케)'예요!",
+              "exHtml": "<strong><ruby>開<rt>あ</rt></ruby>けたら</strong><ruby>早<rt>はや</rt></ruby>く<ruby>使<rt>つか</rt></ruby>いましょう。",
+              "speakEx": "開けたら早く使いましょう。",
+              "exKr": "개봉하면 빨리 사용합시다."
+            },
+            {
+              "id": "1116_pr2",
+              "category": "장음 주의",
+              "jpHtml": "<ruby>未<rt>み</rt></ruby><ruby>開<rt>かい</rt></ruby><ruby><strong>封</strong><rt>ふう</rt></ruby> / <ruby><strong>賞</strong><rt>しょう</rt></ruby><ruby>味<rt>み</rt></ruby><ruby>期<rt>き</rt></ruby><ruby>限<rt>げん</rt></ruby>",
+              "speakWord": "みかいふう、しょうみきげん",
+              "guide": "미카이후— / 쇼—미키겐",
+              "tip": "'未開放'나 '未風'으로 버벅였던 단어예요. 끝의 'ふう(후—)'와 앞의 'しょう(쇼—)' 장음을 2박자로 충분히 끌어 주세요.",
+              "exHtml": "<strong><ruby>未開封<rt>みかいふう</rt></ruby></strong>なら<ruby>長<rt>なが</rt></ruby>く<ruby>持<rt>も</rt></ruby>ちますが、<strong><ruby>賞味期限<rt>しょうみきげん</rt></ruby></strong>を<ruby>確認<rt>かくにん</rt></ruby>します。",
+              "speakEx": "未開封なら長く持ちますが、賞味期限を確認します。",
+              "exKr": "미개봉이라면 오래가지만 유통기한을 확인해요."
+            },
+            {
+              "id": "1116_pr3",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby>匂<rt>にお</rt></ruby>いを<ruby><strong>嗅</strong><rt>か</rt></ruby>いでみる",
+              "speakWord": "においをかいでみる",
+              "guide": "니오이오 카이데미루 (× 카레미루)",
+              "tip": "'嗅れみる / 嗅いれみる'로 여러 번 혀가 꼬였던 표현이에요. '嗅ぐ(카구)'의 て형은 '嗅いで(카이데)'! 탁음 'で'를 또렷하게 붙여 보세요.",
+              "exHtml": "<ruby>期限<rt>きげん</rt></ruby>が<ruby>切<rt>き</rt></ruby>れたら、まず<strong><ruby>匂<rt>にお</rt></ruby>いを<ruby>嗅<rt>か</rt></ruby>いでみます</strong>。",
+              "speakEx": "期限が切れたら、まず匂いを嗅いでみます。",
+              "exKr": "기한이 지나면 먼저 냄새를 맡아 봐요."
+            },
+            {
+              "id": "1116_pr4",
+              "category": "발음 교정",
+              "jpHtml": "<ruby><strong>作</strong><rt>つく</rt></ruby>ります vs <ruby><strong>使</strong><rt>つか</rt></ruby>います",
+              "speakWord": "つくります、つかいます",
+              "guide": "츠쿠리마스(만들다) vs 츠카이마스(쓰다)",
+              "tip": "가운데 모음이 'く(쿠)'냐 'か(카)'냐에 따라 뜻이 완전히 달라져요. 요리할 땐 입술을 모으며 '츠쿠리마스'!",
+              "exHtml": "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>家<rt>いえ</rt></ruby>でトマトパスタを<strong><ruby>作<rt>つく</rt></ruby>ります</strong>。",
+              "speakEx": "最近、家でトマトパスタを作ります。",
+              "exKr": "요즘 집에서 토마토 파스타를 만들어요."
+            },
+            {
+              "id": "1116_pr5",
+              "category": "버벅인 단어",
+              "jpHtml": "さ<strong>つ</strong>まいも / <ruby>焼<rt>や</rt></ruby>き<ruby>芋<rt>いも</rt></ruby>",
+              "speakWord": "さつまいも、やきいも",
+              "guide": "사-츠-마-이-모 / 야키이모",
+              "tip": "'さま、さ芋'처럼 가운데 'つ(츠)'가 빠지며 버벅였어요. '사츠마 / 이모' 두 덩어리로 나누면 훨씬 부드럽게 나와요.",
+              "exHtml": "<ruby>秋<rt>あき</rt></ruby>は<strong>さつまいも</strong>の<strong><ruby>焼<rt>や</rt></ruby>き<ruby>芋<rt>いも</rt></ruby></strong>が<ruby>好<rt>す</rt></ruby>きです。",
+              "speakEx": "秋はさつまいもの焼き芋が好きです。",
+              "exKr": "가을에는 고구마로 만든 군고구마를 좋아해요."
             }
           ],
           "vocab": [
@@ -3457,6 +3903,74 @@
               "desc": "<strong class=\"jp\">人気があるのお酒</strong>→<strong class=\"jp\">人気があるお酒</strong>로 중복 <strong class=\"jp\">の</strong>를 없애고, 친구에게 부탁받은 경험은 <strong class=\"jp\">友達に頼まれました</strong>로 말해요."
             }
           ],
+          "pronunciation": [
+            {
+              "id": "1113_pr1",
+              "category": "장음 주의",
+              "jpHtml": "<ruby>化<rt>け</rt></ruby><ruby><strong>粧</strong><rt>しょう</rt></ruby><ruby>水<rt>すい</rt></ruby> / <ruby><strong>数</strong><rt>すう</rt></ruby><ruby><strong>量</strong><rt>りょう</rt></ruby>",
+              "speakWord": "けしょうすい、すうりょう",
+              "guide": "케쇼—스이 / 스—료— (장음 2연속)",
+              "tip": "지문 읽기에서 '継承水', '数通数量'으로 여러 번 걸렸던 장음 단어예요. '쇼—', '스—', '료—'를 서두르지 말고 2박자씩 길게 발음해요.",
+              "exHtml": "この<strong><ruby>化粧水<rt>けしょうすい</rt></ruby></strong>は<strong><ruby>数量<rt>すうりょう</rt></ruby></strong>に<ruby>制限<rt>せいげん</rt></ruby>があります。",
+              "speakEx": "この化粧水は数量に制限があります。",
+              "exKr": "이 스킨(화장수)은 수량에 제한이 있어요."
+            },
+            {
+              "id": "1113_pr2",
+              "category": "장음 주의",
+              "jpHtml": "<ruby><strong>購</strong><rt>こう</rt></ruby><ruby><strong>入</strong><rt>にゅう</rt></ruby> / <ruby>制<rt>せい</rt></ruby><ruby>限<rt>げん</rt></ruby>",
+              "speakWord": "こうにゅう、せいげん",
+              "guide": "코—뉴— / 세이겐",
+              "tip": "'購入'은 앞뒤 모두 장음(코— / 뉴—)이라 짧게 끊으면 어색해져요. '制限'도 첫 음이 탁음 'ぜ'가 되지 않게 맑은 'せ(세)'로 시작하세요.",
+              "exHtml": "<ruby>人気商品<rt>にんきしょうひん</rt></ruby>のため<strong><ruby>購入<rt>こうにゅう</rt></ruby></strong>に<strong><ruby>制限<rt>せいげん</rt></ruby></strong>があります。",
+              "speakEx": "人気商品のため購入に制限があります。",
+              "exKr": "인기 상품이라 구입에 제한이 있어요."
+            },
+            {
+              "id": "1113_pr3",
+              "category": "연탁·리듬",
+              "jpHtml": "<ruby>何<rt>なん</rt></ruby><ruby><strong>本</strong><rt>ぼん</rt></ruby> (vs <ruby>何<rt>なん</rt></ruby><ruby>個<rt>こ</rt></ruby>)",
+              "speakWord": "なんぼん、なんこ",
+              "guide": "난-본 (× 난혼) / 난-코",
+              "tip": "받침 'なん' 뒤에서는 'ほん'이 탁음 'ぼん(본)'으로 바뀌어요! 1本(いっぽん), 2本(にほん), 3本(さんぼん), 何本(なんぼん) 리듬을 함께 익혀요.",
+              "exHtml": "このお<ruby>酒<rt>さけ</rt></ruby>は1<ruby>人<rt>ひとり</rt></ruby><strong><ruby>何本<rt>なんぼん</rt></ruby></strong>まで<ruby>買<rt>か</rt></ruby>えますか？",
+              "speakEx": "このお酒は一人何本まで買えますか？",
+              "exKr": "이 술은 1인당 몇 병까지 살 수 있나요?"
+            },
+            {
+              "id": "1113_pr4",
+              "category": "버벅인 단어",
+              "jpHtml": "<ruby>頼<rt>たの</rt></ruby>まれました",
+              "speakWord": "たのまれました",
+              "guide": "타노마레마시타 (× 타노마타노마루)",
+              "tip": "'頼ま頼まる、頼まれた'처럼 수동태 어미가 길어지며 버벅였어요. '타노마레 / 마시타' 두 박자 덩어리로 끊어 입에 붙여 두세요.",
+              "exHtml": "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>日本酒<rt>にほんしゅ</rt></ruby>を<strong><ruby>頼<rt>たの</rt></ruby>まれました</strong>。",
+              "speakEx": "友達に日本酒を頼まれました。",
+              "exKr": "친구에게 사케를 부탁받았어요."
+            },
+            {
+              "id": "1113_pr5",
+              "category": "촉음·요음",
+              "jpHtml": "<ruby>抹<rt>ま</rt></ruby><strong>っ</strong><ruby>茶<rt>ちゃ</rt></ruby> / <ruby>緑<rt>りょく</rt></ruby><ruby>茶<rt>ちゃ</rt></ruby>",
+              "speakWord": "まっちゃ、りょくちゃ",
+              "guide": "맛-차(작은 っ 1박) / 료쿠차",
+              "tip": "'まっちゃ'는 작은 'っ'에서 한 박자 딱 멈췄다가 '차'를 내고, 'りょくちゃ'는 요음 'りょ(료)'를 또박또박 발음해 보세요.",
+              "exHtml": "<ruby>静岡<rt>しずおか</rt></ruby>は<strong><ruby>抹茶<rt>まっちゃ</rt></ruby></strong>と<strong><ruby>緑茶<rt>りょくちゃ</rt></ruby></strong>が<ruby>有名<rt>ゆうめい</rt></ruby>です。",
+              "speakEx": "静岡は抹茶と緑茶が有名です。",
+              "exKr": "시즈오카는 말차와 녹차가 유명해요."
+            },
+            {
+              "id": "1113_pr6",
+              "category": "버벅인 단어",
+              "jpHtml": "ドラ<strong>ッ</strong>グストア",
+              "speakWord": "ドラッグストア",
+              "guide": "도랏-구-스토아 (× 도라쿠토아)",
+              "tip": "'ドラクトア'처럼 'グ(구)'와 'ス(스)'가 뭉개졌어요. '도랏구 / 스토아'로 절반씩 끊어서 발음하면 아주 깔끔해요.",
+              "exHtml": "<ruby>日本<rt>にほん</rt></ruby>の<strong>ドラッグストア</strong>で<ruby>買<rt>か</rt></ruby>い<ruby>物<rt>もの</rt></ruby>をしました。",
+              "speakEx": "日本のドラッグストアで買い物をしました。",
+              "exKr": "일본 드럭스토어에서 쇼핑을 했어요."
+            }
+          ],
           "vocab": [
             {
               "id": "1113_v1",
@@ -3797,6 +4311,7 @@
         showFurigana: true,
         speedIdx: 0,
         grammarFilter: '전체',
+        pronFilter: '전체',
         completed: {},
         starred: {},
         revealedQuiz: {}
@@ -3913,7 +4428,7 @@
 
       function getLessonProgress(lesson) {
         if (!lesson || !lesson.ready) return { done: 0, total: 0, pct: 0 };
-        const items = [].concat(lesson.vocab || [], lesson.grammar || [], lesson.quiz || []);
+        const items = [].concat(lesson.vocab || [], lesson.pronunciation || [], lesson.grammar || [], lesson.quiz || []);
         const total = items.length;
         let done = 0;
         items.forEach(function (it) { if (state.completed[it.id]) done++; });
@@ -3928,6 +4443,11 @@
           (lesson.vocab || []).forEach(function (v) {
             if (state.starred[v.id]) {
               result.push({ type: 'vocab', typeLabel: '새 단어', lesson: lesson, data: v, id: v.id });
+            }
+          });
+          (lesson.pronunciation || []).forEach(function (pr) {
+            if (state.starred[pr.id]) {
+              result.push({ type: 'pronunciation', typeLabel: '발음 연습', lesson: lesson, data: pr, id: pr.id });
             }
           });
           (lesson.grammar || []).forEach(function (g) {
@@ -4065,11 +4585,13 @@
         document.getElementById('metaTopic').textContent = lesson.title + ' — ' + lesson.summary;
 
         const vCnt = (lesson.vocab || []).length;
+        const prCnt = (lesson.pronunciation || []).length;
         const gCnt = (lesson.grammar || []).length;
         const pCnt = (lesson.patterns || []).length;
         const qCnt = (lesson.quiz || []).length;
         const tabLabels = {
           vocab: '새 단어 (' + vCnt + ')',
+          pronunciation: '발음 연습 (' + prCnt + ')',
           grammar: '문법 교정 (' + gCnt + ')',
           patterns: '반복 패턴 (' + pCnt + ')',
           quiz: '5분 퀴즈 (' + qCnt + ')'
@@ -4079,6 +4601,8 @@
           if (tabLabels[t]) btn.textContent = tabLabels[t];
         });
         const qnv = document.getElementById('quickNavVocab');
+        const qnpr = document.getElementById('quickNavPron');
+        if (qnpr) qnpr.textContent = prCnt + '개 포인트 · 장음·버벅임';
         const qng = document.getElementById('quickNavGrammar');
         const qnp = document.getElementById('quickNavPatterns');
         const qnq = document.getElementById('quickNavQuiz');
@@ -4128,6 +4652,54 @@
                   '<p class="example-kr">' + v.exKr + '</p>' +
                 '</div>' +
                 '<button type="button" class="speak-btn sm" data-speak="' + v.speakEx + '" aria-label="예문 발음 듣기">' + SPEAKER_SVG + '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+
+      function renderPronunciation(lesson) {
+        const items = lesson.pronunciation || [];
+        const categories = ['전체'];
+        items.forEach(function (pr) {
+          if (pr.category && categories.indexOf(pr.category) === -1) categories.push(pr.category);
+        });
+        document.getElementById('pronFilters').innerHTML = categories.map(function (cat) {
+          return '<button type="button" class="filter-chip' + (state.pronFilter === cat ? ' active' : '') + '" data-prfilter="' + cat + '">' + cat + '</button>';
+        }).join('');
+
+        const filtered = items.filter(function (pr) {
+          return state.pronFilter === '전체' || pr.category === state.pronFilter;
+        });
+
+        document.getElementById('pronList').innerHTML = filtered.map(function (pr) {
+          const isDone = !!state.completed[pr.id];
+          return (
+            '<article class="card' + (isDone ? ' done' : '') + '">' +
+              '<div class="card-meta-row">' +
+                '<span class="tag-pill">' + pr.category + '</span>' +
+                '<div class="card-actions">' +
+                  renderStarBtn(pr.id) +
+                  '<button type="button" class="check-btn' + (isDone ? ' checked' : '') + '" data-check="' + pr.id + '">' +
+                    (isDone ? '✓ 완료' : '연습') +
+                  '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="pron-main-box">' +
+                '<button type="button" class="speak-btn" data-speak="' + pr.speakWord + '" aria-label="발음 듣기">' + SPEAKER_SVG + '</button>' +
+                '<div style="min-width:0;">' +
+                  '<h3 class="pron-jp jp">' + pr.jpHtml + '</h3>' +
+                  '<span class="pron-guide">' + pr.guide + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<p class="pron-tip">' + pr.tip + '</p>' +
+              '<div class="example-box">' +
+                '<div>' +
+                  '<p class="example-jp jp">' + pr.exHtml + '</p>' +
+                  '<p class="example-kr">' + pr.exKr + '</p>' +
+                '</div>' +
+                '<button type="button" class="speak-btn sm" data-speak="' + pr.speakEx + '" aria-label="연습 문장 발음 듣기">' + SPEAKER_SVG + '</button>' +
               '</div>' +
             '</article>'
           );
@@ -4290,6 +4862,7 @@
         state.currentLessonId = lesson.id;
         state.view = 'lesson';
         state.grammarFilter = '전체';
+        state.pronFilter = '전체';
         stopSpeaking();
         document.getElementById('homeView').classList.remove('active');
         document.getElementById('bookmarksView').classList.remove('active');
@@ -4297,6 +4870,7 @@
         updateBookmarkCounts();
         renderLessonSummary(lesson);
         renderVocab(lesson);
+        renderPronunciation(lesson);
         renderGrammar(lesson);
         renderPatterns(lesson);
         renderQuiz(lesson);
@@ -4308,12 +4882,14 @@
         updateBookmarkCounts();
         const allItems = getAllStarredItems();
         const vocabCnt = allItems.filter(function (x) { return x.type === 'vocab'; }).length;
+        const pronCnt = allItems.filter(function (x) { return x.type === 'pronunciation'; }).length;
         const grammarCnt = allItems.filter(function (x) { return x.type === 'grammar'; }).length;
         const patternCnt = allItems.filter(function (x) { return x.type === 'pattern'; }).length;
 
         const filters = [
           { key: '전체', label: '전체 (' + allItems.length + ')' },
           { key: 'vocab', label: '새 단어 (' + vocabCnt + ')' },
+          { key: 'pronunciation', label: '발음 연습 (' + pronCnt + ')' },
           { key: 'grammar', label: '문법 교정 (' + grammarCnt + ')' },
           { key: 'pattern', label: '반복 패턴 (' + patternCnt + ')' }
         ];
@@ -4376,6 +4952,30 @@
                     '<p class="example-kr">' + v.exKr + '</p>' +
                   '</div>' +
                   '<button type="button" class="speak-btn sm" data-speak="' + v.speakEx + '" aria-label="예문 발음 듣기">' + SPEAKER_SVG + '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }
+
+          if (item.type === 'pronunciation') {
+            const pr = item.data;
+            return (
+              '<article class="card">' +
+                originHeader +
+                '<div class="pron-main-box">' +
+                  '<button type="button" class="speak-btn" data-speak="' + pr.speakWord + '" aria-label="발음 듣기">' + SPEAKER_SVG + '</button>' +
+                  '<div style="min-width:0;">' +
+                    '<h3 class="pron-jp jp">' + pr.jpHtml + '</h3>' +
+                    '<span class="pron-guide">' + pr.guide + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="pron-tip">' + pr.tip + '</p>' +
+                '<div class="example-box">' +
+                  '<div>' +
+                    '<p class="example-jp jp">' + pr.exHtml + '</p>' +
+                    '<p class="example-kr">' + pr.exKr + '</p>' +
+                  '</div>' +
+                  '<button type="button" class="speak-btn sm" data-speak="' + pr.speakEx + '" aria-label="연습 문장 발음 듣기">' + SPEAKER_SVG + '</button>' +
                 '</div>' +
               '</article>'
             );
@@ -4534,12 +5134,13 @@
       document.getElementById('resetConfirmYes').addEventListener('click', function () {
         const lesson = getLesson(state.currentLessonId);
         if (!lesson) return;
-        [].concat(lesson.vocab || [], lesson.grammar || [], lesson.quiz || []).forEach(function (it) {
+        [].concat(lesson.vocab || [], lesson.pronunciation || [], lesson.grammar || [], lesson.quiz || []).forEach(function (it) {
           delete state.completed[it.id];
         });
         saveState();
         updateLessonProgress();
         renderVocab(lesson);
+        renderPronunciation(lesson);
         renderGrammar(lesson);
         renderQuiz(lesson);
         document.getElementById('resetConfirmBar').classList.remove('visible');
@@ -4573,6 +5174,7 @@
             const lesson = getLesson(state.currentLessonId);
             if (lesson) {
               if (itemId.indexOf('_v') !== -1) renderVocab(lesson);
+              else if (itemId.indexOf('_pr') !== -1) renderPronunciation(lesson);
               else if (itemId.indexOf('_g') !== -1) renderGrammar(lesson);
               else if (itemId.indexOf('_p') !== -1) renderPatterns(lesson);
             }
@@ -4600,9 +5202,17 @@
           updateLessonProgress();
           if (lesson) {
             if (id.indexOf('_v') !== -1) renderVocab(lesson);
+            else if (id.indexOf('_pr') !== -1) renderPronunciation(lesson);
             else if (id.indexOf('_g') !== -1) renderGrammar(lesson);
             else if (id.indexOf('_q') !== -1) renderQuiz(lesson);
           }
+          return;
+        }
+        const prFilter = e.target.closest('[data-prfilter]');
+        if (prFilter) {
+          state.pronFilter = prFilter.getAttribute('data-prfilter');
+          const lesson = getLesson(state.currentLessonId);
+          if (lesson) renderPronunciation(lesson);
           return;
         }
         const gFilter = e.target.closest('[data-gfilter]');
