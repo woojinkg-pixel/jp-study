@@ -611,6 +611,31 @@
       margin-bottom: 14px;
     }
     .audio-tip-text { font-size: 13.5px; color: #2B3A67; margin: 0; }
+    .voice-status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(59, 91, 219, 0.16);
+      font-size: 12px;
+      color: #3B4A78;
+    }
+    .voice-switch-btn {
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--primary-border);
+      background: #FFFFFF;
+      color: var(--primary);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .voice-switch-btn:active { transform: scale(0.96); }
 
     .quick-nav-grid {
       display: grid;
@@ -1150,13 +1175,19 @@
     <main class="main-wrap">
       <!-- 1. SUMMARY -->
       <section id="panel-summary" class="tab-panel active" role="tabpanel">
-        <div class="audio-tip-box">
-          <button type="button" class="speak-btn sm" data-speak="今日も楽しく勉強しましょう！" aria-label="테스트 발음 듣기">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
-          </button>
-          <p class="audio-tip-text">
-            <strong>발음 듣기 테스트:</strong> 스피커 버튼을 누르면 일본어 원어민 음성이 재생됩니다. 상단 <strong>1.0x</strong> 버튼으로 천천히 듣기도 가능해요.
-          </p>
+        <div class="audio-tip-box" style="flex-direction:column; align-items:stretch;">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <button type="button" class="speak-btn sm" data-speak="今日も楽しく勉強しましょう！" aria-label="테스트 발음 듣기">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+            </button>
+            <p class="audio-tip-text">
+              <strong>발음 듣기 테스트:</strong> 고품질·Siri 일본어 음성을 우선 선택해요. 상단 <strong>1.0x</strong> 버튼으로 천천히 듣기도 가능해요.
+            </p>
+          </div>
+          <div class="voice-status-row">
+            <span id="currentVoiceLabel">현재 음성: 자동 선택 중...</span>
+            <button type="button" id="cycleVoiceBtn" class="voice-switch-btn">음성 바꾸기</button>
+          </div>
         </div>
 
         <div class="card">
@@ -4310,6 +4341,7 @@
         searchQuery: '',
         showFurigana: true,
         speedIdx: 0,
+        preferredVoiceURI: '',
         grammarFilter: '전체',
         pronFilter: '전체',
         completed: {},
@@ -4326,6 +4358,7 @@
             if (parsed.starred) state.starred = parsed.starred;
             if (typeof parsed.showFurigana === 'boolean') state.showFurigana = parsed.showFurigana;
             if (typeof parsed.speedIdx === 'number' && SPEEDS[parsed.speedIdx]) state.speedIdx = parsed.speedIdx;
+            if (typeof parsed.preferredVoiceURI === 'string') state.preferredVoiceURI = parsed.preferredVoiceURI;
           }
         }
       } catch (e) {}
@@ -4336,7 +4369,8 @@
             completed: state.completed,
             starred: state.starred,
             showFurigana: state.showFurigana,
-            speedIdx: state.speedIdx
+            speedIdx: state.speedIdx,
+            preferredVoiceURI: state.preferredVoiceURI
           }));
         } catch (e) {}
       }
@@ -4353,20 +4387,56 @@
 
       // Speech Engine
       let jaVoice = null;
+      let jaVoices = [];
       let activeSpeakBtn = null;
+
+      function scoreJapaneseVoice(v) {
+        const name = (v.name || '').toLowerCase();
+        const uri = (v.voiceURI || '').toLowerCase();
+        const combined = name + ' ' + uri;
+        let score = 0;
+        if (combined.indexOf('premium') !== -1 || combined.indexOf('프리미엄') !== -1) score += 120;
+        if (combined.indexOf('enhanced') !== -1 || combined.indexOf('고품질') !== -1) score += 100;
+        if (combined.indexOf('siri') !== -1) score += 95;
+        if (combined.indexOf('natural') !== -1 || combined.indexOf('neural') !== -1 || combined.indexOf('nanami') !== -1 || combined.indexOf('keita') !== -1) score += 90;
+        if (combined.indexOf('google') !== -1) score += 85;
+        if (combined.indexOf('o-ren') !== -1 || combined.indexOf('oren') !== -1) score += 50;
+        if (combined.indexOf('kyoko') !== -1) score += 30;
+        if (combined.indexOf('hattori') !== -1) score += 28;
+        if (combined.indexOf('otoya') !== -1 || combined.indexOf('haruka') !== -1) score += 25;
+        if (combined.indexOf('compact') !== -1) score -= 25;
+        if (combined.indexOf('eloquence') !== -1 || combined.indexOf('eddy') !== -1 || combined.indexOf('flo') !== -1 || combined.indexOf('reed') !== -1 || combined.indexOf('rocko') !== -1 || combined.indexOf('sandy') !== -1 || combined.indexOf('shelley') !== -1 || combined.indexOf('grandma') !== -1 || combined.indexOf('grandpa') !== -1) score -= 80;
+        return score;
+      }
+
+      function updateVoiceLabel() {
+        const label = document.getElementById('currentVoiceLabel');
+        if (!label) return;
+        if (jaVoice) {
+          label.textContent = '현재 음성: ' + jaVoice.name + (jaVoices.length > 1 ? ' (' + jaVoices.length + '개 중)' : '');
+        } else {
+          label.textContent = '현재 음성: 기기 기본 일본어';
+        }
+      }
 
       function loadJapaneseVoice() {
         if (!('speechSynthesis' in window)) return;
         const voices = window.speechSynthesis.getVoices() || [];
         if (!voices.length) return;
-        const preferredNames = ['Kyoko', 'Otoya', 'O-Ren', 'Hattori', 'Google 日本語', 'Haruka', 'Nanami'];
-        for (let i = 0; i < preferredNames.length; i++) {
-          const found = voices.find(function (v) {
-            return v.lang && v.lang.toLowerCase().startsWith('ja') && v.name && v.name.indexOf(preferredNames[i]) !== -1;
-          });
-          if (found) { jaVoice = found; return; }
+        jaVoices = voices.filter(function (v) {
+          return v.lang && v.lang.toLowerCase().startsWith('ja');
+        });
+        jaVoices.sort(function (a, b) { return scoreJapaneseVoice(b) - scoreJapaneseVoice(a); });
+        if (state.preferredVoiceURI) {
+          const savedMatch = jaVoices.find(function (v) { return v.voiceURI === state.preferredVoiceURI; });
+          if (savedMatch) {
+            jaVoice = savedMatch;
+            updateVoiceLabel();
+            return;
+          }
         }
-        jaVoice = voices.find(function (v) { return v.lang && v.lang.toLowerCase().startsWith('ja'); }) || null;
+        jaVoice = jaVoices[0] || null;
+        updateVoiceLabel();
       }
 
       if ('speechSynthesis' in window) {
@@ -5100,6 +5170,25 @@
         saveState();
         showToast(state.showFurigana ? '한자 읽기(후리가나) 표시' : '한자 읽기 숨김 (실력 테스트 모드)');
       });
+
+      const cycleVoiceBtn = document.getElementById('cycleVoiceBtn');
+      if (cycleVoiceBtn) {
+        cycleVoiceBtn.addEventListener('click', function () {
+          loadJapaneseVoice();
+          if (!jaVoices.length) {
+            showToast('기기에 설치된 일본어 음성을 찾지 못했어요.');
+            return;
+          }
+          const idx = jaVoices.findIndex(function (v) { return jaVoice && v.voiceURI === jaVoice.voiceURI; });
+          const next = jaVoices[(idx + 1) % jaVoices.length];
+          jaVoice = next;
+          state.preferredVoiceURI = next.voiceURI;
+          saveState();
+          updateVoiceLabel();
+          showToast('음성 변경: ' + next.name);
+          speakJapanese('こんにちは、今日も楽しく勉強しましょう！', cycleVoiceBtn);
+        });
+      }
 
       document.getElementById('speedToggle').addEventListener('click', function () {
         state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
