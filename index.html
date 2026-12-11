@@ -772,6 +772,184 @@
     .quiz-answer-jp { font-size: 17.5px; font-weight: 700; line-height: 1.65; margin: 0; }
     .quiz-answer-tip { font-size: 12.5px; color: var(--after-text); font-weight: 600; margin: 5px 0 0; }
 
+    /* Star / Bookmark UI */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .star-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      padding: 0;
+    }
+
+    .star-btn:active { transform: scale(0.9); }
+
+    .star-btn.starred {
+      background: #FFF9DB;
+      border-color: #FCC419;
+      color: #F08C00;
+    }
+
+    .star-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .pattern-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .bookmark-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: linear-gradient(135deg, #FFFDF2 0%, #FFF9DB 100%);
+      border: 1px solid #FFE066;
+      border-radius: var(--radius-lg);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      font-family: inherit;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .bookmark-banner:active { transform: scale(0.99); }
+    .bookmark-banner:hover { border-color: #FCC419; }
+
+    .bookmark-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .bookmark-icon-circle {
+      width: 38px;
+      height: 38px;
+      min-width: 38px;
+      border-radius: 50%;
+      background: #FFF3BF;
+      color: #F08C00;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bookmark-icon-circle svg { width: 20px; height: 20px; fill: currentColor; }
+
+    .bookmark-banner-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 800;
+      color: #5C3D00;
+    }
+
+    .bookmark-banner-sub {
+      margin: 1px 0 0;
+      font-size: 12.5px;
+      color: #8C6200;
+    }
+
+    .bookmark-banner-count {
+      font-size: 13px;
+      font-weight: 800;
+      color: #D9480F;
+      background: #FFFFFF;
+      border: 1px solid #FFE066;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .ctrl-star-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 36px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid #FFE066;
+      background: #FFF9DB;
+      color: #B86E00;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ctrl-star-btn:active { transform: scale(0.96); }
+    .ctrl-star-btn svg { width: 15px; height: 15px; fill: #F08C00; }
+
+    .bm-origin-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .bm-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .bm-date-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .bm-type-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .empty-action-btn {
+      margin-top: 12px;
+      height: 40px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: none;
+      background: var(--primary);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     /* Reset */
     .reset-wrap { margin-top: 18px; text-align: center; }
     .reset-btn {
@@ -852,13 +1030,26 @@
         </div>
         <div class="stat-card">
           <div class="stat-label">학습 가능</div>
-          <div id="statReadyLessons" class="stat-value accent">1개</div>
+          <div id="statReadyLessons" class="stat-value accent">7개</div>
         </div>
         <div class="stat-card">
           <div class="stat-label">완료 항목</div>
           <div id="statDoneItems" class="stat-value">0개</div>
         </div>
       </div>
+
+      <button type="button" id="openBookmarksFromHome" class="bookmark-banner">
+        <div class="bookmark-banner-left">
+          <div class="bookmark-icon-circle">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+          </div>
+          <div>
+            <p class="bookmark-banner-title">즐겨찾기 모아보기</p>
+            <p class="bookmark-banner-sub">별표 친 단어·문법·패턴만 날짜 상관없이 복습해요</p>
+          </div>
+        </div>
+        <span id="homeBookmarkCount" class="bookmark-banner-count">0개 →</span>
+      </button>
 
       <div class="search-box">
         <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -886,6 +1077,10 @@
             </div>
           </div>
           <div class="controls-row">
+            <button type="button" id="openBookmarksFromLesson" class="ctrl-star-btn" title="즐겨찾기 모아보기">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+              <span id="lessonBookmarkCount">0</span>
+            </button>
             <button type="button" id="furiganaToggle" class="ctrl-btn active" aria-pressed="true">읽기 ON</button>
             <button type="button" id="speedToggle" class="ctrl-btn">1.0x</button>
           </div>
@@ -945,19 +1140,19 @@
 
         <div class="quick-nav-grid">
           <button type="button" class="quick-nav-btn" data-jump="vocab">
-            <span class="quick-nav-count">14개 단어 · 음성지원</span>
+            <span id="quickNavVocab" class="quick-nav-count">14개 단어 · 음성지원</span>
             <span class="quick-nav-label">새 단어 복습 →</span>
           </button>
           <button type="button" class="quick-nav-btn" data-jump="grammar">
-            <span class="quick-nav-count">12개 문장 · Before/After</span>
+            <span id="quickNavGrammar" class="quick-nav-count">12개 문장 · Before/After</span>
             <span class="quick-nav-label">문법 교정 →</span>
           </button>
           <button type="button" class="quick-nav-btn" data-jump="patterns">
-            <span class="quick-nav-count">4가지 습관 · 비상문장</span>
+            <span id="quickNavPatterns" class="quick-nav-count">4가지 습관 · 비상문장</span>
             <span class="quick-nav-label">반복 패턴 →</span>
           </button>
           <button type="button" class="quick-nav-btn" data-jump="quiz">
-            <span class="quick-nav-count">6문항 · 말하기 테스트</span>
+            <span id="quickNavQuiz" class="quick-nav-count">6문항 · 말하기 테스트</span>
             <span class="quick-nav-label">5분 퀴즈 →</span>
           </button>
         </div>
@@ -1020,39 +1215,1094 @@
     </main>
   </div>
 
+  <!-- ================= VIEW 3: BOOKMARKS ================= -->
+  <div id="bookmarksView" class="view-screen">
+    <header class="app-header">
+      <div class="header-inner" style="padding-bottom: 12px;">
+        <div class="header-top" style="margin-bottom: 0;">
+          <div class="title-group">
+            <button type="button" id="backFromBookmarksBtn" class="back-btn" aria-label="이전 화면으로 돌아가기">← 돌아가기</button>
+            <div style="min-width:0;">
+              <span class="lesson-badge" style="background:#FFF9DB;color:#B86E00;">★ 책갈피</span>
+              <h1 class="app-title">즐겨찾기 모아보기</h1>
+            </div>
+          </div>
+          <div class="controls-row">
+            <button type="button" id="bmFuriganaToggle" class="ctrl-btn active" aria-pressed="true">읽기 ON</button>
+            <button type="button" id="bmSpeedToggle" class="ctrl-btn">1.0x</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-wrap">
+      <div id="bookmarkFilterRow" class="filter-row"></div>
+      <div id="bookmarksList"></div>
+
+      <div id="bmResetWrap" class="reset-wrap" style="display:none;">
+        <button type="button" id="bmClearTriggerBtn" class="reset-btn">즐겨찾기 전체 비우기</button>
+        <div id="bmClearConfirmBar" class="reset-confirm-bar">
+          <span>저장된 즐겨찾기를 모두 비울까요?</span>
+          <button type="button" id="bmClearConfirmYes" class="btn-danger-sm">비우기</button>
+          <button type="button" id="bmClearConfirmNo" class="btn-outline" style="height:28px;padding:0 10px;">취소</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       const SPEAKER_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+      const STAR_OUTLINE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';
+      const STAR_FILLED_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>';
+
+      function renderStarBtn(itemId) {
+        const isStarred = !!state.starred[itemId];
+        return '<button type="button" class="star-btn' + (isStarred ? ' starred' : '') + '" data-star="' + itemId + '" aria-pressed="' + (isStarred ? 'true' : 'false') + '" aria-label="' + (isStarred ? '즐겨찾기 해제' : '즐겨찾기 추가') + '">' + (isStarred ? STAR_FILLED_SVG : STAR_OUTLINE_SVG) + '</button>';
+      }
 
       const LESSONS = [
         {
-          id: '2026-12-09',
-          date: '2026-12-09',
-          dateLabel: '2026년 12월 9일',
-          teacher: 'M.M',
-          title: '버스 하차 버튼·정류장 & 스위스 여행 이야기',
-          summary: '降車ボタン, 停留所, 払う vs 支払う 구분 및 외국 버스·스위스 여행 프리토킹',
-          ready: false
+          "id": "2026-12-09",
+          "date": "2026-12-09",
+          "dateLabel": "2026년 12월 9일",
+          "teacher": "M.M",
+          "title": "버스 하차 버튼·정류장 & 스위스 여행 이야기",
+          "summary": "降車ボタン, 停留所, 払う vs 支払う 구분 및 외국 버스·스위스 여행 프리토킹",
+          "ready": true,
+          "goals": [
+            {
+              "title": "조사 を · に와 사람 존재동사 います 구분",
+              "desc": "예약 대상은 <strong class=\"jp\">食堂を予約する</strong>(を), 탈것은 <strong class=\"jp\">バスに乗る</strong>(に), 사람은 <strong class=\"jp\">人がたくさんいます</strong>(います)로 정확히 써요."
+            },
+            {
+              "title": "동사 기본형 뒤에 です 붙이지 않기",
+              "desc": "<strong class=\"jp\">危なく見えるです</strong>가 아니라 <strong class=\"jp\">危なく見えます</strong>처럼 정중형(ます형)으로 마무리하는 습관을 들여요."
+            },
+            {
+              "title": "한국식 '이번 역'과 일본식 '次の駅' 차이 알기",
+              "desc": "곧 내릴 정류장을 말할 때 일본에서는 <strong class=\"jp\">今回</strong>가 아니라 <strong class=\"jp\">次（つぎ）止まります / 次の停留所</strong>라고 말해요."
+            }
+          ],
+          "vocab": [
+            {
+              "id": "1209_v1",
+              "jpHtml": "<ruby>降車<rt>こうしゃ</rt></ruby>ボタン",
+              "speakWord": "こうしゃボタン",
+              "meaning": "하차 버튼",
+              "note": "降車(こうしゃ)는 차에서 내리는 것을 뜻해요. 내릴 정류장 전에 미리 눌러요.",
+              "exHtml": "<ruby>降<rt>お</rt></ruby>りたい<ruby>時<rt>とき</rt></ruby>は<strong><ruby>降車<rt>こうしゃ</rt></ruby>ボタン</strong>を<ruby>押<rt>お</rt></ruby>します。",
+              "speakEx": "降りたい時は降車ボタンを押します。",
+              "exKr": "내리고 싶을 때는 하차 버튼을 눌러요."
+            },
+            {
+              "id": "1209_v2",
+              "jpHtml": "<ruby>次<rt>つぎ</rt></ruby><ruby>止<rt>と</rt></ruby>まります",
+              "speakWord": "つぎとまります",
+              "meaning": "다음에 정차합니다",
+              "note": "하차 버튼을 누르면 버스 앞쪽 전광판과 버튼에 이 문구가 켜져요.",
+              "exHtml": "ボタンを<ruby>押<rt>お</rt></ruby>すと「<strong><ruby>次<rt>つぎ</rt></ruby><ruby>止<rt>と</rt></ruby>まります</strong>」と<ruby>表示<rt>ひょうじ</rt></ruby>されます。",
+              "speakEx": "ボタンを押すと「次止まります」と表示されます。",
+              "exKr": "버튼을 누르면 '다음에 정차합니다'라고 표시돼요."
+            },
+            {
+              "id": "1209_v3",
+              "jpHtml": "どうすればいいですか",
+              "speakWord": "どうすればいいですか",
+              "meaning": "어떻게 하면 되나요?",
+              "note": "どうしたらいいですか와 같은 뜻으로, 방법을 물을 때 가장 많이 쓰는 핵심 문장형이에요.",
+              "exHtml": "バスを<ruby>降<rt>お</rt></ruby>りたい<ruby>時<rt>とき</rt></ruby>は<strong>どうすればいいですか</strong>？",
+              "speakEx": "バスを降りたい時はどうすればいいですか？",
+              "exKr": "버스에서 내리고 싶을 때는 어떻게 하면 되나요?"
+            },
+            {
+              "id": "1209_v4",
+              "jpHtml": "<ruby>荷物<rt>にもつ</rt></ruby>を<ruby>送<rt>おく</rt></ruby>る",
+              "speakWord": "にもつをおくる",
+              "meaning": "짐을 보내다",
+              "note": "택배나 우체국에서 짐을 부칠 때 쓰는 기본 표현이에요.",
+              "exHtml": "<ruby>荷物<rt>にもつ</rt></ruby>を<strong><ruby>送<rt>おく</rt></ruby>りたい</strong>のですが、どうすればいいですか？",
+              "speakEx": "荷物を送りたいのですが、どうすればいいですか？",
+              "exKr": "짐을 보내고 싶은데 어떻게 하면 되나요?"
+            },
+            {
+              "id": "1209_v5",
+              "jpHtml": "<ruby>停留所<rt>ていりゅうじょ</rt></ruby>",
+              "speakWord": "ていりゅうじょ",
+              "meaning": "정류장",
+              "note": "バス停(てい)와 같은 뜻이지만 안내 방송이나 교재에서 자주 나오는 정식 명칭이에요.",
+              "exHtml": "<ruby>次<rt>つぎ</rt></ruby>の<strong><ruby>停留所<rt>ていりゅうじょ</rt></ruby></strong>で<ruby>降<rt>お</rt></ruby>ります。",
+              "speakEx": "次の停留所で降ります。",
+              "exKr": "다음 정류장에서 내려요."
+            },
+            {
+              "id": "1209_v6",
+              "jpHtml": "<ruby>緊張<rt>きんちょう</rt></ruby>する",
+              "speakWord": "きんちょうする",
+              "meaning": "긴장하다",
+              "note": "외국에서 처음 버스를 탈 때의 느낌을 말할 때 썼어요. 부정은 緊張しません.",
+              "exHtml": "<ruby>初<rt>はじ</rt></ruby>めてのバスでもあまり<strong><ruby>緊張<rt>きんちょう</rt></ruby>しません</strong>。",
+              "speakEx": "初めてのバスでもあまり緊張しません。",
+              "exKr": "처음 타는 버스라도 별로 긴장하지 않아요."
+            },
+            {
+              "id": "1209_v7",
+              "jpHtml": "<ruby>押<rt>お</rt></ruby>す",
+              "speakWord": "おす",
+              "meaning": "누르다, 밀다",
+              "note": "버튼을 누르다(ボタンを押す), 초인종을 누르다 등에 두루 써요.",
+              "exHtml": "<ruby>早<rt>はや</rt></ruby>めにボタンを<strong><ruby>押<rt>お</rt></ruby>して</strong>ください。",
+              "speakEx": "早めにボタンを押してください。",
+              "exKr": "미리 버튼을 눌러 주세요."
+            },
+            {
+              "id": "1209_v8",
+              "jpHtml": "<ruby>困<rt>こま</rt></ruby>る",
+              "speakWord": "こまる",
+              "meaning": "곤란하다, 난처하다",
+              "note": "어려움을 겪었던 경험을 말할 때는 困ったことがあります(곤란했던 적이 있어요)로 써요.",
+              "exHtml": "<ruby>言葉<rt>ことば</rt></ruby>がわからなくて<strong><ruby>困<rt>こま</rt></ruby>りました</strong>。",
+              "speakEx": "言葉がわからなくて困りました。",
+              "exKr": "말을 몰라서 곤란했어요."
+            },
+            {
+              "id": "1209_v9",
+              "jpHtml": "<ruby>払<rt>はら</rt></ruby>う / <ruby>支払<rt>しはら</rt></ruby>う",
+              "speakWord": "はらう、しはらう",
+              "meaning": "지불하다 (회화체 / 격식체)",
+              "note": "일상 회화에선 払う를 훨씬 많이 쓰고, 支払う는 공식·격식체예요. 埃を払う(먼지를 털다)처럼도 써요.",
+              "exHtml": "お<ruby>金<rt>かね</rt></ruby>は<ruby>降<rt>お</rt></ruby>りる<ruby>時<rt>とき</rt></ruby>に<strong><ruby>払<rt>はら</rt></ruby>います</strong>。",
+              "speakEx": "お金は降りる時に払います。",
+              "exKr": "돈은 내릴 때 내요."
+            },
+            {
+              "id": "1209_v10",
+              "jpHtml": "<ruby>景色<rt>けしき</rt></ruby>を<ruby>見<rt>み</rt></ruby>る",
+              "speakWord": "けしきをみる",
+              "meaning": "경치를 보다",
+              "note": "버스나 기차 창밖 풍경을 즐긴다고 말할 때 아주 자연스러운 표현이에요.",
+              "exHtml": "バスから<ruby>外<rt>そと</rt></ruby>の<strong><ruby>景色<rt>けしき</rt></ruby>を<ruby>見<rt>み</rt></ruby>る</strong>のが<ruby>好<rt>す</rt></ruby>きです。",
+              "speakEx": "バスから外の景色を見るのが好きです。",
+              "exKr": "버스에서 바깥 경치를 보는 걸 좋아해요."
+            },
+            {
+              "id": "1209_v11",
+              "jpHtml": "<ruby>危<rt>あぶ</rt></ruby>なく<ruby>見<rt>み</rt></ruby>える",
+              "speakWord": "あぶなくみえる",
+              "meaning": "위험해 보이다",
+              "note": "い형용사의 い를 く로 바꾸고 見える를 붙여 '~해 보이다'를 만들어요.",
+              "exHtml": "<ruby>人<rt>ひと</rt></ruby>が<ruby>多<rt>おお</rt></ruby>くてちょっと<strong><ruby>危<rt>あぶ</rt></ruby>なく<ruby>見<rt>み</rt></ruby>えます</strong>。",
+              "speakEx": "人が多くてちょっと危なく見えます。",
+              "exKr": "사람이 많아서 조금 위험해 보여요."
+            },
+            {
+              "id": "1209_v12",
+              "jpHtml": "2<ruby>倍<rt>ばい</rt></ruby>から3<ruby>倍<rt>ばい</rt></ruby>",
+              "speakWord": "にばいからさんばい",
+              "meaning": "2배에서 3배",
+              "note": "스위스 물가가 한국보다 얼마나 비싼지 비교할 때 나온 표현이에요.",
+              "exHtml": "スイスの<ruby>物価<rt>ぶっか</rt></ruby>は<ruby>韓国<rt>かんこく</rt></ruby>より<strong>2<ruby>倍<rt>ばい</rt></ruby>から3<ruby>倍<rt>ばい</rt></ruby></strong>ぐらい<ruby>高<rt>たか</rt></ruby>いです。",
+              "speakEx": "スイスの物価は韓国より二倍から三倍ぐらい高いです。",
+              "exKr": "스위스 물가는 한국보다 2배에서 3배 정도 비싸요."
+            }
+          ],
+          "grammar": [
+            {
+              "id": "1209_g1",
+              "category": "교재·표현",
+              "sectionLabel": "패턴 드릴 · 예약 대상 조사 を",
+              "beforeHtml": "<ruby>食堂<rt>しょくどう</rt></ruby><strong>で</strong><ruby>予約<rt>よやく</rt></ruby>したいです。",
+              "afterHtml": "<ruby>食堂<rt>しょくどう</rt></ruby><strong>を</strong><ruby>予約<rt>よやく</rt></ruby>したいです。",
+              "speakAfter": "食堂を予約したいです。",
+              "reason": "예약하는 대상(식당, 호텔 등) 뒤에는 장소 조사 で가 아니라 목적격 조사 を를 써요."
+            },
+            {
+              "id": "1209_g2",
+              "category": "버스·비교",
+              "sectionLabel": "답변 억양 · 평서 부정형",
+              "beforeHtml": "<ruby>緊張<rt>きんちょう</rt></ruby>はしない<strong>ですか？</strong>",
+              "afterHtml": "<ruby>緊張<rt>きんちょう</rt></ruby>は<strong>しません</strong>。/ <ruby>緊張<rt>きんちょう</rt></ruby>しないです。",
+              "speakAfter": "緊張はしません。",
+              "reason": "질문에 대답할 때 끝을 올리거나 か를 붙이면 되묻는 말이 돼요. 담백하게 しません으로 끝내요."
+            },
+            {
+              "id": "1209_g3",
+              "category": "버스·비교",
+              "sectionLabel": "과거 경험 · 시제 통일",
+              "beforeHtml": "<ruby>韓国<rt>かんこく</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<strong>です</strong>。",
+              "afterHtml": "<ruby>日本<rt>にほん</rt></ruby>のバスも<ruby>韓国<rt>かんこく</rt></ruby>と<ruby>同<rt>おな</rt></ruby>じ<strong>でした</strong>。",
+              "speakAfter": "日本のバスも韓国と同じでした。",
+              "reason": "과거에 일본에서 직접 타 본 경험을 회상할 때는 でした로 과거 시제를 맞춰 주는 게 자연스러워요."
+            },
+            {
+              "id": "1209_g4",
+              "category": "프리토킹",
+              "sectionLabel": "외국 버스 · 탈것 조사 に",
+              "beforeHtml": "<ruby>外国<rt>がいこく</rt></ruby>のバス<ruby>乗<rt>の</rt></ruby>りたいです。",
+              "afterHtml": "<ruby>外国<rt>がいこく</rt></ruby>のバス<strong>に</strong><ruby>乗<rt>の</rt></ruby>りたいです。",
+              "speakAfter": "外国のバスに乗りたいです。",
+              "reason": "乗る 앞에는 항상 조사 に가 붙어요. 회화에서도 バスに乗る를 한 덩어리로 입에 붙여 두세요."
+            },
+            {
+              "id": "1209_g5",
+              "category": "프리토킹",
+              "sectionLabel": "존재동사 · あります vs います",
+              "beforeHtml": "<ruby>人<rt>ひと</rt></ruby>がめっちゃたくさん<strong>あります</strong>。",
+              "afterHtml": "<ruby>人<rt>ひと</rt></ruby>がたくさん<strong>います</strong>から。",
+              "speakAfter": "人がたくさんいますから。",
+              "reason": "사람이나 동물처럼 살아 움직이는 존재는 あります가 아니라 반드시 います를 써야 해요."
+            },
+            {
+              "id": "1209_g6",
+              "category": "프리토킹",
+              "sectionLabel": "동사 정중형 · 見えるです 금지",
+              "beforeHtml": "<ruby>危<rt>あぶ</rt></ruby>なく<strong><ruby>見<rt>み</rt></ruby>えるです</strong>。",
+              "afterHtml": "<ruby>危<rt>あぶ</rt></ruby>なく<strong><ruby>見<rt>み</rt></ruby>えます</strong>。",
+              "speakAfter": "危なく見えます。",
+              "reason": "동사 기본형 뒤에 바로 です를 붙일 수 없어요. 見える의 정중형인 見えます로 바꿔 말해요."
+            },
+            {
+              "id": "1209_g7",
+              "category": "프리토킹",
+              "sectionLabel": "스위스 물가 · 비교 문장 완성",
+              "beforeHtml": "<ruby>韓国<rt>かんこく</rt></ruby>より2<ruby>倍<rt>ばい</rt></ruby>から3<ruby>倍<rt>ばい</rt></ruby>。",
+              "afterHtml": "<ruby>韓国<rt>かんこく</rt></ruby>より2<ruby>倍<rt>ばい</rt></ruby>から3<ruby>倍<rt>ばい</rt></ruby><strong>ぐらい<ruby>高<rt>たか</rt></ruby>いです</strong>。",
+              "speakAfter": "韓国より二倍から三倍ぐらい高いです。",
+              "reason": "배수만 말하고 끊기보다 뒤에 ぐらい高いです까지 붙여 문장을 완성하면 전달력이 훨씬 좋아져요."
+            }
+          ],
+          "patterns": [
+            {
+              "num": "패턴 ①",
+              "title": "동사별 필수 조사 (を · に)",
+              "desc": "예약하다(予約する)는 を, 타다(乗る)는 に를 짝으로 외워 두면 실수가 확 줄어요.",
+              "examples": [
+                {
+                  "id": "1209_p1_e1",
+                  "label": "예약 대상 · を",
+                  "jpHtml": "<ruby>レストラン<rt></rt></ruby><strong>を</strong><ruby>予約<rt>よやく</rt></ruby>する / ホテル<strong>を</strong><ruby>予約<rt>よやく</rt></ruby>する",
+                  "speak": "レストランを予約する。ホテルを予約する。",
+                  "sub": "레스토랑을 예약하다 / 호텔을 예약하다"
+                },
+                {
+                  "id": "1209_p1_e2",
+                  "label": "탈것 · に",
+                  "jpHtml": "<ruby>外国<rt>がいこく</rt></ruby>のバス<strong>に</strong><ruby>乗<rt>の</rt></ruby>る",
+                  "speak": "外国のバスに乗る。",
+                  "sub": "외국 버스를 타다"
+                }
+              ]
+            },
+            {
+              "num": "패턴 ②",
+              "title": "사람·동물 존재는 います (あります X)",
+              "desc": "인파나 사람이 많다고 말할 때 무의식중에 あります가 나오기 쉬워요. 사람 = います!",
+              "examples": [
+                {
+                  "id": "1209_p2_e1",
+                  "label": "사람이 많다",
+                  "jpHtml": "<ruby>人<rt>ひと</rt></ruby>がたくさん<strong>います</strong>。",
+                  "speak": "人がたくさんいます。",
+                  "sub": "사람이 많이 있어요."
+                },
+                {
+                  "id": "1209_p2_e2",
+                  "label": "사물이 있다",
+                  "jpHtml": "<ruby>降車<rt>こうしゃ</rt></ruby>ボタンが<strong>あります</strong>。",
+                  "speak": "降車ボタンがあります。",
+                  "sub": "하차 버튼이 있어요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ③",
+              "title": "동사 기본형 + です 금지 (ます형으로)",
+              "desc": "한국어 '~해요' 감각으로 동사 사전형 뒤에 です를 붙이지 않도록 주의해요.",
+              "examples": [
+                {
+                  "id": "1209_p3_e1",
+                  "label": "~해 보이다",
+                  "jpHtml": "<ruby>危<rt>あぶ</rt></ruby>なく<strong><ruby>見<rt>み</rt></ruby>えます</strong>。",
+                  "speak": "危なく見えます。",
+                  "sub": "위험해 보여요. (見えるです X)"
+                },
+                {
+                  "id": "1209_p3_e2",
+                  "label": "어떻게 하면 되나요?",
+                  "jpHtml": "<strong>どうすればいいですか</strong>？",
+                  "speak": "どうすればいいですか？",
+                  "sub": "막힐 때 가장 유용한 질문 패턴"
+                }
+              ],
+              "emergency": [
+                {
+                  "id": "1209_p3_em1",
+                  "label": "방법을 모를 때 바로 묻기",
+                  "jpHtml": "すみません、これは<strong>どうすればいいですか</strong>？",
+                  "speak": "すみません、これはどうすればいいですか？",
+                  "sub": "실례지만 이건 어떻게 하면 되나요?"
+                }
+              ]
+            },
+            {
+              "num": "패턴 ④",
+              "title": "한·일 표현 감각 차이 (今回 vs 次 / 払う vs 支払う)",
+              "desc": "한국어의 '이번 정류장'은 일본어로 次の停留所, 회화에서 '돈을 내다'는 払う가 자연스러워요.",
+              "examples": [
+                {
+                  "id": "1209_p4_e1",
+                  "label": "곧 내릴 정류장",
+                  "jpHtml": "<strong><ruby>次<rt>つぎ</rt></ruby></strong>の<ruby>停留所<rt>ていりゅうじょ</rt></ruby>で<ruby>降<rt>お</rt></ruby>ります。",
+                  "speak": "次の停留所で降ります。",
+                  "sub": "이번(다음) 정류장에서 내려요."
+                },
+                {
+                  "id": "1209_p4_e2",
+                  "label": "자연스러운 회화체",
+                  "jpHtml": "ICカードで<strong><ruby>払<rt>はら</rt></ruby>いました</strong>。",
+                  "speak": "ICカードで払いました。",
+                  "sub": "IC카드로 냈어요. (支払う는 격식체)"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "id": "1209_q1",
+              "kr": "버스에서 내리고 싶을 때는 어떻게 하면 되나요?",
+              "jpHtml": "バスを<ruby>降<rt>お</rt></ruby>りたい<ruby>時<rt>とき</rt></ruby>は、<strong>どうすればいいですか</strong>？",
+              "speak": "バスを降りたい時は、どうすればいいですか？",
+              "tip": "포인트: 降りたい時 + どうすればいいですか (또는 どうしたらいいですか)"
+            },
+            {
+              "id": "1209_q2",
+              "kr": "다음 정류장에서 내리고 싶으니 하차 버튼을 눌러 주세요.",
+              "jpHtml": "<ruby>次<rt>つぎ</rt></ruby>の<ruby>停留所<rt>ていりゅうじょ</rt></ruby>で<ruby>降<rt>お</rt></ruby>りたいので、<ruby>降車<rt>こうしゃ</rt></ruby>ボタンを<ruby>押<rt>お</rt></ruby>してください。",
+              "speak": "次の停留所で降りたいので、降車ボタンを押してください。",
+              "tip": "포인트: 次の停留所 + 降車ボタンを押す"
+            },
+            {
+              "id": "1209_q3",
+              "kr": "식당을 예약하고 싶은데 어떻게 하면 되나요?",
+              "jpHtml": "<ruby>食堂<rt>しょくどう</rt></ruby>を<ruby>予約<rt>よやく</rt></ruby>したいのですが、どうすればいいですか？",
+              "speak": "食堂を予約したいのですが、どうすればいいですか？",
+              "tip": "포인트: 食堂を予約する (조사 で가 아니라 を!)"
+            },
+            {
+              "id": "1209_q4",
+              "kr": "외국 버스를 타고 창밖 경치를 보고 싶어요.",
+              "jpHtml": "<ruby>外国<rt>がいこく</rt></ruby>のバスに<ruby>乗<rt>の</rt></ruby>って、<ruby>外<rt>そと</rt></ruby>の<ruby>景色<rt>けしき</rt></ruby>を<ruby>見<rt>み</rt></ruby>たいです。",
+              "speak": "外国のバスに乗って、外の景色を見たいです。",
+              "tip": "포인트: バスに乗る (조사 に!) + 景色を見る"
+            },
+            {
+              "id": "1209_q5",
+              "kr": "사람이 아주 많아서 조금 위험해 보여요.",
+              "jpHtml": "<ruby>人<rt>ひと</rt></ruby>がたくさん<strong>います</strong>から、ちょっと<strong><ruby>危<rt>あぶ</rt></ruby>なく<ruby>見<rt>み</rt></ruby>えます</strong>。",
+              "speak": "人がたくさんいますから、ちょっと危なく見えます。",
+              "tip": "포인트: 사람은 います + 危なく見えます (見えるです X)"
+            },
+            {
+              "id": "1209_q6",
+              "kr": "스위스 물가는 한국보다 2배에서 3배 정도 비싸요.",
+              "jpHtml": "スイスの<ruby>物価<rt>ぶっか</rt></ruby>は<ruby>韓国<rt>かんこく</rt></ruby>より2<ruby>倍<rt>ばい</rt></ruby>から3<ruby>倍<rt>ばい</rt></ruby>ぐらい<ruby>高<rt>たか</rt></ruby>いです。",
+              "speak": "スイスの物価は韓国より二倍から三倍ぐらい高いです。",
+              "tip": "포인트: 〜より 2倍から3倍ぐらい高いです"
+            }
+          ]
         },
         {
-          id: '2026-12-07',
-          date: '2026-12-07',
-          dateLabel: '2026년 12월 7일',
-          teacher: 'M.M',
-          title: '버스 안 동전 환전(両替え·崩す) & 비 오는 날',
-          summary: '1000엔 지폐 환전 표현, まとめる, 비 오는 날 산 냄새와 토마토 파스타 이야기',
-          ready: false
+          "id": "2026-12-07",
+          "date": "2026-12-07",
+          "dateLabel": "2026년 12월 7일",
+          "teacher": "M.M",
+          "title": "버스 안 동전 환전(両替え·崩す) & 비 오는 날",
+          "summary": "1000엔 지폐 환전 표현, まとめる, 비 오는 날 산 냄새와 토마토 파스타 이야기",
+          "ready": true,
+          "goals": [
+            {
+              "title": "'~할 수 있다' 정확히 연결하기 (〜ことができる)",
+              "desc": "<strong class=\"jp\">支払うできます</strong>가 아니라 <strong class=\"jp\">支払うことができます</strong>로 동사 기본형 뒤에 반드시 <strong class=\"jp\">こと</strong>를 넣어요."
+            },
+            {
+              "title": "비가 오면 조건형 たら 쓰기",
+              "desc": "날씨처럼 자연스럽게 일어나는 가정에는 <strong class=\"jp\">雨が降るなら</strong>보다 <strong class=\"jp\">雨が降ったら</strong>가 훨씬 자연스러워요."
+            },
+            {
+              "title": "환전·거스름돈 핵심 어휘 입에 붙이기",
+              "desc": "<strong class=\"jp\">両替機</strong>(환전기), <strong class=\"jp\">崩す</strong>(잔돈으로 깨다), <strong class=\"jp\">お釣り</strong>(거스름돈), <strong class=\"jp\">まとめて</strong>(한꺼번에)를 실제 상황에서 바로 꺼낼 수 있게 익혀요."
+            }
+          ],
+          "vocab": [
+            {
+              "id": "1207_v1",
+              "jpHtml": "<ruby>両替機<rt>りょうがえき</rt></ruby>",
+              "speakWord": "りょうがえき",
+              "meaning": "환전기 (동전 교환기)",
+              "note": "일본 버스 앞쪽 요금통 옆에 붙어 있는 지폐→동전 교환기예요.",
+              "exHtml": "バスの<ruby>前<rt>まえ</rt></ruby>に<strong><ruby>両替機<rt>りょうがえき</rt></ruby></strong>があります。",
+              "speakEx": "バスの前に両替機があります。",
+              "exKr": "버스 앞쪽에 환전기가 있어요."
+            },
+            {
+              "id": "1207_v2",
+              "jpHtml": "1000<ruby>円札<rt>えんさつ</rt></ruby> / 100<ruby>円玉<rt>えんだま</rt></ruby>",
+              "speakWord": "せんえんさつ、ひゃくえんだま",
+              "meaning": "천 엔 지폐 / 백 엔 동전",
+              "note": "지폐는 〜円札(さつ), 동전은 〜円玉(だま)라고 구분해서 말해요.",
+              "exHtml": "<strong>1000<ruby>円札<rt>えんさつ</rt></ruby></strong>を<strong>100<ruby>円玉<rt>えんだま</rt></ruby></strong>に<ruby>両替<rt>りょうがえ</rt></ruby>します。",
+              "speakEx": "千円札を百円玉に両替します。",
+              "exKr": "천 엔 지폐를 백 엔 동전으로 바꿔요."
+            },
+            {
+              "id": "1207_v3",
+              "jpHtml": "<ruby>崩<rt>くず</rt></ruby>す",
+              "speakWord": "くずす",
+              "meaning": "(큰돈을) 잔돈으로 깨다, 바꾸다",
+              "note": "両替する보다 일상 회화에서 아주 자주 쓰는 표현이에요. '돈을 깨다'와 감각이 같아요.",
+              "exHtml": "すみません、1000<ruby>円札<rt>えんさつ</rt></ruby>を<strong><ruby>崩<rt>くず</rt></ruby>して</strong>いただけますか？",
+              "speakEx": "すみません、千円札を崩していただけますか？",
+              "exKr": "실례지만 천 엔 지폐를 잔돈으로 바꿔 주실 수 있나요?"
+            },
+            {
+              "id": "1207_v4",
+              "jpHtml": "まとめて / まとめる",
+              "speakWord": "まとめて、まとめる",
+              "meaning": "한꺼번에 모아서 / 정리하다, 이끌다",
+              "note": "동전을 한꺼번에 내거나 자료를 정리하고 팀을 하나로 모을 때 두루 써요.",
+              "exHtml": "<ruby>小銭<rt>こぜに</rt></ruby>を<strong>まとめて</strong><ruby>入<rt>い</rt></ruby>れてください。",
+              "speakEx": "小銭をまとめて入れてください。",
+              "exKr": "동전을 한꺼번에 넣어 주세요."
+            },
+            {
+              "id": "1207_v5",
+              "jpHtml": "お<ruby>釣<rt>つ</rt></ruby>り",
+              "speakWord": "おつり",
+              "meaning": "거스름돈",
+              "note": "일본 시내버스 요금통은 거스름돈이 안 나오므로 미리 환전해야 해요.",
+              "exHtml": "このバスは<strong>お<ruby>釣<rt>つ</rt></ruby>り</strong>が<ruby>出<rt>で</rt></ruby>ません。",
+              "speakEx": "このバスはお釣りが出ません。",
+              "exKr": "이 버스는 거스름돈이 나오지 않아요."
+            },
+            {
+              "id": "1207_v6",
+              "jpHtml": "<ruby>切符<rt>きっぷ</rt></ruby> / <ruby>改札<rt>かいさつ</rt></ruby>",
+              "speakWord": "きっぷ、かいさつ",
+              "meaning": "승차권(표) / 개찰구",
+              "note": "전철 탈 때 쓰는 표와 통과하는 게이트를 말해요.",
+              "exHtml": "<strong><ruby>切符<rt>きっぷ</rt></ruby></strong>を<ruby>買<rt>か</rt></ruby>って<strong><ruby>改札<rt>かいさつ</rt></ruby></strong>を<ruby>通<rt>とお</rt></ruby>ります。",
+              "speakEx": "切符を買って改札を通ります。",
+              "exKr": "표를 사서 개찰구를 통과해요."
+            },
+            {
+              "id": "1207_v7",
+              "jpHtml": "<ruby>増<rt>ふ</rt></ruby>える",
+              "speakWord": "ふえる",
+              "meaning": "늘어나다",
+              "note": "무인 매장이나 카드 결제 가능한 곳이 늘어났다고 말할 때 썼어요.",
+              "exHtml": "<ruby>最近<rt>さいきん</rt></ruby>、カードが<ruby>使<rt>つか</rt></ruby>えるお<ruby>店<rt>みせ</rt></ruby>が<strong><ruby>増<rt>ふ</rt></ruby>えました</strong>。",
+              "speakEx": "最近、カードが使えるお店が増えました。",
+              "exKr": "최근 카드를 쓸 수 있는 가게가 늘어났어요."
+            },
+            {
+              "id": "1207_v8",
+              "jpHtml": "<ruby>無人<rt>むじん</rt></ruby>",
+              "speakWord": "むじん",
+              "meaning": "무인",
+              "note": "무인 가게는 無人のお店 또는 無人店舗라고 해요.",
+              "exHtml": "<ruby>韓国<rt>かんこく</rt></ruby>は<strong><ruby>無人<rt>むじん</rt></ruby></strong>のお<ruby>店<rt>みせ</rt></ruby>が<ruby>多<rt>おお</rt></ruby>いです。",
+              "speakEx": "韓国は無人のお店が多いです。",
+              "exKr": "한국은 무인 가게가 많아요."
+            },
+            {
+              "id": "1207_v9",
+              "jpHtml": "<ruby>木<rt>き</rt></ruby>の<ruby>匂<rt>にお</rt></ruby>い / <ruby>土<rt>つち</rt></ruby>の<ruby>匂<rt>にお</rt></ruby>い",
+              "speakWord": "きのにおい、つちのにおい",
+              "meaning": "나무 냄새 / 흙 냄새",
+              "note": "비 오는 날 산에서 나는 향기를 표현할 때 선생님이 알려준 단어예요.",
+              "exHtml": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>の<strong><ruby>土<rt>つち</rt></ruby>の<ruby>匂<rt>にお</rt></ruby>い</strong>が<ruby>好<rt>す</rt></ruby>きです。",
+              "speakEx": "雨の日の土の匂いが好きです。",
+              "exKr": "비 오는 날의 흙 냄새를 좋아해요."
+            },
+            {
+              "id": "1207_v10",
+              "jpHtml": "<ruby>出<rt>で</rt></ruby>かける",
+              "speakWord": "でかける",
+              "meaning": "외출하다, 나가다",
+              "note": "外に出る보다 '외출하다'라는 뜻을 훨씬 깔끔하게 표현하는 동사예요.",
+              "exHtml": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>ると<strong><ruby>出<rt>で</rt></ruby>かける</strong>のが<ruby>不便<rt>ふべん</rt></ruby>です。",
+              "speakEx": "雨が降ると出かけるのが不便です。",
+              "exKr": "비가 오면 외출하기가 불편해요."
+            },
+            {
+              "id": "1207_v11",
+              "jpHtml": "<ruby>不便<rt>ふべん</rt></ruby>",
+              "speakWord": "ふべん",
+              "meaning": "불편하다 (な형용사)",
+              "note": "便利(べんり)의 반대말이에요. 명사를 꾸밀 땐 不便な〜.",
+              "exHtml": "<ruby>傘<rt>かさ</rt></ruby>を<ruby>持<rt>も</rt></ruby>つのはちょっと<strong><ruby>不便<rt>ふべん</rt></ruby></strong>です。",
+              "speakEx": "傘を持つのはちょっと不便です。",
+              "exKr": "우산을 들고 다니는 건 좀 불편해요."
+            },
+            {
+              "id": "1207_v12",
+              "jpHtml": "<ruby>聞<rt>き</rt></ruby>きたいこと",
+              "speakWord": "ききたいこと",
+              "meaning": "묻고 싶은 것",
+              "note": "질문이 있다고 말할 때 質問があります 외에 자연스럽게 쓸 수 있는 표현이에요.",
+              "exHtml": "<ruby>先生<rt>せんせい</rt></ruby>に<strong><ruby>聞<rt>き</rt></ruby>きたいこと</strong>があります。",
+              "speakEx": "先生に聞きたいことがあります。",
+              "exKr": "선생님께 묻고 싶은 게 있어요."
+            }
+          ],
+          "grammar": [
+            {
+              "id": "1207_g1",
+              "category": "오프닝",
+              "sectionLabel": "날씨 대답 · 명확하게 말하기",
+              "beforeHtml": "<ruby>雨<rt>あめ</rt></ruby><ruby>大丈夫<rt>だいじょうぶ</rt></ruby>です。",
+              "afterHtml": "こちらは<ruby>雨<rt>あめ</rt></ruby>が<strong><ruby>降<rt>ふ</rt></ruby>っていません</strong>。",
+              "speakAfter": "こちらは雨が降っていません。",
+              "reason": "'비 안 와요'를 말할 때 雨大丈夫です 대신 雨が降っていません이라고 하면 의미가 훨씬 분명해요."
+            },
+            {
+              "id": "1207_g2",
+              "category": "결제·환전",
+              "sectionLabel": "카드 결제 · 조사 が 살리기",
+              "beforeHtml": "<ruby>少<rt>すこ</rt></ruby>ない<ruby>金額<rt>きんがく</rt></ruby>でもカード<ruby>使<rt>つか</rt></ruby>えるので。",
+              "afterHtml": "<ruby>少<rt>すこ</rt></ruby>ない<ruby>金額<rt>きんがく</rt></ruby>でもカード<strong>が</strong><ruby>使<rt>つか</rt></ruby>えるので、<ruby>問題<rt>もんだい</rt></ruby>ないです。",
+              "speakAfter": "少ない金額でもカードが使えるので、問題ないです。",
+              "reason": "가능형 使える 앞에는 조사 が를 붙여 주고, ので 뒤의 결론(問題ないです)까지 이어 주면 완벽해요."
+            },
+            {
+              "id": "1207_g3",
+              "category": "결제·환전",
+              "sectionLabel": "가능 표현 · 〜ことができる",
+              "beforeHtml": "<ruby>小銭<rt>こぜに</rt></ruby>とカードを<ruby>一緒<rt>いっしょ</rt></ruby>に<strong><ruby>支払<rt>しはら</rt></ruby>うできます</strong>から。",
+              "afterHtml": "<ruby>小銭<rt>こぜに</rt></ruby>とカードを<ruby>一緒<rt>いっしょ</rt></ruby>に<strong><ruby>支払<rt>しはら</rt></ruby>うことができます</strong>ので。",
+              "speakAfter": "小銭とカードを一緒に支払うことができますので。",
+              "reason": "동사 기본형 뒤에 바로 できます를 붙일 수 없어요. 반드시 こと를 넣어 支払うことができます로 써요."
+            },
+            {
+              "id": "1207_g4",
+              "category": "프리토킹",
+              "sectionLabel": "날씨 조건 · なら vs たら",
+              "beforeHtml": "<ruby>雨<rt>あめ</rt></ruby>が<ruby>降<rt>ふ</rt></ruby>る<strong>なら</strong>…",
+              "afterHtml": "<ruby>雨<rt>あめ</rt></ruby>が<strong><ruby>降<rt>ふ</rt></ruby>ったら</strong>、<ruby>家<rt>いえ</rt></ruby>でゆっくり<ruby>休<rt>やす</rt></ruby>みます。",
+              "speakAfter": "雨が降ったら、家でゆっくり休みます。",
+              "reason": "なら는 상대의 말을 받아 조건을 걸 때 주로 써요. '비가 오면' 같은 일반 가정은 たら가 자연스러워요."
+            },
+            {
+              "id": "1207_g5",
+              "category": "프리토킹",
+              "sectionLabel": "동사 명사화 · 出かけるの",
+              "beforeHtml": "<ruby>外<rt>そと</rt></ruby>に<ruby>出<rt>で</rt></ruby>る<strong>こと</strong>がちょっと<ruby>不便<rt>ふべん</rt></ruby>です。",
+              "afterHtml": "<strong><ruby>出<rt>で</rt></ruby>かけるの</strong>が<ruby>少<rt>すこ</rt></ruby>し<ruby>不便<rt>ふべん</rt></ruby>です。",
+              "speakAfter": "出かけるのが少し不便です。",
+              "reason": "外に出る 대신 出かける를 쓰고, 느낌·평가 형용사(不便) 앞에서는 こと보다 の가 회화체에 잘 어울려요."
+            },
+            {
+              "id": "1207_g6",
+              "category": "프리토킹",
+              "sectionLabel": "주말 일정 · 정중체 + 予定",
+              "beforeHtml": "<ruby>計画<rt>けいかく</rt></ruby>がないです。<ruby>家<rt>いえ</rt></ruby>で<ruby>休<rt>やす</rt></ruby>む。",
+              "afterHtml": "まだ<strong><ruby>予定<rt>よてい</rt></ruby>はありません</strong>。<ruby>家<rt>いえ</rt></ruby>でゆっくり<strong><ruby>休<rt>やす</rt></ruby>みます</strong>。",
+              "speakAfter": "まだ予定はありません。家でゆっくり休みます。",
+              "reason": "개인 일정은 計画보다 予定가 자연스럽고, 문장 끝은 반말(休む) 대신 정중체(休みます)로 맞춰요."
+            }
+          ],
+          "patterns": [
+            {
+              "num": "패턴 ①",
+              "title": "동사 + ことができます (こと 빼먹지 않기)",
+              "desc": "동사 뒤에 바로 できます를 붙이는 실수가 자주 나와요. 동사 기본형 + ことができます를 한 세트로 기억해요.",
+              "examples": [
+                {
+                  "id": "1207_p1_e1",
+                  "label": "결제할 수 있다",
+                  "jpHtml": "カードで<strong><ruby>支払<rt>しはら</rt></ruby>うことができます</strong>。",
+                  "speak": "カードで支払うことができます。",
+                  "sub": "카드로 결제할 수 있어요."
+                },
+                {
+                  "id": "1207_p1_e2",
+                  "label": "환전할 수 있다",
+                  "jpHtml": "バスの中で<strong><ruby>両替<rt>りょうがえ</rt></ruby>することができます</strong>。",
+                  "speak": "バスの中で両替することができます。",
+                  "sub": "버스 안에서 환전할 수 있어요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ②",
+              "title": "가정 조건은 たら 먼저 떠올리기",
+              "desc": "한국어 '~하면'을 なら로 직역하기 쉬운데, 일상적인 상황 가정에는 たら가 거의 항상 자연스러워요.",
+              "examples": [
+                {
+                  "id": "1207_p2_e1",
+                  "label": "비가 오면",
+                  "jpHtml": "<ruby>雨<rt>あめ</rt></ruby>が<strong><ruby>降<rt>ふ</rt></ruby>ったら</strong>、<ruby>家<rt>いえ</rt></ruby>にいます。",
+                  "speak": "雨が降ったら、家にいます。",
+                  "sub": "비가 오면 집에 있어요."
+                },
+                {
+                  "id": "1207_p2_e2",
+                  "label": "동전이 없으면",
+                  "jpHtml": "<ruby>小銭<rt>こぜに</rt></ruby>が<strong>なかったら</strong>、<ruby>両替<rt>りょうがえ</rt></ruby>します。",
+                  "speak": "小銭がなかったら、両替します。",
+                  "sub": "동전이 없으면 환전해요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ③",
+              "title": "막히는 일상 단어 바로 일본어로 되묻기",
+              "desc": "거스름돈(お釣り), 늘어나다(増える), 무인(無人), 흙(土), 불편하다(不便)처럼 순간 안 떠오를 때 바로 써 보세요.",
+              "examples": [],
+              "emergency": [
+                {
+                  "id": "1207_p3_em1",
+                  "label": "묻고 싶은 것이 있을 때",
+                  "jpHtml": "<ruby>先生<rt>せんせい</rt></ruby>に<strong><ruby>聞<rt>き</rt></ruby>きたいこと</strong>があります。",
+                  "speak": "先生に聞きたいことがあります。",
+                  "sub": "선생님께 묻고 싶은 게 있어요."
+                },
+                {
+                  "id": "1207_p3_em2",
+                  "label": "단어가 생각 안 날 때",
+                  "jpHtml": "「거스름돈」は<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか？",
+                  "speak": "日本語で何と言いますか？",
+                  "sub": "일본어로 뭐라고 해요?"
+                }
+              ]
+            },
+            {
+              "num": "패턴 ④",
+              "title": "긴 설명을 짧은 동사로 줄이기",
+              "desc": "外に出ること → 出かけるの처럼 일본어 고유 동사로 줄이면 문장이 훨씬 매끄러워져요.",
+              "examples": [
+                {
+                  "id": "1207_p4_e1",
+                  "label": "외출하기 불편하다",
+                  "jpHtml": "<strong><ruby>出<rt>で</rt></ruby>かけるの</strong>が<ruby>少<rt>すこ</rt></ruby>し<ruby>不便<rt>ふべん</rt></ruby>です。",
+                  "speak": "出かけるのが少し不便です。",
+                  "sub": "외출하는 게 조금 불편해요."
+                },
+                {
+                  "id": "1207_p4_e2",
+                  "label": "큰돈을 잔돈으로 깨다",
+                  "jpHtml": "1000<ruby>円札<rt>えんさつ</rt></ruby>を<strong><ruby>崩<rt>くず</rt></ruby>したい</strong>です。",
+                  "speak": "千円札を崩したいです。",
+                  "sub": "천 엔 지폐를 잔돈으로 바꾸고 싶어요."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "id": "1207_q1",
+              "kr": "천 엔 지폐를 100엔 동전으로 잔돈을 바꿀 수 있나요?",
+              "jpHtml": "1000<ruby>円札<rt>えんさつ</rt></ruby>を100<ruby>円玉<rt>えんだま</rt></ruby>に<strong><ruby>崩<rt>くず</rt></ruby>すことができますか</strong>？",
+              "speak": "千円札を百円玉に崩すことができますか？",
+              "tip": "포인트: 1000円札 + 100円玉 + 崩すことができますか"
+            },
+            {
+              "id": "1207_q2",
+              "kr": "동전과 카드를 함께 결제할 수 있어요.",
+              "jpHtml": "<ruby>小銭<rt>こぜに</rt></ruby>とカードを<ruby>一緒<rt>いっしょ</rt></ruby>に<strong><ruby>支払<rt>しはら</rt></ruby>うことができます</strong>。",
+              "speak": "小銭とカードを一緒に支払うことができます。",
+              "tip": "포인트: 동사 기본형 + ことができます (こと 필수!)"
+            },
+            {
+              "id": "1207_q3",
+              "kr": "이 버스는 거스름돈이 안 나오니까 미리 환전해 주세요.",
+              "jpHtml": "このバスは<strong>お<ruby>釣<rt>つ</rt></ruby>り</strong>が<ruby>出<rt>で</rt></ruby>ないので、<ruby>前<rt>まえ</rt></ruby>もって<ruby>両替<rt>りょうがえ</rt></ruby>してください。",
+              "speak": "このバスはお釣りが出ないので、前もって両替してください。",
+              "tip": "포인트: お釣りが出ない + 両替する"
+            },
+            {
+              "id": "1207_q4",
+              "kr": "최근 한국에는 무인 가게가 많이 늘어났어요.",
+              "jpHtml": "<ruby>最近<rt>さいきん</rt></ruby>、<ruby>韓国<rt>かんこく</rt></ruby>には<strong><ruby>無人<rt>むじん</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby></strong>がたくさん<strong><ruby>増<rt>ふ</rt></ruby>えました</strong>。",
+              "speak": "最近、韓国には無人のお店がたくさん増えました。",
+              "tip": "포인트: 無人のお店 + 増えました"
+            },
+            {
+              "id": "1207_q5",
+              "kr": "비가 오면 외출하는 게 조금 불편하지만, 흙 냄새는 좋아해요.",
+              "jpHtml": "<ruby>雨<rt>あめ</rt></ruby>が<strong><ruby>降<rt>ふ</rt></ruby>ったら</strong><strong><ruby>出<rt>で</rt></ruby>かけるの</strong>が<ruby>少<rt>すこ</rt></ruby>し<ruby>不便<rt>ふべん</rt></ruby>ですが、<strong><ruby>土<rt>つち</rt></ruby>の<ruby>匂<rt>にお</rt></ruby>い</strong>は<ruby>好<rt>す</rt></ruby>きです。",
+              "speak": "雨が降ったら出かけるのが少し不便ですが、土の匂いは好きです。",
+              "tip": "포인트: 雨が降ったら + 出かけるのが不便 + 土の匂い"
+            },
+            {
+              "id": "1207_q6",
+              "kr": "주말에는 아직 예정이 없어서 집에서 푹 쉴 거예요.",
+              "jpHtml": "<ruby>週末<rt>しゅうまつ</rt></ruby>はまだ<strong><ruby>予定<rt>よてい</rt></ruby>がない</strong>ので、<ruby>家<rt>いえ</rt></ruby>でゆっくり<strong><ruby>休<rt>やす</rt></ruby>みます</strong>。",
+              "speak": "週末はまだ予定がないので、家でゆっくり休みます。",
+              "tip": "포인트: 予定がない (計画 X) + ゆっくり休みます"
+            }
+          ]
         },
         {
-          id: '2026-12-02',
-          date: '2026-12-02',
-          dateLabel: '2026년 12월 2일',
-          teacher: 'M.M',
-          title: '버스 운임표 읽기와 한일 교통비·식대 비교',
-          summary: '進む, 少しずつ, 両替え, 乗り換え 할인 및 회사 교통비·점심 식대 이야기',
-          ready: false
+          "id": "2026-12-02",
+          "date": "2026-12-02",
+          "dateLabel": "2026년 12월 2일",
+          "teacher": "M.M",
+          "title": "버스 운임표 읽기와 한일 교통비·식대 비교",
+          "summary": "進む, 少しずつ, 両替え, 乗り換え 할인 및 회사 교통비·점심 식대 이야기",
+          "ready": true,
+          "goals": [
+            {
+              "title": "'~해야 한다' 동사 ない형 어간 정확히 만들기",
+              "desc": "<strong class=\"jp\">払うなければ</strong>가 아니라 <strong class=\"jp\">払わなければいけません</strong>처럼 ない형 어간(払わ) 뒤에 <strong class=\"jp\">なければいけない</strong>를 붙여요."
+            },
+            {
+              "title": "명사 부정은 〜ではない / 〜じゃない로",
+              "desc": "<strong class=\"jp\">無料はない</strong>가 아니라 <strong class=\"jp\">無料ではないです / 無料じゃないです</strong>로 명사 부정을 정확히 연결해요."
+            },
+            {
+              "title": "목적어 조사 を와 자연스러운 회화 어휘 쓰기",
+              "desc": "<strong class=\"jp\">猫が探す</strong>→<strong class=\"jp\">猫を探す</strong>, <strong class=\"jp\">ガソリン金額</strong>→<strong class=\"jp\">ガソリン代</strong>, <strong class=\"jp\">使用する</strong>→<strong class=\"jp\">使う</strong>로 자연스럽게 다듬어요."
+            }
+          ],
+          "vocab": [
+            {
+              "id": "1202_v1",
+              "jpHtml": "<ruby>進<rt>すす</rt></ruby>む",
+              "speakWord": "すすむ",
+              "meaning": "앞으로 나아가다, (계획이) 진행되다",
+              "note": "버스가 다음 정류장으로 나아갈 때도 쓰고, 計画が進む(계획이 진행되다)처럼도 써요.",
+              "exHtml": "バスが<strong><ruby>進<rt>すす</rt></ruby>む</strong>と<ruby>運賃<rt>うんちん</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がります。",
+              "speakEx": "バスが進むと運賃が上がります。",
+              "exKr": "버스가 앞으로 갈수록 운임이 올라가요."
+            },
+            {
+              "id": "1202_v2",
+              "jpHtml": "<ruby>少<rt>すこ</rt></ruby>しずつ",
+              "speakWord": "すこしずつ",
+              "meaning": "조금씩",
+              "note": "〜ずつ는 '~씩'이라는 뜻이에요. 1つずつ(하나씩)와 함께 꼭 익혀 두세요.",
+              "exHtml": "<ruby>日本語<rt>にほんご</rt></ruby>が<strong><ruby>少<rt>すこ</rt></ruby>しずつ</strong><ruby>上手<rt>じょうず</rt></ruby>になっています。",
+              "speakEx": "日本語が少しずつ上手になっています。",
+              "exKr": "일본어가 조금씩 늘고 있어요."
+            },
+            {
+              "id": "1202_v3",
+              "jpHtml": "<ruby>上<rt>あ</rt></ruby>がる",
+              "speakWord": "あがる",
+              "meaning": "오르다",
+              "note": "요금, 물가, 기름값이 오를 때 高くなる 대신 上がる를 쓰면 훨씬 자연스러워요.",
+              "exHtml": "<ruby>最近<rt>さいきん</rt></ruby>、ガソリン<ruby>代<rt>だい</rt></ruby>が<strong><ruby>上<rt>あ</rt></ruby>がりました</strong>。",
+              "speakEx": "最近、ガソリン代が上がりました。",
+              "exKr": "요즘 기름값이 올랐어요."
+            },
+            {
+              "id": "1202_v4",
+              "jpHtml": "<ruby>両替<rt>りょうがえ</rt></ruby>（りょうがえ）",
+              "speakWord": "りょうがえ",
+              "meaning": "환전, 잔돈 바꾸기",
+              "note": "외화 환전뿐 아니라 지폐를 동전으로 바꿀 때도 両替라고 해요.",
+              "exHtml": "<ruby>降<rt>お</rt></ruby>りる<ruby>前<rt>まえ</rt></ruby>に<strong><ruby>両替<rt>りょうがえ</rt></ruby></strong>しておきます。",
+              "speakEx": "降りる前に両替しておきます。",
+              "exKr": "내리기 전에 미리 잔돈으로 바꿔 둬요."
+            },
+            {
+              "id": "1202_v5",
+              "jpHtml": "お<ruby>札<rt>さつ</rt></ruby> / <ruby>小銭<rt>こぜに</rt></ruby>",
+              "speakWord": "おさつ、こぜに",
+              "meaning": "지폐 / 동전(잔돈)",
+              "note": "현금을 지폐와 동전으로 나누어 말할 때 쓰는 기본 짝꿍 단어예요.",
+              "exHtml": "<strong><ruby>小銭<rt>こぜに</rt></ruby></strong>がないので<strong>お<ruby>札<rt>さつ</rt></ruby></strong>を<ruby>崩<rt>くず</rt></ruby>します。",
+              "speakEx": "小銭がないのでお札を崩します。",
+              "exKr": "동전이 없어서 지폐를 잔돈으로 바꿔요."
+            },
+            {
+              "id": "1202_v6",
+              "jpHtml": "<ruby>電光掲示板<rt>でんこうけいじばん</rt></ruby>",
+              "speakWord": "でんこうけいじばん",
+              "meaning": "전광판",
+              "note": "버스 앞쪽 위에 번호별 요금이 뜨는 화면을 말해요.",
+              "exHtml": "<ruby>前<rt>まえ</rt></ruby>の<strong><ruby>電光掲示板<rt>でんこうけいじばん</rt></ruby></strong>で<ruby>運賃<rt>うんちん</rt></ruby>を<ruby>確認<rt>かくにん</rt></ruby>します。",
+              "speakEx": "前の電光掲示板で運賃を確認します。",
+              "exKr": "앞쪽 전광판에서 운임을 확인해요."
+            },
+            {
+              "id": "1202_v7",
+              "jpHtml": "<ruby>着<rt>つ</rt></ruby>く / <ruby>探<rt>さが</rt></ruby>す",
+              "speakWord": "つく、さがす",
+              "meaning": "도착하다 / 찾다",
+              "note": "집에 도착하면(家に着いたら) 고양이를 찾는다(猫を探す) 문장으로 연습했어요.",
+              "exHtml": "<ruby>家<rt>いえ</rt></ruby>に<strong><ruby>着<rt>つ</rt></ruby>いたら</strong><ruby>猫<rt>ねこ</rt></ruby>を<strong><ruby>探<rt>さが</rt></ruby>します</strong>。",
+              "speakEx": "家に着いたら猫を探します。",
+              "exKr": "집에 도착하면 고양이를 찾아요."
+            },
+            {
+              "id": "1202_v8",
+              "jpHtml": "〜なければいけない",
+              "speakWord": "なければいけない",
+              "meaning": "~해야 한다",
+              "note": "동사의 ない형에서 い를 빼고 ければいけない(정중형: いけません)을 붙여요.",
+              "exHtml": "<ruby>自分<rt>じぶん</rt></ruby>で<ruby>払<rt>はら</rt></ruby>わ<strong>なければいけません</strong>。",
+              "speakEx": "自分で払わなければいけません。",
+              "exKr": "직접 내야 해요."
+            },
+            {
+              "id": "1202_v9",
+              "jpHtml": "<ruby>羨<rt>うらや</rt></ruby>ましい",
+              "speakWord": "うらやましい",
+              "meaning": "부럽다",
+              "note": "일본 회사에서 교통비를 지원해 준다는 말에 자연스럽게 리액션할 수 있는 표현이에요.",
+              "exHtml": "<ruby>交通費<rt>こうつうひ</rt></ruby>が<ruby>出<rt>で</rt></ruby>るなんて<strong><ruby>羨<rt>うらや</rt></ruby>ましい</strong>です。",
+              "speakEx": "交通費が出るなんて羨ましいです。",
+              "exKr": "교통비가 나온다니 부럽네요."
+            },
+            {
+              "id": "1202_v10",
+              "jpHtml": "<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えの<ruby>割引<rt>わりびき</rt></ruby>",
+              "speakWord": "のりかえのわりびき",
+              "meaning": "환승 할인",
+              "note": "한국의 버스↔지하철 환승 할인 제도를 설명할 때 유용한 표현이에요.",
+              "exHtml": "<ruby>韓国<rt>かんこく</rt></ruby>には<strong><ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えの<ruby>割引<rt>わりびき</rt></ruby></strong>があります。",
+              "speakEx": "韓国には乗り換えの割引があります。",
+              "exKr": "한국에는 환승 할인이 있어요."
+            },
+            {
+              "id": "1202_v11",
+              "jpHtml": "その<ruby>代<rt>か</rt></ruby>わりに",
+              "speakWord": "そのかわりに",
+              "meaning": "그 대신에",
+              "note": "앞의 단점이나 조건 대신 다른 장점을 이어 말할 때 쓰는 접속 표현이에요.",
+              "exHtml": "<ruby>交通費<rt>こうつうひ</rt></ruby>は<ruby>出<rt>で</rt></ruby>ませんが、<strong>その<ruby>代<rt>か</rt></ruby>わりに</strong>ランチが<ruby>安<rt>やす</rt></ruby>いです。",
+              "speakEx": "交通費は出ませんが、その代わりにランチが安いです。",
+              "exKr": "교통비는 안 나오지만 그 대신에 점심이 저렴해요."
+            },
+            {
+              "id": "1202_v12",
+              "jpHtml": "<ruby>交通費<rt>こうつうひ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>してくれる",
+              "speakWord": "こうつうひをだしてくれる",
+              "meaning": "교통비를 지원해 주다",
+              "note": "돈을 부담해 주다는 お金を出す로 표현해요. 정기권은 定期(ていき)라고 해요.",
+              "exHtml": "<ruby>会社<rt>かいしゃ</rt></ruby>が<strong><ruby>交通費<rt>こうつうひ</rt></ruby>を<ruby>出<rt>だ</rt></ruby>してくれます</strong>。",
+              "speakEx": "会社が交通費を出してくれます。",
+              "exKr": "회사가 교통비를 지원해 줘요."
+            },
+            {
+              "id": "1202_v13",
+              "jpHtml": "ガソリン<ruby>代<rt>だい</rt></ruby> / <ruby>負担<rt>ふたん</rt></ruby>になる",
+              "speakWord": "ガソリンだい、ふたんになる",
+              "meaning": "기름값(주유비) / 부담이 되다",
+              "note": "ガソリン金額 대신 ガソリン代라고 해요. 전기세(電気代), 식비(食費)와 같은 패턴이에요.",
+              "exHtml": "<strong>ガソリン<ruby>代<rt>だい</rt></ruby></strong>が<ruby>上<rt>あ</rt></ruby>がって<strong><ruby>負担<rt>ふたん</rt></ruby>になります</strong>。",
+              "speakEx": "ガソリン代が上がって負担になります。",
+              "exKr": "기름값이 올라서 부담이 돼요."
+            }
+          ],
+          "grammar": [
+            {
+              "id": "1202_g1",
+              "category": "교재·표현",
+              "sectionLabel": "조건·조사 · 着いたら + を",
+              "beforeHtml": "<ruby>家<rt>いえ</rt></ruby>に<ruby>帰<rt>かえ</rt></ruby>る<strong>なら</strong><ruby>猫<rt>ねこ</rt></ruby><strong>が</strong><ruby>探<rt>さが</rt></ruby>します。",
+              "afterHtml": "<ruby>家<rt>いえ</rt></ruby>に<strong><ruby>着<rt>つ</rt></ruby>いたら</strong><ruby>猫<rt>ねこ</rt></ruby><strong>を</strong><ruby>探<rt>さが</rt></ruby>します。",
+              "speakAfter": "家に着いたら猫を探します。",
+              "reason": "'집에 도착하면'은 着いたら, '고양이를 찾다'는 목적격 조사 を(猫を探す)를 써야 해요."
+            },
+            {
+              "id": "1202_g2",
+              "category": "교재·표현",
+              "sectionLabel": "필수 의무 · 払わなければいけません",
+              "beforeHtml": "<strong><ruby>払<rt>はら</rt></ruby>うなければ</strong>いけない。",
+              "afterHtml": "<strong><ruby>払<rt>はら</rt></ruby>わなければ</strong>いけません。",
+              "speakAfter": "払わなければいけません。",
+              "reason": "う로 끝나는 1그룹 동사(払う)의 ない형은 わ단(払わない)이므로 払わなければいけません이 맞아요."
+            },
+            {
+              "id": "1202_g3",
+              "category": "교통·회사",
+              "sectionLabel": "회화 어휘 · 使用する vs 使う",
+              "beforeHtml": "ICカードを<strong><ruby>使用<rt>しよう</rt></ruby>しました</strong>。",
+              "afterHtml": "ICカードを<strong><ruby>使<rt>つか</rt></ruby>っていました</strong>。",
+              "speakAfter": "ICカードを使っていました。",
+              "reason": "使用する는 안내문·문어체 느낌이에요. 일상 대화에서는 使う(使っていました)가 훨씬 자연스러워요."
+            },
+            {
+              "id": "1202_g4",
+              "category": "교통·회사",
+              "sectionLabel": "교통비 지원 · 구체적으로 표현하기",
+              "beforeHtml": "<ruby>交通費<rt>こうつうひ</rt></ruby>はないです。",
+              "afterHtml": "<ruby>交通費<rt>こうつうひ</rt></ruby>を<strong><ruby>出<rt>だ</rt></ruby>してくれる<ruby>会社<rt>かいしゃ</rt></ruby>は<ruby>少<rt>すく</rt></ruby>ない</strong>です。",
+              "speakAfter": "交通費を出してくれる会社は少ないです。",
+              "reason": "交通費はない라고 하면 교통비 자체가 없다는 뜻처럼 들려요. '지원해 주는 회사가 적다'로 풀면 정확해요."
+            },
+            {
+              "id": "1202_g5",
+              "category": "교통·회사",
+              "sectionLabel": "기름값 표현 · ガソリン代",
+              "beforeHtml": "ガソリン<strong><ruby>金額<rt>きんがく</rt></ruby></strong>が<ruby>高<rt>たか</rt></ruby>くなりました。",
+              "afterHtml": "ガソリン<strong><ruby>代<rt>だい</rt></ruby></strong>が<strong><ruby>上<rt>あ</rt></ruby>がって</strong><ruby>負担<rt>ふたん</rt></ruby>になります。",
+              "speakAfter": "ガソリン代が上がって負担になります。",
+              "reason": "한국어 '기름값'은 ガソリン代, 값이 오르는 건 上がる를 쓰는 것이 자연스러운 일본어예요."
+            },
+            {
+              "id": "1202_g6",
+              "category": "교통·회사",
+              "sectionLabel": "명사 부정 · 無料ではない",
+              "beforeHtml": "<ruby>無料<rt>むりょう</rt></ruby><strong>はない</strong>です。",
+              "afterHtml": "<ruby>無料<rt>むりょう</rt></ruby><strong>ではない</strong>です。/ <ruby>無料<rt>むりょう</rt></ruby><strong>じゃない</strong>です。",
+              "speakAfter": "無料ではないです。",
+              "reason": "명사를 부정할 때는 はない가 아니라 ではない(회화체: じゃない)를 붙여야 해요."
+            },
+            {
+              "id": "1202_g7",
+              "category": "교통·회사",
+              "sectionLabel": "본인 부담 · 自分で払う",
+              "beforeHtml": "<strong><ruby>自分<rt>じぶん</rt></ruby><ruby>金額<rt>きんがく</rt></ruby></strong>…",
+              "afterHtml": "<strong><ruby>自分<rt>じぶん</rt></ruby>で<ruby>払<rt>はら</rt></ruby>わなければいけません</strong>。",
+              "speakAfter": "自分で払わなければいけません。",
+              "reason": "'본인 부담'을 명사로 직역하려다 막힐 땐 동사 문장(自分で払う: 직접 내다)으로 풀면 훨씬 쉬워요."
+            }
+          ],
+          "patterns": [
+            {
+              "num": "패턴 ①",
+              "title": "목적어 조사 を 놓치지 않기 (が vs を)",
+              "desc": "무엇을 찾거나 먹을 때 대상 뒤에 が가 아니라 を를 붙이는 연습이 필요해요.",
+              "examples": [
+                {
+                  "id": "1202_p1_e1",
+                  "label": "대상을 찾다",
+                  "jpHtml": "<ruby>猫<rt>ねこ</rt></ruby><strong>を</strong><ruby>探<rt>さが</rt></ruby>します。",
+                  "speak": "猫を探します。",
+                  "sub": "고양이를 찾아요. (猫が探す X)"
+                },
+                {
+                  "id": "1202_p1_e2",
+                  "label": "교통비를 지원하다",
+                  "jpHtml": "<ruby>交通費<rt>こうつうひ</rt></ruby><strong>を</strong><ruby>出<rt>だ</rt></ruby>してくれます。",
+                  "speak": "交通費を出してくれます。",
+                  "sub": "교통비를 지원해 줘요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ②",
+              "title": "명사 부정 〜ではない / 〜じゃない",
+              "desc": "無料はない, 初めてはない처럼 명사 뒤에 바로 はない를 붙이는 습관을 じゃない로 바꿔요.",
+              "examples": [
+                {
+                  "id": "1202_p2_e1",
+                  "label": "무료가 아니다",
+                  "jpHtml": "<ruby>無料<rt>むりょう</rt></ruby><strong>じゃないです</strong>。",
+                  "speak": "無料じゃないです。",
+                  "sub": "무료가 아니에요."
+                },
+                {
+                  "id": "1202_p2_e2",
+                  "label": "처음이 아니다",
+                  "jpHtml": "<ruby>初<rt>はじ</rt></ruby>めて<strong>じゃないです</strong>。",
+                  "speak": "初めてじゃないです。",
+                  "sub": "처음이 아니에요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ③",
+              "title": "〜なければいけません 동사 변형",
+              "desc": "동사 기본형에 그대로 붙이지 말고 반드시 ない형으로 먼저 바꾼 뒤 연결해요.",
+              "examples": [
+                {
+                  "id": "1202_p3_e1",
+                  "label": "払う → 払わなければ",
+                  "jpHtml": "<ruby>自分<rt>じぶん</rt></ruby>で<strong><ruby>払<rt>はら</rt></ruby>わなければいけません</strong>。",
+                  "speak": "自分で払わなければいけません。",
+                  "sub": "직접 내야 해요."
+                },
+                {
+                  "id": "1202_p3_e2",
+                  "label": "両替する → 両替しなければ",
+                  "jpHtml": "<ruby>小銭<rt>こぜに</rt></ruby>に<strong><ruby>両替<rt>りょうがえ</rt></ruby>しなければいけません</strong>。",
+                  "speak": "小銭に両替しなければいけません。",
+                  "sub": "동전으로 바꿔야 해요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ④",
+              "title": "딱딱한 한자어 대신 일상 회화 어휘",
+              "desc": "使用 → 使う, ガソリン金額 → ガソリン代처럼 원어민이 입으로 쓰는 단어로 바꿔 말해요.",
+              "examples": [
+                {
+                  "id": "1202_p4_e1",
+                  "label": "카드를 쓰다",
+                  "jpHtml": "ICカードを<strong><ruby>使<rt>つか</rt></ruby>っていました</strong>。",
+                  "speak": "ICカードを使っていました。",
+                  "sub": "IC카드를 쓰고 있었어요."
+                },
+                {
+                  "id": "1202_p4_e2",
+                  "label": "기름값이 오르다",
+                  "jpHtml": "<strong>ガソリン<ruby>代<rt>だい</rt></ruby></strong>が<ruby>上<rt>あ</rt></ruby>がりました。",
+                  "speak": "ガソリン代が上がりました。",
+                  "sub": "기름값이 올랐어요."
+                }
+              ],
+              "emergency": [
+                {
+                  "id": "1202_p4_em1",
+                  "label": "앞뒤 조건을 자연스럽게 이을 때",
+                  "jpHtml": "〜ですが、<strong>その<ruby>代<rt>か</rt></ruby>わりに</strong>〜です。",
+                  "speak": "その代わりに。",
+                  "sub": "~이지만, 그 대신에 ~해요."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "id": "1202_q1",
+              "kr": "집에 도착하면 먼저 고양이를 찾아요.",
+              "jpHtml": "<ruby>家<rt>いえ</rt></ruby>に<strong><ruby>着<rt>つ</rt></ruby>いたら</strong>、まず<ruby>猫<rt>ねこ</rt></ruby><strong>を</strong><ruby>探<rt>さが</rt></ruby>します。",
+              "speak": "家に着いたら、まず猫を探します。",
+              "tip": "포인트: 着いたら + 猫を探す (조사 を!)"
+            },
+            {
+              "id": "1202_q2",
+              "kr": "버스가 앞으로 갈수록 운임이 조금씩 올라가요.",
+              "jpHtml": "バスが<strong><ruby>進<rt>すす</rt></ruby>む</strong>と、<ruby>運賃<rt>うんちん</rt></ruby>が<strong><ruby>少<rt>すこ</rt></ruby>しずつ<ruby>上<rt>あ</rt></ruby>がります</strong>。",
+              "speak": "バスが進むと、運賃が少しずつ上がります。",
+              "tip": "포인트: 進む + 少しずつ + 上がる"
+            },
+            {
+              "id": "1202_q3",
+              "kr": "무료가 아니라서 직접 돈을 내야 해요.",
+              "jpHtml": "<ruby>無料<rt>むりょう</rt></ruby><strong>ではない</strong>ので、<ruby>自分<rt>じぶん</rt></ruby>で<strong><ruby>払<rt>はら</rt></ruby>わなければいけません</strong>。",
+              "speak": "無料ではないので、自分で払わなければいけません。",
+              "tip": "포인트: 無料ではない + 払わなければいけません"
+            },
+            {
+              "id": "1202_q4",
+              "kr": "한국에는 교통비를 지원해 주는 회사가 적어요.",
+              "jpHtml": "<ruby>韓国<rt>かんこく</rt></ruby>には<ruby>交通費<rt>こうつうひ</rt></ruby>を<strong><ruby>出<rt>だ</rt></ruby>してくれる<ruby>会社<rt>かいしゃ</rt></ruby></strong>が<ruby>少<rt>すく</rt></ruby>ないです。",
+              "speak": "韓国には交通費を出してくれる会社が少ないです。",
+              "tip": "포인트: 交通費を出してくれる会社"
+            },
+            {
+              "id": "1202_q5",
+              "kr": "교통비는 안 나오지만, 그 대신에 환승 할인이 있어요.",
+              "jpHtml": "<ruby>交通費<rt>こうつうひ</rt></ruby>は<ruby>出<rt>で</rt></ruby>ませんが、<strong>その<ruby>代<rt>か</rt></ruby>わりに<ruby>乗<rt>の</rt></ruby>り<ruby>換<rt>か</rt></ruby>えの<ruby>割引<rt>わりびき</rt></ruby></strong>があります。",
+              "speak": "交通費は出ませんが、その代わりに乗り換えの割引があります。",
+              "tip": "포인트: その代わりに + 乗り換えの割引"
+            },
+            {
+              "id": "1202_q6",
+              "kr": "요즘 기름값이 올라서 조금 부담이 돼요.",
+              "jpHtml": "<ruby>最近<rt>さいきん</rt></ruby>、<strong>ガソリン<ruby>代<rt>だい</rt></ruby>が<ruby>上<rt>あ</rt></ruby>がって</strong>ちょっと<strong><ruby>負担<rt>ふたん</rt></ruby>になります</strong>。",
+              "speak": "最近、ガソリン代が上がってちょっと負担になります。",
+              "tip": "포인트: ガソリン代が上がる + 負担になる"
+            }
+          ]
         },
         {
           id: '2026-11-30',
@@ -1335,18 +2585,21 @@
               desc: '동작의 대상(を), 수단·도구(で), 질문 대상·기간당 빈도(に)가 자주 섞여요. 아래 3개 덩어리를 입에 붙여 두세요.',
               examples: [
                 {
+                  id: '1130_p1_e1',
                   label: '대상 · を',
                   jpHtml: '<ruby>車<rt>くるま</rt></ruby><strong>を</strong><ruby>運転<rt>うんてん</rt></ruby>する / <ruby>整理券<rt>せいりけん</rt></ruby><strong>を</strong><ruby>取<rt>と</rt></ruby>る',
                   speak: '車を運転する。整理券を取る。',
                   sub: '차를 운전하다 / 정리권을 뽑다'
                 },
                 {
+                  id: '1130_p1_e2',
                   label: '수단 · で',
                   jpHtml: '<ruby>車<rt>くるま</rt></ruby><strong>で</strong><ruby>移動<rt>いどう</rt></ruby>する / ICカード<strong>で</strong><ruby>払<rt>はら</rt></ruby>う',
                   speak: '車で移動する。ICカードで払う。',
                   sub: '차로 이동하다 / IC카드로 내다'
                 },
                 {
+                  id: '1130_p1_e3',
                   label: '대상·빈도 · に',
                   jpHtml: 'ChatGPT<strong>に</strong><ruby>聞<rt>き</rt></ruby>く / <ruby>1ヶ月<rt>いっかげつ</rt></ruby><strong>に</strong>2<ruby>回<rt>かい</rt></ruby>',
                   speak: 'ChatGPTに聞く。一ヶ月に二回。',
@@ -1360,18 +2613,21 @@
               desc: '습관에 가능형(行けます)을 쓰거나, 과거 경험에 현재형(寒いです)을 쓰거나, 명사에 바로 ます를 붙이는 실수가 나왔어요.',
               examples: [
                 {
+                  id: '1130_p2_e1',
                   label: '습관·빈도는 기본형',
                   jpHtml: '<ruby>月<rt>つき</rt></ruby>に2<ruby>回<rt>かい</rt></ruby>ぐらい<strong><ruby>行<rt>い</rt></ruby>きます</strong>。',
                   speak: '月に二回ぐらい行きます。',
                   sub: '한 달에 두 번 정도 가요. (능력일 때만 行けます)'
                 },
                 {
+                  id: '1130_p2_e2',
                   label: '과거 경험은 과거형 통일',
                   jpHtml: 'ちょっと<strong><ruby>寒<rt>さむ</rt></ruby>かったです</strong>けど、<ruby>楽<rt>たの</rt></ruby>しかったです。',
                   speak: 'ちょっと寒かったですけど、楽しかったです。',
                   sub: '조금 추웠지만 즐거웠어요.'
                 },
                 {
+                  id: '1130_p2_e3',
                   label: '명사 + 이유 연결',
                   jpHtml: '<ruby>交代勤務<rt>こうたいきんむ</rt></ruby><strong>なので</strong>、<ruby>休<rt>やす</rt></ruby>みが<ruby>違<rt>ちが</rt></ruby>います。',
                   speak: '交代勤務なので、休みが違います。',
@@ -1386,12 +2642,14 @@
               examples: [],
               emergency: [
                 {
+                  id: '1130_p3_em1',
                   label: '일본어로 뭐라고 하는지 물을 때',
                   jpHtml: '「○○」は<ruby>日本語<rt>にほんご</rt></ruby>で<ruby>何<rt>なん</rt></ruby>と<ruby>言<rt>い</rt></ruby>いますか？',
                   speak: '日本語で何と言いますか？',
                   sub: '"○○"는 일본어로 뭐라고 해요?'
                 },
                 {
+                  id: '1130_p3_em2',
                   label: '선생님이 말한 단어 뜻을 물을 때',
                   jpHtml: '「○○」って、どういう<ruby>意味<rt>いみ</rt></ruby>ですか？',
                   speak: 'どういう意味ですか？',
@@ -1405,18 +2663,21 @@
               desc: '한국어 문장을 단어 단위로 옮기면 표현이 겹치거나 어색해져요. 일본어 관용 덩어리째로 외워 두면 훨씬 빨라져요.',
               examples: [
                 {
+                  id: '1130_p4_e1',
                   label: 'もっと 생략',
                   jpHtml: '<ruby>電車<rt>でんしゃ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。',
                   speak: '電車の方が好きです。',
                   sub: '전철을 더 좋아해요. (もっと 불필요)'
                 },
                 {
+                  id: '1130_p4_e2',
                   label: '제시간에 오다',
                   jpHtml: '<ruby>時間通<rt>じかんどお</rt></ruby>りに<ruby>来<rt>き</rt></ruby>ます。',
                   speak: '時間通りに来ます。',
                   sub: '제시간에 와요. (正確に来ます 대신)'
                 },
                 {
+                  id: '1130_p4_e3',
                   label: '대체로 ~하다',
                   jpHtml: 'たいてい<ruby>前<rt>まえ</rt></ruby>から<ruby>乗<rt>の</rt></ruby>ります。',
                   speak: 'たいてい前から乗ります。',
@@ -1471,31 +2732,1050 @@
           ]
         },
         {
-          id: '2026-11-27',
-          date: '2026-11-27',
-          dateLabel: '2026년 11월 27일',
-          teacher: 'M.M',
-          title: '버스 시간표 읽기와 캠핑 계획 말하기',
-          summary: '乗りますか vs 乗れますか, 土日祝, 変わります vs 違います, 캠핑·드립커피 자유 대화',
-          ready: false
+          "id": "2026-11-27",
+          "date": "2026-11-27",
+          "dateLabel": "2026년 11월 27일",
+          "teacher": "M.M",
+          "title": "버스 시간표 읽기와 캠핑 계획 말하기",
+          "summary": "乗りますか vs 乗れますか, 土日祝, 変わります vs 違います, 캠핑·드립커피 자유 대화",
+          "ready": true,
+          "goals": [
+            {
+              "title": "탈것·목적지 조사 정확히 쓰기 (に vs の/を)",
+              "desc": "<strong class=\"jp\">会社の行く</strong>→<strong class=\"jp\">会社に行く</strong>, <strong class=\"jp\">地下鉄を乗る</strong>→<strong class=\"jp\">地下鉄に乗る</strong>처럼 行く·乗る 앞은 항상 <strong class=\"jp\">に</strong>를 써요."
+            },
+            {
+              "title": "정류장에서 탈 수 있는지 물을 땐 가능형 乗れますか",
+              "desc": "상대가 타는지 묻는 <strong class=\"jp\">乗りますか</strong>가 아니라 \"여기서 탈 수 있나요?\"인 <strong class=\"jp\">ここから乗れますか</strong>로 구분해요."
+            },
+            {
+              "title": "중복 표현 빼고 간결하게 말하기",
+              "desc": "<strong class=\"jp\">京都駅に行く行きのバス</strong>→<strong class=\"jp\">京都駅行きのバス</strong>, <strong class=\"jp\">妻と私、2人で</strong>→<strong class=\"jp\">妻と2人で</strong>처럼 군더더기를 덜어내요."
+            }
+          ],
+          "vocab": [
+            {
+              "id": "1127_v1",
+              "jpHtml": "バス<ruby>停<rt>てい</rt></ruby> / <ruby>時刻表<rt>じこくひょう</rt></ruby>",
+              "speakWord": "バスてい、じこくひょう",
+              "meaning": "버스 정류장 / 시간표",
+              "note": "일본 버스 정류장 기둥에 붙어 있는 시간표를 확인할 때 쓰는 핵심 단어예요.",
+              "exHtml": "<strong>バス<ruby>停<rt>てい</rt></ruby></strong>の<strong><ruby>時刻表<rt>じこくひょう</rt></ruby></strong>を<ruby>見<rt>み</rt></ruby>ます。",
+              "speakEx": "バス停の時刻表を見ます。",
+              "exKr": "버스 정류장의 시간표를 봐요."
+            },
+            {
+              "id": "1127_v2",
+              "jpHtml": "<ruby>土日祝<rt>どにちしゅく</rt></ruby> / <ruby>祝日<rt>しゅくじつ</rt></ruby>",
+              "speakWord": "どにちしゅく、しゅくじつ",
+              "meaning": "토·일·공휴일 / 공휴일",
+              "note": "일본 시간표는 平日(평일)과 土日祝(토·일·공휴일) 두 칸으로 나뉘어 있는 경우가 많아요.",
+              "exHtml": "<ruby>平日<rt>へいじつ</rt></ruby>と<strong><ruby>土日祝<rt>どにちしゅく</rt></ruby></strong>で<ruby>時間<rt>じかん</rt></ruby>が<ruby>変<rt>か</rt></ruby>わります。",
+              "speakEx": "平日と土日祝で時間が変わります。",
+              "exKr": "평일과 토·일·공휴일에 시간이 달라져요."
+            },
+            {
+              "id": "1127_v3",
+              "jpHtml": "うまく<ruby>乗<rt>の</rt></ruby>れる",
+              "speakWord": "うまくのれる",
+              "meaning": "문제없이 잘 타다",
+              "note": "うまく는 '능숙하게, 문제없이 잘'이라는 뜻으로 여행 회화에서 자주 써요.",
+              "exHtml": "<ruby>日本<rt>にほん</rt></ruby>のバスに<strong>うまく<ruby>乗<rt>の</rt></ruby>れました</strong>か？",
+              "speakEx": "日本のバスにうまく乗れましたか？",
+              "exKr": "일본 버스 문제없이 잘 타셨나요?"
+            },
+            {
+              "id": "1127_v4",
+              "jpHtml": "<ruby>乗<rt>の</rt></ruby>れますか",
+              "speakWord": "のれますか",
+              "meaning": "탈 수 있나요? (가능형)",
+              "note": "乗りますか(타시나요?)와 달리, 이 정류장에서 해당 버스를 탈 수 있는지 물을 때 써요.",
+              "exHtml": "<ruby>京都駅行<rt>きょうとえきゆ</rt></ruby>きのバスはここから<strong><ruby>乗<rt>の</rt></ruby>れますか</strong>？",
+              "speakEx": "京都駅行きのバスはここから乗れますか？",
+              "exKr": "교토역행 버스는 여기서 탈 수 있나요?"
+            },
+            {
+              "id": "1127_v5",
+              "jpHtml": "<ruby>変<rt>か</rt></ruby>わる",
+              "speakWord": "かわる",
+              "meaning": "바뀌다, 달라지다",
+              "note": "違う(다르다)와 비슷하지만, 요일이나 상황에 따라 시간표가 변동될 때 変わる를 써요.",
+              "exHtml": "<ruby>曜日<rt>ようび</rt></ruby>によって<ruby>時刻表<rt>じこくひょう</rt></ruby>が<strong><ruby>変<rt>か</rt></ruby>わります</strong>。",
+              "speakEx": "曜日によって時刻表が変わります。",
+              "exKr": "요일에 따라 시간표가 바뀌어요."
+            },
+            {
+              "id": "1127_v6",
+              "jpHtml": "<ruby>待<rt>ま</rt></ruby>ち<ruby>時間<rt>じかん</rt></ruby>",
+              "speakWord": "まちじかん",
+              "meaning": "대기 시간",
+              "note": "버스나 식당에서 기다리는 시간을 말할 때 유용해요.",
+              "exHtml": "<ruby>電光掲示板<rt>でんこうけいじばん</rt></ruby>で<strong><ruby>待<rt>ま</rt></ruby>ち<ruby>時間<rt>じかん</rt></ruby></strong>がわかります。",
+              "speakEx": "電光掲示板で待ち時間がわかります。",
+              "exKr": "전광판으로 대기 시간을 알 수 있어요."
+            },
+            {
+              "id": "1127_v7",
+              "jpHtml": "<ruby>遅<rt>おく</rt></ruby>れる",
+              "speakWord": "おくれる",
+              "meaning": "늦다, 지연되다",
+              "note": "버스나 전철이 예정 시간보다 늦을 때 써요. 반대말은 時間通りに来る(제시간에 오다).",
+              "exHtml": "<ruby>雨<rt>あめ</rt></ruby>の<ruby>日<rt>ひ</rt></ruby>はバスが<strong><ruby>遅<rt>おく</rt></ruby>れる</strong>ことがあります。",
+              "speakEx": "雨の日はバスが遅れることがあります。",
+              "exKr": "비 오는 날은 버스가 늦을 때가 있어요."
+            },
+            {
+              "id": "1127_v8",
+              "jpHtml": "<ruby>役立<rt>やくだ</rt></ruby>つ",
+              "speakWord": "やくだつ",
+              "meaning": "도움이 되다, 유용하다",
+              "note": "앱이나 정보가 여행에 도움이 될 때 役に立つ / 役立つ라고 해요.",
+              "exHtml": "このアプリは<ruby>旅行<rt>りょこう</rt></ruby>の<ruby>時<rt>とき</rt></ruby>にとても<strong><ruby>役立<rt>やくだ</rt></ruby>ちます</strong>。",
+              "speakEx": "このアプリは旅行の時にとても役立ちます。",
+              "exKr": "이 앱은 여행할 때 아주 도움이 돼요."
+            },
+            {
+              "id": "1127_v9",
+              "jpHtml": "<ruby>大人数<rt>おおにんずう</rt></ruby>",
+              "speakWord": "おおにんずう",
+              "meaning": "많은 인원, 대인원",
+              "note": "가족·친구 여러 명이 함께 캠핑 갈 때 쓰는 표현이에요. 반대는 少人数(しょうにんずう).",
+              "exHtml": "<ruby>大人数<rt>おおにんずう</rt></ruby>ではなく、<ruby>妻<rt>つま</rt></ruby>と2<ruby>人<rt>ふたり</rt></ruby>で<ruby>行<rt>い</rt></ruby>きます。",
+              "speakEx": "大人数ではなく、妻と二人で行きます。",
+              "exKr": "많은 인원이 아니라 아내와 둘이서 가요."
+            },
+            {
+              "id": "1127_v10",
+              "jpHtml": "<ruby>泊<rt>と</rt></ruby>まる",
+              "speakWord": "とまる",
+              "meaning": "숙박하다, 묵다",
+              "note": "1박 2일은 1泊(いっぱく)2日(ふつか), 1박 묵는다는 1泊泊まります라고 해요.",
+              "exHtml": "キャンプ<ruby>場<rt>じょう</rt></ruby>に1<ruby>泊<rt>ぱく</rt></ruby><strong><ruby>泊<rt>と</rt></ruby>まります</strong>。",
+              "speakEx": "キャンプ場に一泊泊まります。",
+              "exKr": "캠핑장에서 1박 묵어요."
+            },
+            {
+              "id": "1127_v11",
+              "jpHtml": "<ruby>慣<rt>な</rt></ruby>れている",
+              "speakWord": "なれている",
+              "meaning": "익숙하다",
+              "note": "자주 가는 캠핑장이라 익숙하다고 할 때 선생님이 써 준 표현이에요.",
+              "exHtml": "よく<ruby>行<rt>い</rt></ruby>くキャンプ<ruby>場<rt>じょう</rt></ruby>なので<strong><ruby>慣<rt>な</rt></ruby>れています</strong>。",
+              "speakEx": "よく行くキャンプ場なので慣れています。",
+              "exKr": "자주 가는 캠핑장이라 익숙해요."
+            },
+            {
+              "id": "1127_v12",
+              "jpHtml": "<ruby>材料<rt>ざいりょう</rt></ruby>を<ruby>買<rt>か</rt></ruby>っていく",
+              "speakWord": "ざいりょうをかっていく",
+              "meaning": "재료를 사서 가다",
+              "note": "〜ていく(~해서 가다)를 쓰면 준비해서 이동하는 느낌이 살아나요.",
+              "exHtml": "スーパーでバーベキューの<strong><ruby>材料<rt>ざいりょう</rt></ruby>を<ruby>買<rt>か</rt></ruby>っていきます</strong>。",
+              "speakEx": "スーパーでバーベキューの材料を買っていきます。",
+              "exKr": "마트에서 바비큐 재료를 사서 가요."
+            },
+            {
+              "id": "1127_v13",
+              "jpHtml": "お<ruby>湯<rt>ゆ</rt></ruby>を<ruby>沸<rt>わ</rt></ruby>かす",
+              "speakWord": "おゆをわかす",
+              "meaning": "물을 끓이다",
+              "note": "아침 캠핑에서 드립 커피를 내려 마시는 장면을 풍부하게 묘사할 수 있어요.",
+              "exHtml": "<ruby>朝<rt>あさ</rt></ruby>、バーナーで<strong>お<ruby>湯<rt>ゆ</rt></ruby>を<ruby>沸<rt>わ</rt></ruby>かして</strong>ドリップコーヒーをいれます。",
+              "speakEx": "朝、バーナーでお湯を沸かしてドリップコーヒーをいれます。",
+              "exKr": "아침에 버너로 물을 끓여서 드립 커피를 내려요."
+            }
+          ],
+          "grammar": [
+            {
+              "id": "1127_g1",
+              "category": "버스·교재",
+              "sectionLabel": "행선지 표현 · 行く行き 중복 제거",
+              "beforeHtml": "<ruby>京都駅<rt>きょうとえき</rt></ruby>に<strong><ruby>行<rt>い</rt></ruby>く<ruby>行<rt>ゆ</rt></ruby>き</strong>のバス",
+              "afterHtml": "<ruby>京都駅<rt>きょうとえき</rt></ruby><strong><ruby>行<rt>ゆ</rt></ruby>き</strong>のバス",
+              "speakAfter": "京都駅行きのバス",
+              "reason": "〜行き 자체에 '~행'이라는 뜻이 들어 있으므로 앞에 に行く를 겹쳐 쓰지 않아요."
+            },
+            {
+              "id": "1127_g2",
+              "category": "버스·교재",
+              "sectionLabel": "가능형 질문 · 乗りますか vs 乗れますか",
+              "beforeHtml": "こちらで<strong><ruby>乗<rt>の</rt></ruby>りますか</strong>？",
+              "afterHtml": "ここから<strong><ruby>乗<rt>の</rt></ruby>れますか</strong>？",
+              "speakAfter": "ここから乗れますか？",
+              "reason": "'여기서 탈 수 있나요?'를 물을 땐 가능형 乗れますか와 출발점 ここから를 써요."
+            },
+            {
+              "id": "1127_g3",
+              "category": "통근·교통",
+              "sectionLabel": "목적지 조사 · 会社の行く X",
+              "beforeHtml": "<ruby>会社<rt>かいしゃ</rt></ruby><strong>の</strong><ruby>行<rt>い</rt></ruby>く<ruby>時<rt>とき</rt></ruby>は…",
+              "afterHtml": "<ruby>会社<rt>かいしゃ</rt></ruby><strong>に</strong><ruby>行<rt>い</rt></ruby>く<ruby>時<rt>とき</rt></ruby>は…",
+              "speakAfter": "会社に行く時は、地下鉄に乗ります。",
+              "reason": "동사 行く 앞에는 목적지 조사 に를 써야 해요. 명사끼리 연결하는 の는 올 수 없어요."
+            },
+            {
+              "id": "1127_g4",
+              "category": "통근·교통",
+              "sectionLabel": "탈것 조사 · 地下鉄を乗る X",
+              "beforeHtml": "<ruby>地下鉄<rt>ちかてつ</rt></ruby><strong>を</strong><ruby>乗<rt>の</rt></ruby>ります。",
+              "afterHtml": "<ruby>地下鉄<rt>ちかてつ</rt></ruby><strong>に</strong><ruby>乗<rt>の</rt></ruby>ります。/ <ruby>地下鉄<rt>ちかてつ</rt></ruby><strong>を</strong><ruby>使<rt>つか</rt></ruby>います。",
+              "speakAfter": "地下鉄に乗ります。",
+              "reason": "한국어 '지하철을 타다'에 끌려 を를 쓰기 쉽지만, 일본어 乗る 앞은 반드시 に예요."
+            },
+            {
+              "id": "1127_g5",
+              "category": "캠핑·프리토킹",
+              "sectionLabel": "동행 표현 · 私 생략하기",
+              "beforeHtml": "<ruby>妻<rt>つま</rt></ruby><strong>と<ruby>私<rt>わたし</rt></ruby></strong>、2<ruby>人<rt>ふたり</rt></ruby>で<ruby>行<rt>い</rt></ruby>きます。",
+              "afterHtml": "<ruby>妻<rt>つま</rt></ruby><strong>と2<ruby>人<rt>ふたり</rt></ruby>で</strong><ruby>行<rt>い</rt></ruby>きます。",
+              "speakAfter": "妻と二人で行きます。",
+              "reason": "화자가 나 자신인 게 분명하므로 私를 빼고 妻と2人で라고 하는 게 훨씬 자연스러워요."
+            },
+            {
+              "id": "1127_g6",
+              "category": "캠핑·프리토킹",
+              "sectionLabel": "명사 부정 · 初めてはない X",
+              "beforeHtml": "<ruby>初<rt>はじ</rt></ruby>めて<strong>はない</strong>です。",
+              "afterHtml": "<ruby>初<rt>はじ</rt></ruby>めて<strong>じゃない</strong>です。",
+              "speakAfter": "初めてじゃないです。",
+              "reason": "初めて(처음)를 부정할 때는 はない가 아니라 じゃない(또는 ではない)를 붙여요."
+            },
+            {
+              "id": "1127_g7",
+              "category": "캠핑·프리토킹",
+              "sectionLabel": "표현 확장 · 아침 커피 묘사",
+              "beforeHtml": "<ruby>朝<rt>あさ</rt></ruby>コーヒーを<ruby>飲<rt>の</rt></ruby>みます。",
+              "afterHtml": "<ruby>朝<rt>あさ</rt></ruby>、バーナーでお<ruby>湯<rt>ゆ</rt></ruby>を<ruby>沸<rt>わ</rt></ruby>かしてドリップコーヒーをいれます。",
+              "speakAfter": "朝、バーナーでお湯を沸かしてドリップコーヒーをいれます。",
+              "reason": "기본 문장도 맞지만, 과정(물을 끓여서 내리다: いれる)을 덧붙이면 캠핑 분위기가 살아나요."
+            }
+          ],
+          "patterns": [
+            {
+              "num": "패턴 ①",
+              "title": "行く · 乗る 앞의 조사는 항상 に",
+              "desc": "会社の行く, 地下鉄を乗る처럼 한국어 조사에 이끌려 の나 を가 나오기 쉬워요.",
+              "examples": [
+                {
+                  "id": "1127_p1_e1",
+                  "label": "목적지 · に行く",
+                  "jpHtml": "<ruby>会社<rt>かいしゃ</rt></ruby><strong>に</strong><ruby>行<rt>い</rt></ruby>く / キャンプ<ruby>場<rt>じょう</rt></ruby><strong>に</strong><ruby>行<rt>い</rt></ruby>く",
+                  "speak": "会社に行く。キャンプ場に行く。",
+                  "sub": "회사에 가다 / 캠핑장에 가다"
+                },
+                {
+                  "id": "1127_p1_e2",
+                  "label": "탈것 · に乗る",
+                  "jpHtml": "<ruby>地下鉄<rt>ちかてつ</rt></ruby><strong>に</strong><ruby>乗<rt>の</rt></ruby>る / バス<strong>に</strong><ruby>乗<rt>の</rt></ruby>る",
+                  "speak": "地下鉄に乗る。バスに乗る。",
+                  "sub": "지하철을 타다 / 버스를 타다"
+                }
+              ]
+            },
+            {
+              "num": "패턴 ②",
+              "title": "가능형(乗れますか) vs 기본형(乗りますか)",
+              "desc": "여행 중 '~할 수 있나요?'를 물을 때는 가능형으로 바꿔서 질문해야 의도가 정확히 전달돼요.",
+              "examples": [
+                {
+                  "id": "1127_p2_e1",
+                  "label": "여기서 탈 수 있나요?",
+                  "jpHtml": "ここから<strong><ruby>乗<rt>の</rt></ruby>れますか</strong>？",
+                  "speak": "ここから乗れますか？",
+                  "sub": "가능 여부 질문"
+                },
+                {
+                  "id": "1127_p2_e2",
+                  "label": "잘 탈 수 있었어요",
+                  "jpHtml": "うまく<strong><ruby>乗<rt>の</rt></ruby>れました</strong>。",
+                  "speak": "うまく乗れました。",
+                  "sub": "문제없이 잘 탔어요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ③",
+              "title": "불필요한 중복 단어 덜어내기",
+              "desc": "に行く行き, 妻と私2人で처럼 의미가 겹치는 말을 빼면 원어민처럼 깔끔해져요.",
+              "examples": [
+                {
+                  "id": "1127_p3_e1",
+                  "label": "~행 버스",
+                  "jpHtml": "<ruby>京都駅<rt>きょうとえき</rt></ruby><strong><ruby>行<rt>ゆ</rt></ruby>き</strong>のバス",
+                  "speak": "京都駅行きのバス",
+                  "sub": "교토역행 버스 (行く 생략)"
+                },
+                {
+                  "id": "1127_p3_e2",
+                  "label": "아내와 둘이서",
+                  "jpHtml": "<ruby>妻<rt>つま</rt></ruby><strong>と2<ruby>人<rt>ふたり</rt></ruby>で</strong><ruby>行<rt>い</rt></ruby>きます。",
+                  "speak": "妻と二人で行きます。",
+                  "sub": "아내와 둘이서 가요. (私 생략)"
+                }
+              ]
+            },
+            {
+              "num": "패턴 ④",
+              "title": "부정 연결(じゃない) & 정류장 비상 문장",
+              "desc": "初めてじゃない처럼 명사 부정을 정확히 쓰고, 정류장에서 헷갈릴 때 바로 물을 문장을 챙겨 두세요.",
+              "examples": [
+                {
+                  "id": "1127_p4_e1",
+                  "label": "처음이 아니에요",
+                  "jpHtml": "<ruby>初<rt>はじ</rt></ruby>めて<strong>じゃないです</strong>。",
+                  "speak": "初めてじゃないです。",
+                  "sub": "初めてはない X"
+                }
+              ],
+              "emergency": [
+                {
+                  "id": "1127_p4_em1",
+                  "label": "정류장 확인 비상 문장",
+                  "jpHtml": "すみません、〇〇<ruby>行<rt>ゆ</rt></ruby>きのバスはここから<strong><ruby>乗<rt>の</rt></ruby>れますか</strong>？",
+                  "speak": "すみません、このバスはここから乗れますか？",
+                  "sub": "실례지만 OO행 버스는 여기서 탈 수 있나요?"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "id": "1127_q1",
+              "kr": "실례지만 교토역행 버스는 여기서 탈 수 있나요?",
+              "jpHtml": "すみません、<ruby>京都駅<rt>きょうとえき</rt></ruby><strong><ruby>行<rt>ゆ</rt></ruby>き</strong>のバスはここから<strong><ruby>乗<rt>の</rt></ruby>れますか</strong>？",
+              "speak": "すみません、京都駅行きのバスはここから乗れますか？",
+              "tip": "포인트: 京都駅行き + ここから乗れますか (가능형!)"
+            },
+            {
+              "id": "1127_q2",
+              "kr": "평일과 토·일·공휴일에 버스 시간표가 바뀌어요.",
+              "jpHtml": "<ruby>平日<rt>へいじつ</rt></ruby>と<strong><ruby>土日祝<rt>どにちしゅく</rt></ruby></strong>でバスの<ruby>時刻表<rt>じこくひょう</rt></ruby>が<strong><ruby>変<rt>か</rt></ruby>わります</strong>。",
+              "speak": "平日と土日祝でバスの時刻表が変わります。",
+              "tip": "포인트: 土日祝 + 時刻表が変わる"
+            },
+            {
+              "id": "1127_q3",
+              "kr": "회사에 갈 때는 보통 지하철을 타요.",
+              "jpHtml": "<ruby>会社<rt>かいしゃ</rt></ruby><strong>に</strong><ruby>行<rt>い</rt></ruby>く<ruby>時<rt>とき</rt></ruby>は、<ruby>普段<rt>ふだん</rt></ruby><ruby>地下鉄<rt>ちかてつ</rt></ruby><strong>に</strong><ruby>乗<rt>の</rt></ruby>ります。",
+              "speak": "会社に行く時は、普段地下鉄に乗ります。",
+              "tip": "포인트: 会社に行く (に!) + 地下鉄に乗る (に!)"
+            },
+            {
+              "id": "1127_q4",
+              "kr": "이번 주말에 아내와 둘이서 캠핑장에 1박 묵으러 가요.",
+              "jpHtml": "<ruby>今週末<rt>こんしゅうまつ</rt></ruby>、<ruby>妻<rt>つま</rt></ruby>と2<ruby>人<rt>ふたり</rt></ruby>でキャンプ<ruby>場<rt>じょう</rt></ruby>に1<ruby>泊<rt>ぱく</rt></ruby><strong><ruby>泊<rt>と</rt></ruby>まり</strong>に<ruby>行<rt>い</rt></ruby>きます。",
+              "speak": "今週末、妻と二人でキャンプ場に一泊泊まりに行きます。",
+              "tip": "포인트: 妻と2人で (私 생략) + 泊まる"
+            },
+            {
+              "id": "1127_q5",
+              "kr": "자주 가는 캠핑장이라 처음이 아니고 익숙해요.",
+              "jpHtml": "よく<ruby>行<rt>い</rt></ruby>くキャンプ<ruby>場<rt>じょう</rt></ruby>なので、<ruby>初<rt>はじ</rt></ruby>めて<strong>じゃない</strong>し<strong><ruby>慣<rt>な</rt></ruby>れています</strong>。",
+              "speak": "よく行くキャンプ場なので、初めてじゃないし慣れています。",
+              "tip": "포인트: 初めてじゃない + 慣れています"
+            },
+            {
+              "id": "1127_q6",
+              "kr": "재료를 사서 가고, 아침에는 물을 끓여서 드립 커피를 내려요.",
+              "jpHtml": "<ruby>材料<rt>ざいりょう</rt></ruby>を<ruby>買<rt>か</rt></ruby>っていって、<ruby>朝<rt>あさ</rt></ruby>はお<ruby>湯<rt>ゆ</rt></ruby>を<ruby>沸<rt>わ</rt></ruby>かしてドリップコーヒーをいれます。",
+              "speak": "材料を買っていって、朝はお湯を沸かしてドリップコーヒーをいれます。",
+              "tip": "포인트: 材料を買っていく + お湯を沸かす"
+            }
+          ]
         },
         {
-          id: '2026-11-16',
-          date: '2026-11-16',
-          dateLabel: '2026년 11월 16일',
-          teacher: 'M.M',
-          title: '드럭스토어·약국에서 묻기 & 식습관·양고기',
-          summary: '目薬, 未開封, 室温保存, 匂いを嗅ぐ, 〜ことにする 표현과 양고기 저녁 이야기',
-          ready: false
+          "id": "2026-11-16",
+          "date": "2026-11-16",
+          "dateLabel": "2026년 11월 16일",
+          "teacher": "M.M",
+          "title": "드럭스토어·약국에서 묻기 & 식습관·양고기",
+          "summary": "目薬, 未開封, 室温保存, 匂いを嗅ぐ, 〜ことにする 표현과 양고기 저녁 이야기",
+          "ready": true,
+          "goals": [
+            {
+              "title": "비슷한 동사 使う(쓰다) vs 作る(만들다) 구분",
+              "desc": "요리를 만든다고 할 때 <strong class=\"jp\">パスタを使います</strong>가 아니라 <strong class=\"jp\">パスタを作ります</strong>로 정확히 구분해서 말해요."
+            },
+            {
+              "title": "보관 위치 조사 に와 이유 대답 〜からです 익히기",
+              "desc": "물건을 두는 곳은 <strong class=\"jp\">光が当たらない場所に保管する</strong>(に), \"왜요?\"라는 질문에는 <strong class=\"jp\">好きなお店だからです</strong>로 답해요."
+            },
+            {
+              "title": "유통기한·보관법·음식 핵심 표현 입에 붙이기",
+              "desc": "<strong class=\"jp\">未開封</strong>, <strong class=\"jp\">期限が切れる</strong>, <strong class=\"jp\">匂いを嗅ぐ</strong>, <strong class=\"jp\">〜ことにした</strong>(~하기로 했다)를 바로 써먹을 수 있게 정리해요."
+            }
+          ],
+          "vocab": [
+            {
+              "id": "1116_v1",
+              "jpHtml": "<ruby>目薬<rt>めぐすり</rt></ruby>",
+              "speakWord": "めぐすり",
+              "meaning": "안약",
+              "note": "일본 드럭스토어에서 가장 많이 사는 약 중 하나예요.",
+              "exHtml": "この<strong><ruby>目薬<rt>めぐすり</rt></ruby></strong>はどのぐらい<ruby>持<rt>も</rt></ruby>ちますか？",
+              "speakEx": "この目薬はどのぐらい持ちますか？",
+              "exKr": "이 안약은 얼마나 오래가나요?"
+            },
+            {
+              "id": "1116_v2",
+              "jpHtml": "<ruby>未開封<rt>みかいふう</rt></ruby>",
+              "speakWord": "みかいふう",
+              "meaning": "미개봉 (뜯지 않은 상태)",
+              "note": "개봉 후는 開封後(かいふうご)라고 해요.",
+              "exHtml": "<strong><ruby>未開封<rt>みかいふう</rt></ruby></strong>なら<ruby>長<rt>なが</rt></ruby>く<ruby>持<rt>も</rt></ruby>ちます。",
+              "speakEx": "未開封なら長く持ちます。",
+              "exKr": "미개봉이라면 오래가요."
+            },
+            {
+              "id": "1116_v3",
+              "jpHtml": "<ruby>長<rt>なが</rt></ruby>く<ruby>持<rt>も</rt></ruby>つ",
+              "speakWord": "ながくもつ",
+              "meaning": "오래가다, 오래 유지되다",
+              "note": "식품이나 약, 배터리가 오래 유지된다고 할 때 아주 자주 쓰는 표현이에요.",
+              "exHtml": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby>に<ruby>入<rt>い</rt></ruby>れると<strong><ruby>長<rt>なが</rt></ruby>く<ruby>持<rt>も</rt></ruby>ちます</strong>。",
+              "speakEx": "冷蔵庫に入れると長く持ちます。",
+              "exKr": "냉장고에 넣으면 오래가요."
+            },
+            {
+              "id": "1116_v4",
+              "jpHtml": "<ruby>賞味期限<rt>しょうみきげん</rt></ruby> / <ruby>使用期限<rt>しようきげん</rt></ruby>",
+              "speakWord": "しょうみきげん、しようきげん",
+              "meaning": "유통기한(맛있게 먹는 기한) / 사용기한",
+              "note": "식품은 賞味期限(또는 消費期限), 약이나 화장품은 使用期限이라고 해요.",
+              "exHtml": "<strong><ruby>使用期限<rt>しようきげん</rt></ruby></strong>が<ruby>切<rt>き</rt></ruby>れた<ruby>薬<rt>くすり</rt></ruby>は<ruby>捨<rt>す</rt></ruby>てます。",
+              "speakEx": "使用期限が切れた薬は捨てます。",
+              "exKr": "사용기한이 지난 약은 버려요."
+            },
+            {
+              "id": "1116_v5",
+              "jpHtml": "<ruby>室温保存<rt>しつおんほぞん</rt></ruby> / <ruby>保管<rt>ほかん</rt></ruby>",
+              "speakWord": "しつおんほぞん、ほかん",
+              "meaning": "실온 보관 / 보관",
+              "note": "약이나 식재료 보관법을 물을 때 保存(ほぞん)과 保管(ほかん) 모두 써요.",
+              "exHtml": "これは<strong><ruby>室温保存<rt>しつおんほぞん</rt></ruby></strong>で<ruby>大丈夫<rt>だいじょうぶ</rt></ruby>ですか？",
+              "speakEx": "これは室温保存で大丈夫ですか？",
+              "exKr": "이건 실온 보관해도 괜찮나요?"
+            },
+            {
+              "id": "1116_v6",
+              "jpHtml": "<ruby>光<rt>ひかり</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たらない<ruby>場所<rt>ばしょ</rt></ruby>",
+              "speakWord": "ひかりがあたらないばしょ",
+              "meaning": "빛이 닿지 않는 곳",
+              "note": "직사광선을 피해서 보관하라는 안내에서 자주 나오는 표현이에요.",
+              "exHtml": "<strong><ruby>光<rt>ひかり</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たらない<ruby>場所<rt>ばしょ</rt></ruby></strong>に<ruby>保管<rt>ほかん</rt></ruby>してください。",
+              "speakEx": "光が当たらない場所に保管してください。",
+              "exKr": "빛이 닿지 않는 곳에 보관해 주세요."
+            },
+            {
+              "id": "1116_v7",
+              "jpHtml": "<ruby>匂<rt>にお</rt></ruby>いを<ruby>嗅<rt>か</rt></ruby>ぐ / <ruby>捨<rt>す</rt></ruby>てる",
+              "speakWord": "においをかぐ、すてる",
+              "meaning": "냄새를 맡다 / 버리다",
+              "note": "유통기한이 지난 음식을 확인해 볼 때 '냄새를 맡아보다(嗅いでみる)'라고 해요.",
+              "exHtml": "まず<strong><ruby>匂<rt>にお</rt></ruby>いを<ruby>嗅<rt>か</rt></ruby>いでみて</strong>、ダメなら<strong><ruby>捨<rt>す</rt></ruby>てます</strong>。",
+              "speakEx": "まず匂いを嗅いでみて、ダメなら捨てます。",
+              "exKr": "먼저 냄새를 맡아 보고, 안 될 것 같으면 버려요."
+            },
+            {
+              "id": "1116_v8",
+              "jpHtml": "さつまいも / <ruby>焼<rt>や</rt></ruby>き<ruby>芋<rt>いも</rt></ruby>",
+              "speakWord": "さつまいも、やきいも",
+              "meaning": "고구마 / 군고구마",
+              "note": "いも만 말하면 헷갈릴 수 있어요. 고구마는 さつまいも, 감자는 じゃがいも예요.",
+              "exHtml": "<ruby>冬<rt>ふゆ</rt></ruby>は<ruby>温<rt>あたた</rt></ruby>かい<strong><ruby>焼<rt>や</rt></ruby>き<ruby>芋<rt>いも</rt></ruby></strong>が<ruby>美味<rt>おい</rt></ruby>しいです。",
+              "speakEx": "冬は温かい焼き芋が美味しいです。",
+              "exKr": "겨울에는 따뜻한 군고구마가 맛있어요."
+            },
+            {
+              "id": "1116_v9",
+              "jpHtml": "<ruby>得意<rt>とくい</rt></ruby>な<ruby>料理<rt>りょうり</rt></ruby>",
+              "speakWord": "とくいなりょうり",
+              "meaning": "자신 있는 요리",
+              "note": "잘하는 것·특기를 말할 때 上手보다 내 자신에 대해선 得意를 쓰는 게 자연스러워요.",
+              "exHtml": "<strong><ruby>得意<rt>とくい</rt></ruby>な<ruby>料理<rt>りょうり</rt></ruby></strong>はトマトパスタです。",
+              "speakEx": "得意な料理はトマトパスタです。",
+              "exKr": "자신 있는 요리는 토마토 파스타예요."
+            },
+            {
+              "id": "1116_v10",
+              "jpHtml": "<ruby>羊<rt>ひつじ</rt></ruby>のお<ruby>肉<rt>にく</rt></ruby> / <ruby>焼<rt>や</rt></ruby>いて<ruby>食<rt>た</rt></ruby>べる",
+              "speakWord": "ひつじのおにく、やいてたべる",
+              "meaning": "양고기 / 구워 먹다",
+              "note": "일본식 양고기 구이는 ジンギスカン(징기스칸)이라고 해요.",
+              "exHtml": "<ruby>今日<rt>きょう</rt></ruby>の<ruby>夕食<rt>ゆうしょく</rt></ruby>は<strong><ruby>羊<rt>ひつじ</rt></ruby>のお<ruby>肉<rt>にく</rt></ruby></strong>を<strong><ruby>焼<rt>や</rt></ruby>いて<ruby>食<rt>た</rt></ruby>べます</strong>。",
+              "speakEx": "今日の夕食は羊のお肉を焼いて食べます。",
+              "exKr": "오늘 저녁은 양고기를 구워 먹어요."
+            },
+            {
+              "id": "1116_v11",
+              "jpHtml": "<ruby>香辛料<rt>こうしんりょう</rt></ruby> / スパイス",
+              "speakWord": "こうしんりょう、スパイス",
+              "meaning": "향신료 / 스파이스",
+              "note": "양고기에 찍어 먹는 쯔란 같은 향신료를 설명할 때 쓸 수 있어요.",
+              "exHtml": "<strong>スパイス</strong>をつけて<ruby>食<rt>た</rt></ruby>べると<ruby>美味<rt>おい</rt></ruby>しいです。",
+              "speakEx": "スパイスをつけて食べると美味しいです。",
+              "exKr": "향신료를 찍어 먹으면 맛있어요."
+            },
+            {
+              "id": "1116_v12",
+              "jpHtml": "<ruby>高<rt>たか</rt></ruby>いイメージがある",
+              "speakWord": "たかいイメージがある",
+              "meaning": "비싸다는 인상이 있다",
+              "note": "단정 짓지 않고 '~라는 이미지가 있다'고 부드럽게 말할 때 아주 유용해요.",
+              "exHtml": "<ruby>羊<rt>ひつじ</rt></ruby>のお<ruby>肉<rt>にく</rt></ruby>はちょっと<strong><ruby>高<rt>たか</rt></ruby>いイメージがあります</strong>。",
+              "speakEx": "羊のお肉はちょっと高いイメージがあります。",
+              "exKr": "양고기는 조금 비싸다는 인상이 있어요."
+            },
+            {
+              "id": "1116_v13",
+              "jpHtml": "〜ことにした",
+              "speakWord": "ことにした",
+              "meaning": "~하기로 했다 (결정)",
+              "note": "동사 기본형 뒤에 ことにした를 붙여 스스로 내린 결정을 말해요.",
+              "exHtml": "<ruby>今夜<rt>こんや</rt></ruby>は<ruby>外食<rt>がいしょく</rt></ruby>する<strong>ことにしました</strong>。",
+              "speakEx": "今夜は外食することにしました。",
+              "exKr": "오늘 밤은 외식하기로 했어요."
+            }
+          ],
+          "grammar": [
+            {
+              "id": "1116_g1",
+              "category": "약국·보관",
+              "sectionLabel": "오래된 약 · 풀어서 설명하기",
+              "beforeHtml": "<ruby>古<rt>ふる</rt></ruby>い<ruby>薬<rt>くすり</rt></ruby>…",
+              "afterHtml": "<ruby>買<rt>か</rt></ruby>ってから<strong><ruby>時間<rt>じかん</rt></ruby>が<ruby>経<rt>た</rt></ruby>った</strong><ruby>薬<rt>くすり</rt></ruby>",
+              "speakAfter": "買ってから時間が経った薬",
+              "reason": "단순히 古い보다 '산 지 시간이 지난 약'이라고 풀면 약국에서 훨씬 정확하게 전해져요."
+            },
+            {
+              "id": "1116_g2",
+              "category": "약국·보관",
+              "sectionLabel": "고구마 명칭 · いも → さつまいも",
+              "beforeHtml": "いも",
+              "afterHtml": "<strong>さつまいも</strong>（감자는 じゃがいも）",
+              "speakAfter": "さつまいも",
+              "reason": "いも는 감자·고구마·토란을 통칭하는 말이라 고구마는 정확히 さつまいも라고 해야 해요."
+            },
+            {
+              "id": "1116_g3",
+              "category": "약국·보관",
+              "sectionLabel": "보관 위치 조사 · で vs に",
+              "beforeHtml": "<ruby>光<rt>ひかり</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たらない<ruby>場所<rt>ばしょ</rt></ruby><strong>で</strong><ruby>保存<rt>ほぞん</rt></ruby>します。",
+              "afterHtml": "<ruby>光<rt>ひかり</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たらない<ruby>場所<rt>ばしょ</rt></ruby><strong>に</strong><ruby>保管<rt>ほかん</rt></ruby>します。",
+              "speakAfter": "光が当たらない場所に保管します。",
+              "reason": "물건을 놓아두고 보관하는 위치(귀착점)에는 행동 장소 で가 아니라 に를 써요."
+            },
+            {
+              "id": "1116_g4",
+              "category": "요리·외식",
+              "sectionLabel": "동사 혼동 · 使う vs 作る",
+              "beforeHtml": "<ruby>最近<rt>さいきん</rt></ruby>パスタを<strong><ruby>使<rt>つか</rt></ruby>います</strong>。",
+              "afterHtml": "<ruby>最近<rt>さいきん</rt></ruby>パスタを<strong><ruby>作<rt>つく</rt></ruby>ります</strong>。",
+              "speakAfter": "最近パスタを作ります。",
+              "reason": "使う(쓰다/사용하다)와 作る(만들다)는 발음이 비슷해서 자주 섞여요. 요리는 作る예요!"
+            },
+            {
+              "id": "1116_g5",
+              "category": "요리·외식",
+              "sectionLabel": "요리 빈도 · 자연스러운 완곡 표현",
+              "beforeHtml": "<ruby>料理<rt>りょうり</rt></ruby>は<strong><ruby>良<rt>よ</rt></ruby>くはないですけど</strong><ruby>時々<rt>ときどき</rt></ruby>します。",
+              "afterHtml": "<ruby>料理<rt>りょうり</rt></ruby>は<strong>あまりしませんが</strong>、<ruby>時々<rt>ときどき</rt></ruby>します。",
+              "speakAfter": "料理はあまりしませんが、時々します。",
+              "reason": "'자주 안 한다'를 良くはない(좋지 않다) 대신 あまりしません(별로 안 해요)으로 말하면 자연스러워요."
+            },
+            {
+              "id": "1116_g6",
+              "category": "요리·외식",
+              "sectionLabel": "과거 경험 · 명사 과거형 でした",
+              "beforeHtml": "<ruby>野菜<rt>やさい</rt></ruby><strong>です</strong>。（예전에 냄새가 안 좋았던 음식）",
+              "afterHtml": "<ruby>野菜<rt>やさい</rt></ruby><strong>でした</strong>。",
+              "speakAfter": "野菜でした。",
+              "reason": "과거에 상해서 버렸던 음식 이야기이므로 명사 뒤도 でした로 과거 시제를 맞춰요."
+            },
+            {
+              "id": "1116_g7",
+              "category": "요리·외식",
+              "sectionLabel": "이유 대답 · 〜からです 붙이기",
+              "beforeHtml": "<ruby>好<rt>す</rt></ruby>きなお<ruby>店<rt>みせ</rt></ruby>です。（왜 거기 가기로 했나요?）",
+              "afterHtml": "<ruby>好<rt>す</rt></ruby>きなお<ruby>店<rt>みせ</rt></ruby><strong>だからです</strong>。/ <ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>行<rt>い</rt></ruby>きたかった<strong>からです</strong>。",
+              "speakAfter": "好きなお店だからです。",
+              "reason": "どうして(왜)로 물었을 때는 문장 끝에 〜からです(명사·な형용사는 だからです)를 붙이면 딱 떨어져요."
+            }
+          ],
+          "patterns": [
+            {
+              "num": "패턴 ①",
+              "title": "発音 주의! 使う(쓰다) vs 作る(만들다)",
+              "desc": "딱 한 글자 차이지만 뜻이 완전히 달라요. 요리는 作る, 도구·카드는 使う로 확실히 나눠요.",
+              "examples": [
+                {
+                  "id": "1116_p1_e1",
+                  "label": "만들다 · 作る",
+                  "jpHtml": "パスタを<strong><ruby>作<rt>つく</rt></ruby>ります</strong>。",
+                  "speak": "パスタを作ります。",
+                  "sub": "파스타를 만들어요."
+                },
+                {
+                  "id": "1116_p1_e2",
+                  "label": "사용하다 · 使う",
+                  "jpHtml": "スパイスを<strong><ruby>使<rt>つか</rt></ruby>います</strong>。",
+                  "speak": "スパイスを使います。",
+                  "sub": "향신료를 사용해요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ②",
+              "title": "보관·위치 동사는 に와 짝꿍",
+              "desc": "어딘가에 넣어 두거나 보관할 때는 で가 아니라 に를 써요.",
+              "examples": [
+                {
+                  "id": "1116_p2_e1",
+                  "label": "빛이 안 닿는 곳에 보관",
+                  "jpHtml": "<ruby>光<rt>ひかり</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たらない<ruby>場所<rt>ばしょ</rt></ruby><strong>に</strong><ruby>保管<rt>ほかん</rt></ruby>します。",
+                  "speak": "光が当たらない場所に保管します。",
+                  "sub": "빛이 닿지 않는 곳에 보관해요."
+                },
+                {
+                  "id": "1116_p2_e2",
+                  "label": "냉장고에 보관",
+                  "jpHtml": "<ruby>冷蔵庫<rt>れいぞうこ</rt></ruby><strong>に</strong><ruby>保存<rt>ほぞん</rt></ruby>します。",
+                  "speak": "冷蔵庫に保存します。",
+                  "sub": "냉장고에 보관해요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ③",
+              "title": "どうして 질문엔 〜からです로 답하기",
+              "desc": "이유를 묻는 질문에 단답으로 끝내지 말고 〜からです / 〜だからです를 붙여 보세요.",
+              "examples": [
+                {
+                  "id": "1116_p3_e1",
+                  "label": "명사 + だからです",
+                  "jpHtml": "<ruby>好<rt>す</rt></ruby>きなお<ruby>店<rt>みせ</rt></ruby><strong>だからです</strong>。",
+                  "speak": "好きなお店だからです。",
+                  "sub": "좋아하는 가게이기 때문이에요."
+                },
+                {
+                  "id": "1116_p3_e2",
+                  "label": "동사/형용사 + からです",
+                  "jpHtml": "<ruby>久<rt>ひさ</rt></ruby>しぶりに<ruby>食<rt>た</rt></ruby>べたかった<strong>からです</strong>。",
+                  "speak": "久しぶりに食べたかったからです。",
+                  "sub": "오랜만에 먹고 싶었기 때문이에요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ④",
+              "title": "생활 단어 인출 공백 메우기",
+              "desc": "미개봉(未開封), 냄새 맡다(匂いを嗅ぐ), 버리다(捨てる), 양고기(羊のお肉), 굽다(焼く)처럼 일상 단어가 막힐 때를 대비해요.",
+              "examples": [
+                {
+                  "id": "1116_p4_e1",
+                  "label": "결정 표현",
+                  "jpHtml": "<ruby>今日<rt>きょう</rt></ruby>は<ruby>外食<rt>がいしょく</rt></ruby>する<strong>ことにしました</strong>。",
+                  "speak": "今日は外食することにしました。",
+                  "sub": "오늘은 외식하기로 했어요."
+                }
+              ],
+              "emergency": [
+                {
+                  "id": "1116_p4_em1",
+                  "label": "약국에서 보관법 묻기",
+                  "jpHtml": "これはどこに<strong><ruby>保管<rt>ほかん</rt></ruby>すればいいですか</strong>？",
+                  "speak": "これはどこに保管すればいいですか？",
+                  "sub": "이건 어디에 보관하면 되나요?"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "id": "1116_q1",
+              "kr": "이 안약은 미개봉이라면 얼마나 오래가나요?",
+              "jpHtml": "この<strong><ruby>目薬<rt>めぐすり</rt></ruby></strong>は<strong><ruby>未開封<rt>みかいふう</rt></ruby></strong>ならどのぐらい<strong><ruby>持<rt>も</rt></ruby>ちますか</strong>？",
+              "speak": "この目薬は未開封ならどのぐらい持ちますか？",
+              "tip": "포인트: 目薬 + 未開封 + 長く持つ(どのぐらい持ちますか)"
+            },
+            {
+              "id": "1116_q2",
+              "kr": "이 약은 빛이 닿지 않는 곳에 보관해 주세요.",
+              "jpHtml": "この<ruby>薬<rt>くすり</rt></ruby>は<strong><ruby>光<rt>ひかり</rt></ruby>が<ruby>当<rt>あ</rt></ruby>たらない<ruby>場所<rt>ばしょ</rt></ruby>に<ruby>保管<rt>ほかん</rt></ruby></strong>してください。",
+              "speak": "この薬は光が当たらない場所に保管してください。",
+              "tip": "포인트: 光が当たらない場所 + 조사 に + 保管"
+            },
+            {
+              "id": "1116_q3",
+              "kr": "유통기한이 지나면 먼저 냄새를 맡아 보고, 안 될 것 같으면 버려요.",
+              "jpHtml": "<ruby>賞味期限<rt>しょうみきげん</rt></ruby>が<ruby>切<rt>き</rt></ruby>れたら、まず<strong><ruby>匂<rt>にお</rt></ruby>いを<ruby>嗅<rt>か</rt></ruby>いでみて</strong>、ダメなら<strong><ruby>捨<rt>す</rt></ruby>てます</strong>。",
+              "speak": "賞味期限が切れたら、まず匂いを嗅いでみて、ダメなら捨てます。",
+              "tip": "포인트: 期限が切れる + 匂いを嗅いでみる + 捨てる"
+            },
+            {
+              "id": "1116_q4",
+              "kr": "요리는 별로 안 하지만, 가끔 토마토 파스타를 만들어요.",
+              "jpHtml": "<ruby>料理<rt>りょうり</rt></ruby>はあまりしませんが、<ruby>時々<rt>ときどき</rt></ruby>トマトパスタを<strong><ruby>作<rt>つく</rt></ruby>ります</strong>。",
+              "speak": "料理はあまりしませんが、時々トマトパスタを作ります。",
+              "tip": "포인트: あまりしません + 作る (使う X!)"
+            },
+            {
+              "id": "1116_q5",
+              "kr": "오늘 저녁은 좋아하는 가게에서 양고기를 구워 먹기로 했어요.",
+              "jpHtml": "<ruby>今日<rt>きょう</rt></ruby>の<ruby>夕食<rt>ゆうしょく</rt></ruby>は<ruby>好<rt>す</rt></ruby>きなお<ruby>店<rt>みせ</rt></ruby>で<strong><ruby>羊<rt>ひつじ</rt></ruby>のお<ruby>肉<rt>にく</rt></ruby>を<ruby>焼<rt>や</rt></ruby>いて<ruby>食<rt>た</rt></ruby>べることにしました</strong>。",
+              "speak": "今日の夕食は好きなお店で羊のお肉を焼いて食べることにしました。",
+              "tip": "포인트: 羊のお肉 + 焼いて食べる + 〜ことにしました"
+            },
+            {
+              "id": "1116_q6",
+              "kr": "양고기는 조금 비싸다는 인상이 있어요.",
+              "jpHtml": "<ruby>羊<rt>ひつじ</rt></ruby>のお<ruby>肉<rt>にく</rt></ruby>はちょっと<strong><ruby>高<rt>たか</rt></ruby>いイメージがあります</strong>。",
+              "speak": "羊のお肉はちょっと高いイメージがあります。",
+              "tip": "포인트: 〜イメージがある (~라는 인상이 있다)"
+            }
+          ]
         },
         {
-          id: '2026-11-13',
-          date: '2026-11-13',
-          dateLabel: '2026년 11월 13일',
-          teacher: 'M.M',
-          title: '일본에서 쇼핑하기 (구매 한도·선물·기념품)',
-          summary: '制限, 何個 vs 何本, お一人様3個まで, 頼まれて 및 시즈오카 기념품·차 이야기',
-          ready: false
+          "id": "2026-11-13",
+          "date": "2026-11-13",
+          "dateLabel": "2026년 11월 13일",
+          "teacher": "M.M",
+          "title": "일본에서 쇼핑하기 (구매 한도·선물·기념품)",
+          "summary": "制限, 何個 vs 何本, お一人様3個まで, 頼まれて 및 시즈오카 기념품·차 이야기",
+          "ready": true,
+          "goals": [
+            {
+              "title": "목적지·수동태 주체 조사는 に (で·が X)",
+              "desc": "<strong class=\"jp\">家で帰る</strong>→<strong class=\"jp\">家に帰る</strong>, <strong class=\"jp\">日本で行く</strong>→<strong class=\"jp\">日本に行く</strong>, <strong class=\"jp\">友達が頼まれた</strong>→<strong class=\"jp\">友達に頼まれた</strong>로 조사 <strong class=\"jp\">に</strong>를 정확히 잡아요."
+            },
+            {
+              "title": "물건 모양에 맞는 단위 고르기 (何個 vs 何本)",
+              "desc": "일반 물건은 <strong class=\"jp\">何個</strong>(또는 <strong class=\"jp\">いくつ</strong>), 술병처럼 길쭉한 병은 <strong class=\"jp\">何本（なんぼん）</strong>으로 세는 습관을 들여요."
+            },
+            {
+              "title": "동사 뒤 불필요한 の 빼기 & 수동태 頼まれる",
+              "desc": "<strong class=\"jp\">人気があるのお酒</strong>→<strong class=\"jp\">人気があるお酒</strong>로 중복 <strong class=\"jp\">の</strong>를 없애고, 친구에게 부탁받은 경험은 <strong class=\"jp\">友達に頼まれました</strong>로 말해요."
+            }
+          ],
+          "vocab": [
+            {
+              "id": "1113_v1",
+              "jpHtml": "<ruby>制限<rt>せいげん</rt></ruby>",
+              "speakWord": "せいげん",
+              "meaning": "제한",
+              "note": "구매 수량 제한(購入制限)이나 인원 제한을 말할 때 쓰는 단어예요.",
+              "exHtml": "この<ruby>商品<rt>しょうひん</rt></ruby>は<ruby>購入<rt>こうにゅう</rt></ruby>の<strong><ruby>制限<rt>せいげん</rt></ruby></strong>があります。",
+              "speakEx": "この商品は購入の制限があります。",
+              "exKr": "이 상품은 구매 제한이 있어요."
+            },
+            {
+              "id": "1113_v2",
+              "jpHtml": "<ruby>何本<rt>なんぼん</rt></ruby>（まで）",
+              "speakWord": "なんぼんまで",
+              "meaning": "몇 병(까지)",
+              "note": "술병(瓶), 캔(缶)이나 펜·우산처럼 길쭉한 물건은 個가 아니라 本(ほん/ぼん)으로 세요.",
+              "exHtml": "このお<ruby>酒<rt>さけ</rt></ruby>は1<ruby>人<rt>ひとり</rt></ruby><strong><ruby>何本<rt>なんぼん</rt></ruby>まで</strong><ruby>買<rt>か</rt></ruby>えますか？",
+              "speakEx": "このお酒は一人何本まで買えますか？",
+              "exKr": "이 술은 1인당 몇 병까지 살 수 있나요?"
+            },
+            {
+              "id": "1113_v3",
+              "jpHtml": "お<ruby>一人様<rt>ひとりさま</rt></ruby>3<ruby>個<rt>こ</rt></ruby>まで",
+              "speakWord": "おひとりさまさんこまで",
+              "meaning": "1인당 3개까지",
+              "note": "일본 드럭스토어나 마트 인기 상품 진열대에서 가장 자주 보이는 안내 문구예요.",
+              "exHtml": "「<strong>お<ruby>一人様<rt>ひとりさま</rt></ruby>3<ruby>個<rt>こ</rt></ruby>まで</strong>」と<ruby>書<rt>か</rt></ruby>いてあります。",
+              "speakEx": "「お一人様三個まで」と書いてあります。",
+              "exKr": "'1인당 3개까지'라고 적혀 있어요."
+            },
+            {
+              "id": "1113_v4",
+              "jpHtml": "<ruby>購入<rt>こうにゅう</rt></ruby> / いくつまで",
+              "speakWord": "こうにゅう、いくつまで",
+              "meaning": "구입 / 몇 개까지",
+              "note": "안내 표지판에는 購入가 많이 쓰이고, 말로 물을 땐 いくつまで(몇 개까지)가 편해요.",
+              "exHtml": "これは<strong>いくつまで</strong><ruby>買<rt>か</rt></ruby>えますか？",
+              "speakEx": "これはいくつまで買えますか？",
+              "exKr": "이건 몇 개까지 살 수 있나요?"
+            },
+            {
+              "id": "1113_v5",
+              "jpHtml": "<ruby>買<rt>か</rt></ruby>える<ruby>数<rt>かず</rt></ruby>が<ruby>決<rt>き</rt></ruby>まっています",
+              "speakWord": "かえるかずがきまっています",
+              "meaning": "살 수 있는 개수가 정해져 있어요",
+              "note": "구매 제한이 있다는 말을 쉽게 풀어서 설명할 때 쓰는 표현이에요.",
+              "exHtml": "<ruby>人気<rt>にんき</rt></ruby>なので<strong><ruby>買<rt>か</rt></ruby>える<ruby>数<rt>かず</rt></ruby>が<ruby>決<rt>き</rt></ruby>まっています</strong>。",
+              "speakEx": "人気なので買える数が決まっています。",
+              "exKr": "인기가 많아서 살 수 있는 개수가 정해져 있어요."
+            },
+            {
+              "id": "1113_v6",
+              "jpHtml": "〜のため",
+              "speakWord": "のため",
+              "meaning": "~이기 때문에 / ~을 위해",
+              "note": "가게 안내문에서 '인기 상품이기 때문에(人気商品のため)'처럼 이유를 격식 있게 쓸 때 나와요.",
+              "exHtml": "<ruby>人気商品<rt>にんきしょうひん</rt></ruby><strong>のため</strong>、お<ruby>一人様<rt>ひとりさま</rt></ruby>2<ruby>本<rt>ほん</rt></ruby>までです。",
+              "speakEx": "人気商品のため、お一人様二本までです。",
+              "exKr": "인기 상품이기 때문에 1인당 2병까지입니다."
+            },
+            {
+              "id": "1113_v7",
+              "jpHtml": "〜と<ruby>言<rt>い</rt></ruby>われたら",
+              "speakWord": "といわれたら",
+              "meaning": "~라는 말을 들으면",
+              "note": "말하다(言う)의 수동태(言われる) + 조건형(たら) 조합이에요.",
+              "exHtml": "「1<ruby>個<rt>こ</rt></ruby>まで」<strong>と<ruby>言<rt>い</rt></ruby>われたら</strong>ちょっと<ruby>悲<rt>かな</rt></ruby>しいです。",
+              "speakEx": "「一個まで」と言われたらちょっと悲しいです。",
+              "exKr": "'1개까지'라는 말을 들으면 좀 슬퍼요."
+            },
+            {
+              "id": "1113_v8",
+              "jpHtml": "<ruby>必要<rt>ひつよう</rt></ruby>なのに",
+              "speakWord": "ひつようなのに",
+              "meaning": "필요한데도",
+              "note": "なのに는 '~인데도(아쉽다/예상 밖이다)'라는 감정이 담겨요.",
+              "exHtml": "3<ruby>個<rt>こ</rt></ruby><strong><ruby>必要<rt>ひつよう</rt></ruby>なのに</strong>、1<ruby>個<rt>こ</rt></ruby>しか<ruby>買<rt>か</rt></ruby>えませんでした。",
+              "speakEx": "三個必要なのに、一個しか買えませんでした。",
+              "exKr": "3개 필요한데도 1개밖에 못 샀어요."
+            },
+            {
+              "id": "1113_v9",
+              "jpHtml": "<ruby>頼<rt>たの</rt></ruby>む / <ruby>頼<rt>たの</rt></ruby>まれる",
+              "speakWord": "たのむ、たのまれる",
+              "meaning": "부탁하다 / 부탁받다",
+              "note": "누구에게 부탁받았는지는 반드시 조사 に를 붙여 友達に頼まれる라고 말해요.",
+              "exHtml": "<ruby>友達<rt>ともだち</rt></ruby>に<ruby>日本酒<rt>にほんしゅ</rt></ruby>を<strong><ruby>頼<rt>たの</rt></ruby>まれました</strong>。",
+              "speakEx": "友達に日本酒を頼まれました。",
+              "exKr": "친구에게 사케를 부탁받았어요."
+            },
+            {
+              "id": "1113_v10",
+              "jpHtml": "お<ruby>土産<rt>みやげ</rt></ruby> / あげる",
+              "speakWord": "おみやげ、あげる",
+              "meaning": "여행 선물(기념품) / 주다",
+              "note": "여행 다녀와서 주변 사람에게 나눠 주는 선물은 プレゼント보다 お土産를 써요.",
+              "exHtml": "<ruby>静岡<rt>しずおか</rt></ruby>で<strong>お<ruby>土産<rt>みやげ</rt></ruby></strong>を<ruby>買<rt>か</rt></ruby>って<ruby>友達<rt>ともだち</rt></ruby>に<strong>あげました</strong>。",
+              "speakEx": "静岡でお土産を買って友達にあげました。",
+              "exKr": "시즈오카에서 기념품을 사서 친구에게 줬어요."
+            },
+            {
+              "id": "1113_v11",
+              "jpHtml": "<ruby>抹茶<rt>まっちゃ</rt></ruby> / <ruby>緑茶<rt>りょくちゃ</rt></ruby>",
+              "speakWord": "まっちゃ、りょくちゃ",
+              "meaning": "말차 / 녹차",
+              "note": "시즈오카 특산품 이야기에 나온 두 가지 차예요.",
+              "exHtml": "<ruby>静岡<rt>しずおか</rt></ruby>は<strong><ruby>緑茶<rt>りょくちゃ</rt></ruby></strong>や<strong><ruby>抹茶<rt>まっちゃ</rt></ruby></strong>が<ruby>有名<rt>ゆうめい</rt></ruby>です。",
+              "speakEx": "静岡は緑茶や抹茶が有名です。",
+              "exKr": "시즈오카는 녹차랑 말차가 유명해요."
+            },
+            {
+              "id": "1113_v12",
+              "jpHtml": "<ruby>試<rt>ため</rt></ruby>してみる",
+              "speakWord": "ためしてみる",
+              "meaning": "시험 삼아 해 보다, 맛보다",
+              "note": "물건이나 음식을 먼저 하나 사서 써 보거나 먹어 볼 때 経験する보다 試してみる가 자연스러워요.",
+              "exHtml": "まず1つだけ<strong><ruby>試<rt>ため</rt></ruby>してみたい</strong>です。",
+              "speakEx": "まず一つだけ試してみたいです。",
+              "exKr": "먼저 하나만 시험 삼아 써(먹어) 보고 싶어요."
+            }
+          ],
+          "grammar": [
+            {
+              "id": "1113_g1",
+              "category": "쇼핑·교재",
+              "sectionLabel": "명사 수식 · ある 뒤 の 중복 금지",
+              "beforeHtml": "<ruby>人気<rt>にんき</rt></ruby>がある<strong>の</strong>お<ruby>酒<rt>さけ</rt></ruby>",
+              "afterHtml": "<ruby>人気<rt>にんき</rt></ruby>があるお<ruby>酒<rt>さけ</rt></ruby> / <ruby>人気<rt>にんき</rt></ruby>のあるお<ruby>酒<rt>さけ</rt></ruby>",
+              "speakAfter": "人気があるお酒",
+              "reason": "동사 기본형(ある)이 명사를 꾸밀 때는 바로 명사가 와요. 사이에 の를 넣지 않아요."
+            },
+            {
+              "id": "1113_g2",
+              "category": "쇼핑·교재",
+              "sectionLabel": "수량 단위 · 병은 何本",
+              "beforeHtml": "このお<ruby>酒<rt>さけ</rt></ruby>が<ruby>欲<rt>ほ</rt></ruby>しいのですが、1<ruby>人<rt>ひとり</rt></ruby><strong><ruby>何個<rt>なんこ</rt></ruby></strong>まで？",
+              "afterHtml": "このお<ruby>酒<rt>さけ</rt></ruby>は1<ruby>人<rt>ひとり</rt></ruby><strong><ruby>何本<rt>なんぼん</rt></ruby>まで<ruby>買<rt>か</rt></ruby>えますか</strong>？",
+              "speakAfter": "このお酒は一人何本まで買えますか？",
+              "reason": "술병처럼 길쭉한 형태는 何個가 아니라 何本으로 세며, 뒤에 買えますか까지 붙이면 정중해요."
+            },
+            {
+              "id": "1113_g3",
+              "category": "쇼핑·교재",
+              "sectionLabel": "인용 と + と思います",
+              "beforeHtml": "めっちゃ<ruby>人気<rt>にんき</rt></ruby>が<strong>ありますね</strong>と<ruby>思<rt>おも</rt></ruby>います。",
+              "afterHtml": "「すごく<ruby>人気<rt>にんき</rt></ruby>が<strong>あるんだな</strong>」と<ruby>思<rt>おも</rt></ruby>います。",
+              "speakAfter": "すごく人気があるんだなと思います。",
+              "reason": "〜と思います 앞에는 보통체(ある / あるんだな)가 와요. 정중한 자리에서는 めっちゃ 대신 すごく를 써요."
+            },
+            {
+              "id": "1113_g4",
+              "category": "이동·조사",
+              "sectionLabel": "목적지 조사 · 家で帰る X",
+              "beforeHtml": "<ruby>家<rt>いえ</rt></ruby><strong>で</strong><ruby>帰<rt>かえ</rt></ruby>ります。",
+              "afterHtml": "<ruby>家<rt>いえ</rt></ruby><strong>に</strong><ruby>帰<rt>かえ</rt></ruby>ります。",
+              "speakAfter": "家に帰ります。",
+              "reason": "돌아가는 목적지에는 행동 장소 で가 아니라 방향·도착점 조사 に를 써요."
+            },
+            {
+              "id": "1113_g5",
+              "category": "이동·조사",
+              "sectionLabel": "목적지 조사 · 日本で行く X",
+              "beforeHtml": "<ruby>日本<rt>にほん</rt></ruby><strong>で</strong><ruby>行<rt>い</rt></ruby>く<ruby>時<rt>とき</rt></ruby>",
+              "afterHtml": "<ruby>日本<rt>にほん</rt></ruby><strong>に</strong><ruby>行<rt>い</rt></ruby>く<ruby>時<rt>とき</rt></ruby>",
+              "speakAfter": "日本に行く時",
+              "reason": "行く(가다), 来る(오다), 帰る(돌아가다) 앞의 목적지는 항상 に예요."
+            },
+            {
+              "id": "1113_g6",
+              "category": "프리토킹",
+              "sectionLabel": "수동태 주체 · 友達に頼まれた",
+              "beforeHtml": "<ruby>友達<rt>ともだち</rt></ruby><strong>が</strong><ruby>日本酒<rt>にほんしゅ</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>まれたことがあります。",
+              "afterHtml": "<ruby>友達<rt>ともだち</rt></ruby><strong>に</strong><ruby>日本酒<rt>にほんしゅ</rt></ruby>を<ruby>頼<rt>たの</rt></ruby>まれたことがあります。",
+              "speakAfter": "友達に日本酒を頼まれたことがあります。",
+              "reason": "수동태(頼まれる: 부탁받다)에서 부탁을 한 상대 앞에는 が가 아니라 に를 붙여요."
+            },
+            {
+              "id": "1113_g7",
+              "category": "프리토킹",
+              "sectionLabel": "어휘 선택 · 経験する vs 試してみる",
+              "beforeHtml": "<ruby>経験<rt>けいけん</rt></ruby>してみたくて… / <ruby>全部<rt>ぜんぶ</rt></ruby><ruby>美味<rt>おい</rt></ruby>しかった。",
+              "afterHtml": "まず1つだけ<strong><ruby>試<rt>ため</rt></ruby>してみたくて</strong>。/ <ruby>全部<rt>ぜんぶ</rt></ruby><ruby>美味<rt>おい</rt></ruby>しかった<strong>です</strong>。",
+              "speakAfter": "まず一つだけ試してみたいです。全部美味しかったです。",
+              "reason": "상품을 하나 써 보거나 맛볼 땐 試してみる가 자연스럽고, 문장 끝은 です로 정중체를 유지해요."
+            }
+          ],
+          "patterns": [
+            {
+              "num": "패턴 ①",
+              "title": "이동 목적지 & 수동태 주체는 모두 に",
+              "desc": "家に帰る, 日本に行く, 友達に頼まれる 모두 で나 が가 아니라 に를 써요.",
+              "examples": [
+                {
+                  "id": "1113_p1_e1",
+                  "label": "이동 목적지 · に",
+                  "jpHtml": "<ruby>家<rt>いえ</rt></ruby><strong>に</strong><ruby>帰<rt>かえ</rt></ruby>る / <ruby>日本<rt>にほん</rt></ruby><strong>に</strong><ruby>行<rt>い</rt></ruby>く",
+                  "speak": "家に帰る。日本に行く。",
+                  "sub": "집에 돌아가다 / 일본에 가다"
+                },
+                {
+                  "id": "1113_p1_e2",
+                  "label": "수동태 주체 · に",
+                  "jpHtml": "<ruby>友達<rt>ともだち</rt></ruby><strong>に</strong><ruby>頼<rt>たの</rt></ruby>まれました。",
+                  "speak": "友達に頼まれました。",
+                  "sub": "친구에게 부탁받았어요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ②",
+              "title": "쇼핑 수량 단위 (何個 vs 何本)",
+              "desc": "병에 든 음료·술은 何本, 과자·화장품 같은 일반 물건은 何個 또는 いくつ로 물어요.",
+              "examples": [
+                {
+                  "id": "1113_p2_e1",
+                  "label": "병 · 何本",
+                  "jpHtml": "1<ruby>人<rt>ひとり</rt></ruby><strong><ruby>何本<rt>なんぼん</rt></ruby>まで</strong><ruby>買<rt>か</rt></ruby>えますか？",
+                  "speak": "一人何本まで買えますか？",
+                  "sub": "1인당 몇 병까지 살 수 있나요?"
+                },
+                {
+                  "id": "1113_p2_e2",
+                  "label": "일반 물건 · いくつ",
+                  "jpHtml": "これは<strong>いくつまで</strong><ruby>買<rt>か</rt></ruby>えますか？",
+                  "speak": "これはいくつまで買えますか？",
+                  "sub": "이건 몇 개까지 살 수 있나요?"
+                }
+              ]
+            },
+            {
+              "num": "패턴 ③",
+              "title": "동사 + 명사 사이에 の 넣지 않기",
+              "desc": "한국어 '인기가 있는 술'에서 '있는' 때문에 の를 끼워 넣기 쉬운데, 동사 뒤에 바로 명사를 붙여요.",
+              "examples": [
+                {
+                  "id": "1113_p3_e1",
+                  "label": "인기 있는 술",
+                  "jpHtml": "<ruby>人気<rt>にんき</rt></ruby>が<strong>あるお<ruby>酒<rt>さけ</rt></ruby></strong>",
+                  "speak": "人気があるお酒",
+                  "sub": "人気があるのお酒 X"
+                },
+                {
+                  "id": "1113_p3_e2",
+                  "label": "살 수 있는 개수",
+                  "jpHtml": "<strong><ruby>買<rt>か</rt></ruby>える<ruby>数<rt>かず</rt></ruby></strong>が<ruby>決<rt>き</rt></ruby>まっています。",
+                  "speak": "買える数が決まっています。",
+                  "sub": "살 수 있는 개수가 정해져 있어요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ④",
+              "title": "〜と思います 앞은 보통체 + 드럭스토어 비상 문장",
+              "desc": "생각을 인용할 때는 〜と思います 앞에 보통체를 쓰고, 매장에서 구매 한도를 물을 문장을 익혀 둬요.",
+              "examples": [
+                {
+                  "id": "1113_p4_e1",
+                  "label": "인용 보통체",
+                  "jpHtml": "すごく<ruby>人気<rt>にんき</rt></ruby>が<strong>あるんだな</strong>と<ruby>思<rt>おも</rt></ruby>います。",
+                  "speak": "すごく人気があるんだなと思います。",
+                  "sub": "정말 인기가 많구나 하고 생각해요."
+                }
+              ],
+              "emergency": [
+                {
+                  "id": "1113_p4_em1",
+                  "label": "매장에서 구매 제한 묻기",
+                  "jpHtml": "すみません、これは1<ruby>人<rt>ひとり</rt></ruby><strong>いくつまで<ruby>買<rt>か</rt></ruby>えますか</strong>？",
+                  "speak": "すみません、これは一人いくつまで買えますか？",
+                  "sub": "실례지만 이건 1인당 몇 개까지 살 수 있나요?"
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "id": "1113_q1",
+              "kr": "실례지만 이 술은 1인당 몇 병까지 살 수 있나요?",
+              "jpHtml": "すみません、このお<ruby>酒<rt>さけ</rt></ruby>は1<ruby>人<rt>ひとり</rt></ruby><strong><ruby>何本<rt>なんぼん</rt></ruby>まで<ruby>買<rt>か</rt></ruby>えますか</strong>？",
+              "speak": "すみません、このお酒は一人何本まで買えますか？",
+              "tip": "포인트: 술병은 何本 + 買えますか"
+            },
+            {
+              "id": "1113_q2",
+              "kr": "인기 있는 술이라서 살 수 있는 개수가 정해져 있어요.",
+              "jpHtml": "<ruby>人気<rt>にんき</rt></ruby>が<strong>あるお<ruby>酒<rt>さけ</rt></ruby></strong>なので、<strong><ruby>買<rt>か</rt></ruby>える<ruby>数<rt>かず</rt></ruby>が<ruby>決<rt>き</rt></ruby>まっています</strong>。",
+              "speak": "人気があるお酒なので、買える数が決まっています。",
+              "tip": "포인트: 人気があるお酒 (の X!) + 買える数が決まっている"
+            },
+            {
+              "id": "1113_q3",
+              "kr": "3개 필요한데도 1개까지라는 말을 들으면 조금 슬퍼요.",
+              "jpHtml": "3<ruby>個<rt>こ</rt></ruby><strong><ruby>必要<rt>ひつよう</rt></ruby>なのに</strong>、1<ruby>個<rt>こ</rt></ruby>まで<strong>と<ruby>言<rt>い</rt></ruby>われたら</strong>ちょっと<ruby>悲<rt>かな</rt></ruby>しいです。",
+              "speak": "三個必要なのに、一個までと言われたらちょっと悲しいです。",
+              "tip": "포인트: 必要なのに + 〜と言われたら"
+            },
+            {
+              "id": "1113_q4",
+              "kr": "일본에 갈 때 친구에게 사케를 부탁받은 적이 있어요.",
+              "jpHtml": "<ruby>日本<rt>にほん</rt></ruby><strong>に</strong><ruby>行<rt>い</rt></ruby>く<ruby>時<rt>とき</rt></ruby>、<ruby>友達<rt>ともだち</rt></ruby><strong>に</strong><ruby>日本酒<rt>にほんしゅ</rt></ruby>を<strong><ruby>頼<rt>たの</rt></ruby>まれたことがあります</strong>。",
+              "speak": "日本に行く時、友達に日本酒を頼まれたことがあります。",
+              "tip": "포인트: 日本に行く (に!) + 友達に頼まれる (に!)"
+            },
+            {
+              "id": "1113_q5",
+              "kr": "먼저 하나만 시험 삼아 먹어 보고 싶어요.",
+              "jpHtml": "まず1つだけ<strong><ruby>試<rt>ため</rt></ruby>してみたい</strong>です。",
+              "speak": "まず一つだけ試してみたいです。",
+              "tip": "포인트: まず1つだけ + 試してみたい"
+            },
+            {
+              "id": "1113_q6",
+              "kr": "시즈오카에서 말차와 녹차를 사서 집에 돌아왔어요. 무거웠지만 즐거웠어요.",
+              "jpHtml": "<ruby>静岡<rt>しずおか</rt></ruby>で<ruby>抹茶<rt>まっちゃ</rt></ruby>と<ruby>緑茶<rt>りょくちゃ</rt></ruby>を<ruby>買<rt>か</rt></ruby>って<ruby>家<rt>いえ</rt></ruby><strong>に</strong><ruby>帰<rt>かえ</rt></ruby>りました。<ruby>重<rt>おも</rt></ruby>かったんですけど、<ruby>楽<rt>たの</rt></ruby>しかったです。",
+              "speak": "静岡で抹茶と緑茶を買って家に帰りました。重かったんですけど、楽しかったです。",
+              "tip": "포인트: 家に帰りました (に!) + 重かったんですけど、楽しかったです"
+            }
+          ]
         }
       ];
 
@@ -1508,14 +3788,17 @@
 
       let state = {
         view: 'home',
-        currentLessonId: '2026-11-30',
+        prevView: 'home',
+        currentLessonId: '2026-12-09',
         activeTab: 'summary',
         homeFilter: '전체',
+        bookmarkFilter: '전체',
         searchQuery: '',
         showFurigana: true,
         speedIdx: 0,
         grammarFilter: '전체',
         completed: {},
+        starred: {},
         revealedQuiz: {}
       };
 
@@ -1525,6 +3808,7 @@
           const parsed = JSON.parse(saved);
           if (parsed && typeof parsed === 'object') {
             if (parsed.completed) state.completed = parsed.completed;
+            if (parsed.starred) state.starred = parsed.starred;
             if (typeof parsed.showFurigana === 'boolean') state.showFurigana = parsed.showFurigana;
             if (typeof parsed.speedIdx === 'number' && SPEEDS[parsed.speedIdx]) state.speedIdx = parsed.speedIdx;
           }
@@ -1535,6 +3819,7 @@
         try {
           localStorage.setItem(STORAGE_KEY, JSON.stringify({
             completed: state.completed,
+            starred: state.starred,
             showFurigana: state.showFurigana,
             speedIdx: state.speedIdx
           }));
@@ -1636,8 +3921,47 @@
         return { done: done, total: total, pct: pct };
       }
 
+      function getAllStarredItems() {
+        const result = [];
+        LESSONS.forEach(function (lesson) {
+          if (!lesson.ready) return;
+          (lesson.vocab || []).forEach(function (v) {
+            if (state.starred[v.id]) {
+              result.push({ type: 'vocab', typeLabel: '새 단어', lesson: lesson, data: v, id: v.id });
+            }
+          });
+          (lesson.grammar || []).forEach(function (g) {
+            if (state.starred[g.id]) {
+              result.push({ type: 'grammar', typeLabel: '문법 교정', lesson: lesson, data: g, id: g.id });
+            }
+          });
+          (lesson.patterns || []).forEach(function (p) {
+            (p.examples || []).forEach(function (ex) {
+              if (state.starred[ex.id]) {
+                result.push({ type: 'pattern', typeLabel: '반복 패턴', patternTitle: p.title, lesson: lesson, data: ex, id: ex.id, isEmergency: false });
+              }
+            });
+            (p.emergency || []).forEach(function (em) {
+              if (state.starred[em.id]) {
+                result.push({ type: 'pattern', typeLabel: '반복 패턴 · 비상문장', patternTitle: p.title, lesson: lesson, data: em, id: em.id, isEmergency: true });
+              }
+            });
+          });
+        });
+        return result;
+      }
+
+      function updateBookmarkCounts() {
+        const count = getAllStarredItems().length;
+        const homeEl = document.getElementById('homeBookmarkCount');
+        const lessonEl = document.getElementById('lessonBookmarkCount');
+        if (homeEl) homeEl.textContent = count + '개 →';
+        if (lessonEl) lessonEl.textContent = String(count);
+      }
+
       // Render Home View
       function renderHome() {
+        updateBookmarkCounts();
         const readyLessons = LESSONS.filter(function (l) { return l.ready; });
         let totalDone = 0;
         readyLessons.forEach(function (l) { totalDone += getLessonProgress(l).done; });
@@ -1646,15 +3970,17 @@
         document.getElementById('statReadyLessons').textContent = readyLessons.length + '개';
         document.getElementById('statDoneItems').textContent = totalDone + '개';
 
-        const filters = ['전체', '학습 가능', '준비 예정'];
+        const filters = ['전체', '학습 전', '학습 중', '완료'];
         document.getElementById('homeFilterRow').innerHTML = filters.map(function (f) {
           return '<button type="button" class="filter-chip' + (state.homeFilter === f ? ' active' : '') + '" data-hfilter="' + f + '">' + f + '</button>';
         }).join('');
 
         const q = (state.searchQuery || '').trim().toLowerCase();
         const filtered = LESSONS.filter(function (l) {
-          if (state.homeFilter === '학습 가능' && !l.ready) return false;
-          if (state.homeFilter === '준비 예정' && l.ready) return false;
+          const prog = getLessonProgress(l);
+          if (state.homeFilter === '학습 전' && prog.done !== 0) return false;
+          if (state.homeFilter === '학습 중' && !(prog.done > 0 && prog.done < prog.total)) return false;
+          if (state.homeFilter === '완료' && !(prog.total > 0 && prog.done === prog.total)) return false;
           if (!q) return true;
           const hay = (l.date + ' ' + l.dateLabel + ' ' + l.title + ' ' + l.summary + ' ' + l.teacher).toLowerCase();
           return hay.indexOf(q) !== -1;
@@ -1704,18 +4030,22 @@
 
       // Lesson View Rendering
       function updateHeaderControls() {
-        const fBtn = document.getElementById('furiganaToggle');
-        if (fBtn) {
-          fBtn.textContent = state.showFurigana ? '읽기 ON' : '읽기 OFF';
-          fBtn.classList.toggle('active', state.showFurigana);
-          fBtn.setAttribute('aria-pressed', state.showFurigana ? 'true' : 'false');
-        }
+        ['furiganaToggle', 'bmFuriganaToggle'].forEach(function (btnId) {
+          const fBtn = document.getElementById(btnId);
+          if (fBtn) {
+            fBtn.textContent = state.showFurigana ? '읽기 ON' : '읽기 OFF';
+            fBtn.classList.toggle('active', state.showFurigana);
+            fBtn.setAttribute('aria-pressed', state.showFurigana ? 'true' : 'false');
+          }
+        });
         document.body.classList.toggle('hide-furigana', !state.showFurigana);
-        const sBtn = document.getElementById('speedToggle');
-        if (sBtn) {
-          sBtn.textContent = SPEEDS[state.speedIdx].label;
-          sBtn.classList.toggle('active', state.speedIdx !== 0);
-        }
+        ['speedToggle', 'bmSpeedToggle'].forEach(function (btnId) {
+          const sBtn = document.getElementById(btnId);
+          if (sBtn) {
+            sBtn.textContent = SPEEDS[state.speedIdx].label;
+            sBtn.classList.toggle('active', state.speedIdx !== 0);
+          }
+        });
       }
 
       function updateLessonProgress() {
@@ -1733,6 +4063,29 @@
         document.getElementById('metaDate').textContent = lesson.dateLabel;
         document.getElementById('metaTeacher').textContent = lesson.teacher;
         document.getElementById('metaTopic').textContent = lesson.title + ' — ' + lesson.summary;
+
+        const vCnt = (lesson.vocab || []).length;
+        const gCnt = (lesson.grammar || []).length;
+        const pCnt = (lesson.patterns || []).length;
+        const qCnt = (lesson.quiz || []).length;
+        const tabLabels = {
+          vocab: '새 단어 (' + vCnt + ')',
+          grammar: '문법 교정 (' + gCnt + ')',
+          patterns: '반복 패턴 (' + pCnt + ')',
+          quiz: '5분 퀴즈 (' + qCnt + ')'
+        };
+        document.querySelectorAll('.tab-btn').forEach(function (btn) {
+          const t = btn.getAttribute('data-tab');
+          if (tabLabels[t]) btn.textContent = tabLabels[t];
+        });
+        const qnv = document.getElementById('quickNavVocab');
+        const qng = document.getElementById('quickNavGrammar');
+        const qnp = document.getElementById('quickNavPatterns');
+        const qnq = document.getElementById('quickNavQuiz');
+        if (qnv) qnv.textContent = vCnt + '개 단어 · 음성지원';
+        if (qng) qng.textContent = gCnt + '개 문장 · Before/After';
+        if (qnp) qnp.textContent = pCnt + '가지 습관 · 비상문장';
+        if (qnq) qnq.textContent = qCnt + '문항 · 말하기 테스트';
 
         document.getElementById('summaryGoalsList').innerHTML = (lesson.goals || []).map(function (g, idx) {
           return (
@@ -1761,9 +4114,12 @@
                     '<p class="vocab-meaning">' + v.meaning + '</p>' +
                   '</div>' +
                 '</div>' +
-                '<button type="button" class="check-btn' + (isDone ? ' checked' : '') + '" data-check="' + v.id + '">' +
-                  (isDone ? '✓ 완료' : '암기') +
-                '</button>' +
+                '<div class="card-actions">' +
+                  renderStarBtn(v.id) +
+                  '<button type="button" class="check-btn' + (isDone ? ' checked' : '') + '" data-check="' + v.id + '">' +
+                    (isDone ? '✓ 완료' : '암기') +
+                  '</button>' +
+                '</div>' +
               '</div>' +
               '<p class="vocab-note">' + v.note + '</p>' +
               '<div class="example-box">' +
@@ -1779,7 +4135,10 @@
       }
 
       function renderGrammar(lesson) {
-        const categories = ['전체', '오프닝', '버스·교재', '프리토킹'];
+        const categories = ['전체'];
+        (lesson.grammar || []).forEach(function (g) {
+          if (g.category && categories.indexOf(g.category) === -1) categories.push(g.category);
+        });
         document.getElementById('grammarFilters').innerHTML = categories.map(function (cat) {
           return '<button type="button" class="filter-chip' + (state.grammarFilter === cat ? ' active' : '') + '" data-gfilter="' + cat + '">' + cat + '</button>';
         }).join('');
@@ -1794,9 +4153,12 @@
             '<article class="card' + (isDone ? ' done' : '') + '">' +
               '<div class="card-meta-row">' +
                 '<span class="tag-pill">' + g.sectionLabel + '</span>' +
-                '<button type="button" class="check-btn' + (isDone ? ' checked' : '') + '" data-check="' + g.id + '">' +
-                  (isDone ? '✓ 완료' : '복습') +
-                '</button>' +
+                '<div class="card-actions">' +
+                  renderStarBtn(g.id) +
+                  '<button type="button" class="check-btn' + (isDone ? ' checked' : '') + '" data-check="' + g.id + '">' +
+                    (isDone ? '✓ 완료' : '복습') +
+                  '</button>' +
+                '</div>' +
               '</div>' +
               '<div class="ba-box before">' +
                 '<span class="ba-label">Before · 내가 한 말</span>' +
@@ -1827,7 +4189,10 @@
                       '<p class="pattern-ex-jp jp">' + ex.jpHtml + '</p>' +
                       '<p class="pattern-ex-sub">' + ex.sub + '</p>' +
                     '</div>' +
-                    '<button type="button" class="speak-btn sm" data-speak="' + ex.speak + '" aria-label="예문 발음 듣기">' + SPEAKER_SVG + '</button>' +
+                    '<div class="pattern-row-actions">' +
+                      renderStarBtn(ex.id) +
+                      '<button type="button" class="speak-btn sm" data-speak="' + ex.speak + '" aria-label="예문 발음 듣기">' + SPEAKER_SVG + '</button>' +
+                    '</div>' +
                   '</div>'
                 );
               }).join('') +
@@ -1846,7 +4211,10 @@
                         '<p class="pattern-ex-jp jp">' + em.jpHtml + '</p>' +
                         '<p class="pattern-ex-sub">' + em.sub + '</p>' +
                       '</div>' +
-                      '<button type="button" class="speak-btn sm" data-speak="' + em.speak + '" aria-label="비상 문장 발음 듣기">' + SPEAKER_SVG + '</button>' +
+                      '<div class="pattern-row-actions">' +
+                        renderStarBtn(em.id) +
+                        '<button type="button" class="speak-btn sm" data-speak="' + em.speak + '" aria-label="비상 문장 발음 듣기">' + SPEAKER_SVG + '</button>' +
+                      '</div>' +
                     '</div>'
                   );
                 }).join('') +
@@ -1924,7 +4292,9 @@
         state.grammarFilter = '전체';
         stopSpeaking();
         document.getElementById('homeView').classList.remove('active');
+        document.getElementById('bookmarksView').classList.remove('active');
         document.getElementById('lessonView').classList.add('active');
+        updateBookmarkCounts();
         renderLessonSummary(lesson);
         renderVocab(lesson);
         renderGrammar(lesson);
@@ -1934,10 +4304,139 @@
         switchTab('summary');
       }
 
+      function renderBookmarks() {
+        updateBookmarkCounts();
+        const allItems = getAllStarredItems();
+        const vocabCnt = allItems.filter(function (x) { return x.type === 'vocab'; }).length;
+        const grammarCnt = allItems.filter(function (x) { return x.type === 'grammar'; }).length;
+        const patternCnt = allItems.filter(function (x) { return x.type === 'pattern'; }).length;
+
+        const filters = [
+          { key: '전체', label: '전체 (' + allItems.length + ')' },
+          { key: 'vocab', label: '새 단어 (' + vocabCnt + ')' },
+          { key: 'grammar', label: '문법 교정 (' + grammarCnt + ')' },
+          { key: 'pattern', label: '반복 패턴 (' + patternCnt + ')' }
+        ];
+
+        document.getElementById('bookmarkFilterRow').innerHTML = filters.map(function (f) {
+          return '<button type="button" class="filter-chip' + (state.bookmarkFilter === f.key ? ' active' : '') + '" data-bmfilter="' + f.key + '">' + f.label + '</button>';
+        }).join('');
+
+        const filtered = allItems.filter(function (x) {
+          return state.bookmarkFilter === '전체' || x.type === state.bookmarkFilter;
+        });
+
+        const resetWrap = document.getElementById('bmResetWrap');
+        if (resetWrap) resetWrap.style.display = allItems.length > 0 ? 'block' : 'none';
+
+        const listEl = document.getElementById('bookmarksList');
+        if (!allItems.length) {
+          listEl.innerHTML =
+            '<div class="card empty-state">' +
+              '<p style="margin:0;font-weight:700;color:var(--text);">아직 별표 친 항목이 없어요.</p>' +
+              '<p style="margin:6px 0 0;">새 단어, 문법 교정, 반복 패턴에서 잘 안 외워지는 항목의 ☆ 버튼을 누르면 여기에 모아볼 수 있어요.</p>' +
+              '<button type="button" class="empty-action-btn" data-open-lesson="2026-12-09">최신 수업(12월 9일) 보러 가기</button>' +
+            '</div>';
+          return;
+        }
+
+        if (!filtered.length) {
+          listEl.innerHTML = '<div class="empty-state">이 분류에는 즐겨찾기한 항목이 없어요.</div>';
+          return;
+        }
+
+        listEl.innerHTML = filtered.map(function (item) {
+          const originHeader =
+            '<div class="bm-origin-row">' +
+              '<div class="bm-badges">' +
+                '<span class="bm-date-pill">' + item.lesson.date.replace(/-/g, '.') + '</span>' +
+                '<span class="bm-type-pill">' + item.typeLabel + '</span>' +
+              '</div>' +
+              renderStarBtn(item.id) +
+            '</div>';
+
+          if (item.type === 'vocab') {
+            const v = item.data;
+            return (
+              '<article class="card">' +
+                originHeader +
+                '<div class="vocab-top" style="margin-bottom:10px;">' +
+                  '<div class="vocab-word-wrap">' +
+                    '<button type="button" class="speak-btn" data-speak="' + v.speakWord + '" aria-label="단어 발음 듣기">' + SPEAKER_SVG + '</button>' +
+                    '<div>' +
+                      '<h3 class="vocab-jp jp">' + v.jpHtml + '</h3>' +
+                      '<p class="vocab-meaning">' + v.meaning + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="vocab-note">' + v.note + '</p>' +
+                '<div class="example-box">' +
+                  '<div>' +
+                    '<p class="example-jp jp">' + v.exHtml + '</p>' +
+                    '<p class="example-kr">' + v.exKr + '</p>' +
+                  '</div>' +
+                  '<button type="button" class="speak-btn sm" data-speak="' + v.speakEx + '" aria-label="예문 발음 듣기">' + SPEAKER_SVG + '</button>' +
+                '</div>' +
+              '</article>'
+            );
+          }
+
+          if (item.type === 'grammar') {
+            const g = item.data;
+            return (
+              '<article class="card">' +
+                originHeader +
+                '<div class="ba-box before">' +
+                  '<span class="ba-label">Before · 내가 한 말</span>' +
+                  '<p class="ba-sentence jp">' + g.beforeHtml + '</p>' +
+                '</div>' +
+                '<div class="ba-box after">' +
+                  '<div>' +
+                    '<span class="ba-label">After · 자연스러운 표현</span>' +
+                    '<p class="ba-sentence jp">' + g.afterHtml + '</p>' +
+                  '</div>' +
+                  '<button type="button" class="speak-btn" data-speak="' + g.speakAfter + '" aria-label="교정 문장 발음 듣기">' + SPEAKER_SVG + '</button>' +
+                '</div>' +
+                '<p class="ba-reason">' + g.reason + '</p>' +
+              '</article>'
+            );
+          }
+
+          const ex = item.data;
+          return (
+            '<article class="card">' +
+              originHeader +
+              '<p style="margin:0 0 10px;font-size:13px;font-weight:700;color:var(--text-sub);">' + item.patternTitle + '</p>' +
+              '<div class="pattern-example-row" style="' + (item.isEmergency ? 'background:var(--warn-bg);border-color:var(--warn-border);' : '') + '">' +
+                '<div>' +
+                  '<div class="pattern-ex-label" style="' + (item.isEmergency ? 'color:#D9480F;' : '') + '">' + ex.label + '</div>' +
+                  '<p class="pattern-ex-jp jp">' + ex.jpHtml + '</p>' +
+                  '<p class="pattern-ex-sub">' + ex.sub + '</p>' +
+                '</div>' +
+                '<button type="button" class="speak-btn sm" data-speak="' + ex.speak + '" aria-label="예문 발음 듣기">' + SPEAKER_SVG + '</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+      }
+
+      function openBookmarks(fromView) {
+        state.prevView = fromView || 'home';
+        state.view = 'bookmarks';
+        stopSpeaking();
+        document.getElementById('homeView').classList.remove('active');
+        document.getElementById('lessonView').classList.remove('active');
+        document.getElementById('bookmarksView').classList.add('active');
+        document.getElementById('bmClearConfirmBar').classList.remove('visible');
+        renderBookmarks();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
       function goHome() {
         state.view = 'home';
         stopSpeaking();
         document.getElementById('lessonView').classList.remove('active');
+        document.getElementById('bookmarksView').classList.remove('active');
         document.getElementById('homeView').classList.add('active');
         renderHome();
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1950,6 +4449,50 @@
       });
 
       document.getElementById('backToHomeBtn').addEventListener('click', goHome);
+
+      document.getElementById('openBookmarksFromHome').addEventListener('click', function () {
+        openBookmarks('home');
+      });
+
+      document.getElementById('openBookmarksFromLesson').addEventListener('click', function () {
+        openBookmarks('lesson');
+      });
+
+      document.getElementById('backFromBookmarksBtn').addEventListener('click', function () {
+        if (state.prevView === 'lesson') {
+          openLesson(state.currentLessonId);
+        } else {
+          goHome();
+        }
+      });
+
+      document.getElementById('bmFuriganaToggle').addEventListener('click', function () {
+        state.showFurigana = !state.showFurigana;
+        updateHeaderControls();
+        saveState();
+        showToast(state.showFurigana ? '한자 읽기(후리가나) 표시' : '한자 읽기 숨김 (실력 테스트 모드)');
+      });
+
+      document.getElementById('bmSpeedToggle').addEventListener('click', function () {
+        state.speedIdx = (state.speedIdx + 1) % SPEEDS.length;
+        updateHeaderControls();
+        saveState();
+        showToast('발음 속도: ' + SPEEDS[state.speedIdx].label + ' (' + SPEEDS[state.speedIdx].desc + ')');
+      });
+
+      document.getElementById('bmClearTriggerBtn').addEventListener('click', function () {
+        document.getElementById('bmClearConfirmBar').classList.toggle('visible');
+      });
+      document.getElementById('bmClearConfirmNo').addEventListener('click', function () {
+        document.getElementById('bmClearConfirmBar').classList.remove('visible');
+      });
+      document.getElementById('bmClearConfirmYes').addEventListener('click', function () {
+        state.starred = {};
+        saveState();
+        document.getElementById('bmClearConfirmBar').classList.remove('visible');
+        renderBookmarks();
+        showToast('즐겨찾기를 모두 비웠어요.');
+      });
 
       document.getElementById('furiganaToggle').addEventListener('click', function () {
         state.showFurigana = !state.showFurigana;
@@ -2013,6 +4556,33 @@
         if (hFilter) {
           state.homeFilter = hFilter.getAttribute('data-hfilter');
           renderHome();
+          return;
+        }
+        const starBtn = e.target.closest('[data-star]');
+        if (starBtn) {
+          const itemId = starBtn.getAttribute('data-star');
+          const nextVal = !state.starred[itemId];
+          if (nextVal) state.starred[itemId] = true;
+          else delete state.starred[itemId];
+          saveState();
+          updateBookmarkCounts();
+          showToast(nextVal ? '★ 즐겨찾기에 추가했어요' : '즐겨찾기에서 뺐어요');
+          if (state.view === 'bookmarks') {
+            renderBookmarks();
+          } else if (state.view === 'lesson') {
+            const lesson = getLesson(state.currentLessonId);
+            if (lesson) {
+              if (itemId.indexOf('_v') !== -1) renderVocab(lesson);
+              else if (itemId.indexOf('_g') !== -1) renderGrammar(lesson);
+              else if (itemId.indexOf('_p') !== -1) renderPatterns(lesson);
+            }
+          }
+          return;
+        }
+        const bmFilter = e.target.closest('[data-bmfilter]');
+        if (bmFilter) {
+          state.bookmarkFilter = bmFilter.getAttribute('data-bmfilter');
+          renderBookmarks();
           return;
         }
         const speakBtn = e.target.closest('[data-speak]');
