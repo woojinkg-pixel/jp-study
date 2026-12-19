@@ -1355,6 +1355,778 @@
 
       const LESSONS = [
         {
+          "id": "2026-12-18",
+          "date": "2026-12-18",
+          "dateLabel": "2026년 12월 18일",
+          "teacher": "M.M",
+          "title": "아이스크림·핫스낵 자판기 & 하겐다즈·빙수(かき氷) 이야기",
+          "summary": "コイン投入口, 売り切れ/品切れ, 〜と書いてあります, 表示されています, 火傷, おやつ, かき氷",
+          "ready": true,
+          "goals": [
+            {
+              "title": "'~라고 적혀/표시되어 있다' 패턴 익히기",
+              "desc": "<strong class=\"jp\">売り切れと書いてあります</strong>와 같은 뜻의 <strong class=\"jp\">売り切れと表示されています</strong>, 그리고 동의어 <strong class=\"jp\">品切れ(しなぎれ)</strong>까지 묶어서 외워요."
+            },
+            {
+              "title": "주의 당부 표현과 火傷(화상) 어휘 마스터하기",
+              "desc": "<strong class=\"jp\">熱いですから気をつけてください</strong>와 <strong class=\"jp\">火傷(やけど)しないように気をつけてください</strong>, <strong class=\"jp\">滑りやすい</strong>(미끄럽다)를 상황별로 써 봐요."
+            },
+            {
+              "title": "일본어 アイス(아이스크림) 구분 & 간식·빙수 어휘",
+              "desc": "일본어 <strong class=\"jp\">アイス</strong>는 얼음(<strong class=\"jp\">氷</strong>)이 아니라 아이스크림이에요! <strong class=\"jp\">おやつ</strong>(간식), <strong class=\"jp\">かき氷</strong>(일본 빙수), <strong class=\"jp\">並ぶ</strong>(줄 서다)도 함께 챙겨요."
+            }
+          ],
+          "pronunciation": [
+            {
+              "id": "1218_pr1",
+              "category": "장음·탁음",
+              "jpHtml": "<ruby><strong>投</strong><rt>とう</rt></ruby><ruby><strong>入</strong><rt>にゅう</rt></ruby><ruby><strong>口</strong><rt>ぐち</rt></ruby>",
+              "speakWord": "とうにゅうぐち",
+              "guide": "토—뉴—구치 (× 토뉴쿠치)",
+              "tip": "수업 중 여러 번 버벅였던 단어예요. 앞의 'とう(토—)'와 'にゅう(뉴—)'를 둘 다 길게 발음하고, 마지막은 탁음 'ぐち(구치)'로 닫아 주세요.",
+              "exHtml": "コイン<strong><ruby>投入口<rt>とうにゅうぐち</rt></ruby></strong>はここですね。",
+              "speakEx": "コイン投入口はここですね。",
+              "exKr": "동전 투입구는 여기네요."
+            },
+            {
+              "id": "1218_pr2",
+              "category": "모음·탁음",
+              "jpHtml": "<ruby><strong>売</strong><rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れ / <ruby>品<rt>しな</rt></ruby><strong><ruby>切<rt>ぎ</rt></ruby>れ</strong>",
+              "speakWord": "うりきれ、しなぎれ",
+              "guide": "우리키레 / 시나기레 (× 오리키레)",
+              "tip": "'売り切れ' 첫 음이 'お(오)'로 들려 '折り切れ'처럼 되지 않게 입술을 모아 'う(우)'로 시작해요. '品切れ'는 'ぎ(기)'가 탁음으로 변해요!",
+              "exHtml": "アイスのところに<strong><ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れ</strong>と<ruby>書<rt>か</rt></ruby>いてあります。",
+              "speakEx": "アイスのところに売り切れと書いてあります。",
+              "exKr": "아이스크림 칸에 품절이라고 적혀 있어요."
+            },
+            {
+              "id": "1218_pr3",
+              "category": "つ·탁음",
+              "jpHtml": "<ruby>熱<rt>あつ</rt></ruby>い / <ruby>火傷<rt>やけど</rt></ruby>",
+              "speakWord": "あつい、やけど",
+              "guide": "아츠이 / 야케도 (× 아치)",
+              "tip": "빨리 말할 때 'あちですから'처럼 'つ'가 'ち'로 뭉개지기 쉬웠어요. 'あ・つ・い' 세 박자를 또박또박 내보세요.",
+              "exHtml": "<strong><ruby>熱<rt>あつ</rt></ruby>い</strong>ですから、<strong><ruby>火傷<rt>やけど</rt></ruby></strong>しないように<ruby>気<rt>き</rt></ruby>をつけてください。",
+              "speakEx": "熱いですから、火傷しないように気をつけてください。",
+              "exKr": "뜨거우니까 화상 입지 않게 조심하세요."
+            },
+            {
+              "id": "1218_pr4",
+              "category": "촉음 주의",
+              "jpHtml": "おやつ / <ruby>割引<rt>わりびき</rt></ruby>",
+              "speakWord": "おやつ、わりびき",
+              "guide": "오야츠 (× 오얏치) / 와리비키",
+              "tip": "'おやつ'에 촉음이 들어가 'おやっち'처럼 들렸던 부분이에요. 끊지 말고 부드럽게 '오-야-츠'로 이어서 발음해요.",
+              "exHtml": "<strong>おやつ</strong>はアイスクリームが<ruby>好<rt>す</rt></ruby>きです。",
+              "speakEx": "おやつはアイスクリームが好きです。",
+              "exKr": "간식은 아이스크림을 좋아해요."
+            },
+            {
+              "id": "1218_pr5",
+              "category": "모음·장음",
+              "jpHtml": "か<strong>き</strong><ruby><strong>氷</strong><rt>ごおり</rt></ruby>",
+              "speakWord": "かきごおり",
+              "guide": "카키고—리 (× 카케고리)",
+              "tip": "'かけ氷'가 아니라 'かき氷'예요! 두 번째 음절 'き(키)'와 탁음 장음 'ごお(고—)'를 살려 발음해 보세요.",
+              "exHtml": "<ruby>日本<rt>にほん</rt></ruby>の<strong>かき<ruby>氷<rt>ごおり</rt></ruby></strong>はまだ<ruby>食<rt>た</rt></ruby>べたことがないです。",
+              "speakEx": "日本のかき氷はまだ食べたことがないです。",
+              "exKr": "일본 빙수는 아직 먹어본 적이 없어요."
+            },
+            {
+              "id": "1218_pr6",
+              "category": "복습 발음",
+              "jpHtml": "<ruby><strong>汗</strong><rt>あせ</rt></ruby>が<ruby>出<rt>で</rt></ruby>る",
+              "speakWord": "あせがでる",
+              "guide": "아세가 데루 (× 아사)",
+              "tip": "12/14 수업에 이어 다시 나온 단어예요. '朝(あさ: 아침)'와 헷갈리지 않게 끝 모음 'せ(세)'를 정확히 발음해 보세요.",
+              "exHtml": "<ruby>暑<rt>あつ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>は<strong><ruby>汗<rt>あせ</rt></ruby>がたくさん<ruby>出<rt>で</rt></ruby>る</strong>から<ruby>大変<rt>たいへん</rt></ruby>です。",
+              "speakEx": "暑い日は汗がたくさん出るから大変です。",
+              "exKr": "더운 날은 땀이 많이 나서 힘들어요."
+            }
+          ],
+          "vocab": [
+            {
+              "id": "1218_v1",
+              "jpHtml": "コイン<ruby>投入口<rt>とうにゅうぐち</rt></ruby>",
+              "speakWord": "とうにゅうぐち",
+              "meaning": "동전 투입구",
+              "note": "자판기나 주차 정산기에서 동전을 넣는 구멍을 コイン投入口라고 해요.",
+              "exHtml": "コイン<strong><ruby>投入口<rt>とうにゅうぐち</rt></ruby></strong>はここですね。",
+              "speakEx": "コイン投入口はここですね。",
+              "exKr": "동전 투입구는 여기네요."
+            },
+            {
+              "id": "1218_v2",
+              "jpHtml": "<ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れ / <ruby>品切<rt>しなぎ</rt></ruby>れ",
+              "speakWord": "うりきれ、しなぎれ",
+              "meaning": "품절, 매진",
+              "note": "品(しな)는 상품이라는 뜻이에요. 가게나 자판기에서 売り切れ와 品切れ 둘 다 아주 자주 보여요.",
+              "exHtml": "アイスのところに<strong><ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れ</strong>と<ruby>書<rt>か</rt></ruby>いてあります。",
+              "speakEx": "アイスのところに売り切れと書いてあります。",
+              "exKr": "아이스크림 칸에 품절이라고 적혀 있어요."
+            },
+            {
+              "id": "1218_v3",
+              "jpHtml": "アイス",
+              "speakWord": "アイス",
+              "meaning": "아이스크림 (※ 얼음 X)",
+              "note": "수업 중 얼음(氷)과 헷갈렸던 단어! 일본어에서 단독으로 アイス라고 하면 아이스크림을 뜻해요.",
+              "exHtml": "<strong>アイス</strong>の<ruby>自販機<rt>じはんき</rt></ruby>がありますよ。",
+              "speakEx": "アイスの自販機がありますよ。",
+              "exKr": "아이스크림 자판기가 있어요."
+            },
+            {
+              "id": "1218_v4",
+              "jpHtml": "サービスエリア",
+              "speakWord": "サービスエリア",
+              "meaning": "(고속도로) 휴게소",
+              "note": "일반 국도 휴게소는 道の駅(みちのえき), 고속도로 휴게소는 サービスエリア(SA)라고 해요. 핫스낵 자판기가 많아요!",
+              "exHtml": "<ruby>高速道路<rt>こうそくどうろ</rt></ruby>の<strong>サービスエリア</strong>にホットスナックの<ruby>自販機<rt>じはんき</rt></ruby>があります。",
+              "speakEx": "高速道路のサービスエリアにホットスナックの自販機があります。",
+              "exKr": "고속도로 휴게소에 핫스낵 자판기가 있어요."
+            },
+            {
+              "id": "1218_v5",
+              "jpHtml": "<ruby>看板<rt>かんばん</rt></ruby> / <ruby>営業中<rt>えいぎょうちゅう</rt></ruby>",
+              "speakWord": "かんばん、えいぎょうちゅう",
+              "meaning": "간판 / 영업 중",
+              "note": "패턴 연습에서 '〜と書いてあります'와 함께 배운 실전 간판 표현이에요. (할인은 割引 わりびき)",
+              "exHtml": "<strong><ruby>看板<rt>かんばん</rt></ruby></strong>に<strong><ruby>営業中<rt>えいぎょうちゅう</rt></ruby></strong>と<ruby>書<rt>か</rt></ruby>いてあります。",
+              "speakEx": "看板に営業中と書いてあります。",
+              "exKr": "간판에 영업 중이라고 적혀 있어요."
+            },
+            {
+              "id": "1218_v6",
+              "jpHtml": "<ruby>滑<rt>すべ</rt></ruby>りやすい",
+              "speakWord": "すべりやすい",
+              "meaning": "미끄러지기 쉽다, 미끄럽다",
+              "note": "동사 ます형 + やすい(~하기 쉽다) 형태예요. 비 오는 날 바닥 주의 안내에 자주 쓰여요.",
+              "exHtml": "<ruby>雨<rt>あめ</rt></ruby>で<strong><ruby>滑<rt>すべ</rt></ruby>りやすい</strong>ですから<ruby>気<rt>き</rt></ruby>をつけてください。",
+              "speakEx": "雨で滑りやすいですから気をつけてください。",
+              "exKr": "비 때문에 미끄러우니까 조심하세요."
+            },
+            {
+              "id": "1218_v7",
+              "jpHtml": "<ruby>表示<rt>ひょうじ</rt></ruby>されています",
+              "speakWord": "ひょうじされています",
+              "meaning": "표시되어 있습니다",
+              "note": "화면이나 자판기 전광판에 안내 문구가 떠 있을 때 〜と書いてあります 대신 쓰면 딱 맞아요.",
+              "exHtml": "アイスのところに<ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れと<strong><ruby>表示<rt>ひょうじ</rt></ruby>されています</strong>。",
+              "speakEx": "アイスのところに売り切れと表示されています。",
+              "exKr": "아이스크림 칸에 품절이라고 표시되어 있어요."
+            },
+            {
+              "id": "1218_v8",
+              "jpHtml": "<ruby>火傷<rt>やけど</rt></ruby>する",
+              "speakWord": "やけどする",
+              "meaning": "화상을 입다, 데다",
+              "note": "뜨거운 음식이나 음료를 건넬 때 火傷しないように気をつけてください(데지 않게 조심하세요)라고 해요.",
+              "exHtml": "<ruby>熱<rt>あつ</rt></ruby>いので<strong><ruby>火傷<rt>やけど</rt></ruby>しないように</strong><ruby>気<rt>き</rt></ruby>をつけてください。",
+              "speakEx": "熱いので火傷しないように気をつけてください。",
+              "exKr": "뜨거우니까 화상 입지 않도록 조심하세요."
+            },
+            {
+              "id": "1218_v9",
+              "jpHtml": "おやつ / <ruby>割引<rt>わりびき</rt></ruby>",
+              "speakWord": "おやつ、わりびき",
+              "meaning": "간식 / 할인",
+              "note": "お菓子는 과자류, おやつ는 과자·아이스크림·과일 등 식사 사이에 먹는 간식 전체를 말해요.",
+              "exHtml": "<strong>おやつ</strong>はアイスクリームが<ruby>好<rt>す</rt></ruby>きです。",
+              "speakEx": "おやつはアイスクリームが好きです。",
+              "exKr": "간식은 아이스크림을 좋아해요."
+            },
+            {
+              "id": "1218_v10",
+              "jpHtml": "かき<ruby>氷<rt>ごおり</rt></ruby>",
+              "speakWord": "かきごおり",
+              "meaning": "카키고오리 (일본식 빙수)",
+              "note": "얼음을 갈아(氷を削る) 시럽(シロップ)을 뿌려 먹는 일본 빙수예요. 한국 팥빙수는 일본에서도 パッピンス라고 불러요.",
+              "exHtml": "<ruby>氷<rt>こおり</rt></ruby>を<ruby>削<rt>けず</rt></ruby>ってシロップをかけて<ruby>食<rt>た</rt></ruby>べます。",
+              "speakEx": "氷を削ってシロップをかけて食べます。",
+              "exKr": "얼음을 갈아서 시럽을 뿌려 먹어요."
+            },
+            {
+              "id": "1218_v11",
+              "jpHtml": "<ruby>並<rt>なら</rt></ruby>ぶ",
+              "speakWord": "ならぶ",
+              "meaning": "줄을 서다",
+              "note": "맛집이나 인기 빙수 가게에 줄을 선다고 할 때 お店は並びます라고 말해요.",
+              "exHtml": "<ruby>夏<rt>なつ</rt></ruby>は<ruby>人気<rt>にんき</rt></ruby>なので、かき<ruby>氷<rt>ごおり</rt></ruby>のお<ruby>店<rt>みせ</rt></ruby>は<strong><ruby>並<rt>なら</rt></ruby>びます</strong>。",
+              "speakEx": "夏は人気なので、かき氷のお店は並びます。",
+              "exKr": "여름엔 인기가 많아서 빙수 가게는 줄을 서요."
+            }
+          ],
+          "grammar": [
+            {
+              "id": "1218_g1",
+              "category": "비교·표현",
+              "sectionLabel": "선생님 교정 · 둘 중 선택할 땐 〜の方が",
+              "beforeHtml": "<ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>が<ruby>好<rt>す</rt></ruby>きです。",
+              "afterHtml": "<ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby><strong>の<ruby>方<rt>ほう</rt></ruby>が</strong><ruby>好<rt>す</rt></ruby>きです。",
+              "speakAfter": "寒い日の方が好きです。",
+              "reason": "'더운 날과 추운 날 중 어느 쪽이 좋나요?(どちらが好きですか)'처럼 둘 중 하나를 고를 때는 〜の方が를 붙여 답하는 게 자연스러워요."
+            },
+            {
+              "id": "1218_g2",
+              "category": "형용사 수식",
+              "sectionLabel": "い형용사 + 명사 · 사이에 の 넣지 않기",
+              "beforeHtml": "<ruby>暑<rt>あつ</rt></ruby>い<strong>の</strong><ruby>日<rt>ひ</rt></ruby>は<ruby>汗<rt>あせ</rt></ruby>がたくさん<ruby>出<rt>で</rt></ruby>るから<ruby>大変<rt>たいへん</rt></ruby>です。",
+              "afterHtml": "<strong><ruby>暑<rt>あつ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby></strong>は<ruby>汗<rt>あせ</rt></ruby>がたくさん<ruby>出<rt>で</rt></ruby>るから<ruby>大変<rt>たいへん</rt></ruby>です。",
+              "speakAfter": "暑い日は汗がたくさん出るから大変です。",
+              "reason": "い형용사(暑い)가 명사(日)를 꾸밀 때는 の 없이 바로 暑い日라고 이어 붙여요."
+            },
+            {
+              "id": "1218_g3",
+              "category": "지시어",
+              "sectionLabel": "대화 속 가정 상황 · この時 → その時",
+              "beforeHtml": "<strong>この<ruby>時<rt>とき</rt></ruby></strong>は<ruby>他<rt>ほか</rt></ruby>のものを<ruby>買<rt>か</rt></ruby>います。",
+              "afterHtml": "<strong>その<ruby>時<rt>とき</rt></ruby></strong>は<ruby>他<rt>ほか</rt></ruby>のものを<ruby>買<rt>か</rt></ruby>います。",
+              "speakAfter": "その時は他のものを買います。",
+              "reason": "'품절일 때 어떻게 해요?'처럼 상대가 꺼낸 가정 상황을 받아 말할 때는 この時가 아니라 その時(그럴 때는)를 써요."
+            },
+            {
+              "id": "1218_g4",
+              "category": "단어 구분",
+              "sectionLabel": "얼음 vs 아이스크림 · アイス ≠ 氷",
+              "beforeHtml": "アイス？<ruby>氷<rt>こおり</rt></ruby>ですか？",
+              "afterHtml": "<strong>アイス</strong>はアイスクリームのことで、<strong><ruby>氷<rt>こおり</rt></ruby></strong>は얼음です。",
+              "speakAfter": "アイスの自販機がありますよ。",
+              "reason": "일본어에서 アイス는 아이스크림의 줄임말이에요. 음료에 넣는 얼음은 氷(こおり)라고 구분해요."
+            },
+            {
+              "id": "1218_g5",
+              "category": "주의 표현",
+              "sectionLabel": "~하지 않도록 조심 · 〜ないように気をつける",
+              "beforeHtml": "<ruby>熱<rt>あつ</rt></ruby>いですから<ruby>気<rt>き</rt></ruby>をつけてください。",
+              "afterHtml": "<ruby>熱<rt>あつ</rt></ruby>いので<strong><ruby>火傷<rt>やけど</rt></ruby>しないように</strong><ruby>気<rt>き</rt></ruby>をつけてください。",
+              "speakAfter": "熱いので火傷しないように気をつけてください。",
+              "reason": "'화상 입지 않도록'처럼 부정 목적을 말할 때는 동사 ない형 + ように를 써서 火傷しないように라고 해요."
+            },
+            {
+              "id": "1218_g6",
+              "category": "비교·프리토킹",
+              "sectionLabel": "AよりBの方が · 하겐다즈 가격 비교",
+              "beforeHtml": "ハーゲンダッツは<ruby>日本<rt>にほん</rt></ruby>が<ruby>安<rt>やす</rt></ruby>いです。",
+              "afterHtml": "ハーゲンダッツは<ruby>韓国<rt>かんこく</rt></ruby><strong>より</strong><ruby>日本<rt>にほん</rt></ruby><strong>の<ruby>方<rt>ほう</rt></ruby>が</strong><ruby>安<rt>やす</rt></ruby>いです。",
+              "speakAfter": "ハーゲンダッツは韓国より日本の方が安いです。",
+              "reason": "두 나라 가격을 비교할 때는 'Aより Bの方が + 형용사' 틀에 넣으면 문장이 아주 깔끔해져요."
+            }
+          ],
+          "patterns": [
+            {
+              "num": "패턴 ①",
+              "title": "〜と書いてあります / 〜と表示されています",
+              "desc": "간판, 자판기, 안내문에 적힌 내용을 그대로 전달할 때 쓰는 필수 패턴이에요.",
+              "examples": [
+                {
+                  "id": "1218_p1_e1",
+                  "label": "할인이라고 적혀 있어요",
+                  "jpHtml": "<strong><ruby>割引<rt>わりびき</rt></ruby></strong>と<ruby>書<rt>か</rt></ruby>いてあります。",
+                  "speak": "割引と書いてあります。",
+                  "sub": "할인이라고 적혀 있어요."
+                },
+                {
+                  "id": "1218_p1_e2",
+                  "label": "품절이라고 표시되어 있어요",
+                  "jpHtml": "アイスのところに<ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れと<strong><ruby>表示<rt>ひょうじ</rt></ruby>されています</strong>。",
+                  "speak": "アイスのところに売り切れと表示されています。",
+                  "sub": "아이스크림 칸에 품절이라고 표시되어 있어요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ②",
+              "title": "〜ですから / 〜ので 気をつけてください",
+              "desc": "뜨겁거나 미끄러울 때 상대를 배려하며 조심하라고 말해 주는 표현이에요.",
+              "examples": [
+                {
+                  "id": "1218_p2_e1",
+                  "label": "뜨거우니 조심하세요",
+                  "jpHtml": "<ruby>熱<rt>あつ</rt></ruby>い<strong>ので<ruby>気<rt>き</rt></ruby>をつけてください</strong>ね。",
+                  "speak": "熱いので気をつけてくださいね。",
+                  "sub": "뜨거우니까 조심하세요."
+                },
+                {
+                  "id": "1218_p2_e2",
+                  "label": "비 때문에 미끄러워요",
+                  "jpHtml": "<ruby>雨<rt>あめ</rt></ruby>で<ruby>滑<rt>すべ</rt></ruby>りやすい<strong>ので<ruby>気<rt>き</rt></ruby>をつけてください</strong>。",
+                  "speak": "雨で滑りやすいので気をつけてください。",
+                  "sub": "비 때문에 미끄러우니까 조심하세요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ③",
+              "title": "동전 넣기 & 간식·취향 말하기",
+              "desc": "자판기에서 100엔 동전을 넣는 표현과 좋아하는 간식 빈도를 말하는 패턴이에요.",
+              "examples": [
+                {
+                  "id": "1218_p3_e1",
+                  "label": "100엔 동전 2개 넣기",
+                  "jpHtml": "100<ruby>円玉<rt>えんだま</rt></ruby>を<strong>2つ<ruby>入<rt>い</rt></ruby>れました</strong>。",
+                  "speak": "百円玉を二つ入れました。",
+                  "sub": "100엔짜리 동전을 2개 넣었어요."
+                },
+                {
+                  "id": "1218_p3_e2",
+                  "label": "추운 날에도 아이스크림",
+                  "jpHtml": "<ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby><strong>でも</strong>アイスクリームを<ruby>食<rt>た</rt></ruby>べます。",
+                  "speak": "寒い日でもアイスクリームを食べます。",
+                  "sub": "추운 날에도 아이스크림을 먹어요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ④",
+              "title": "빈도 대비 & 자판기 비상 문장",
+              "desc": "잘 먹는 것과 가끔 먹는 것을 대비하거나, 품절일 때 대안을 말하는 표현이에요.",
+              "examples": [
+                {
+                  "id": "1218_p4_e1",
+                  "label": "자주 vs 가끔 대비",
+                  "jpHtml": "アイスを<strong>よく<ruby>食<rt>た</rt></ruby>べます</strong>が、ホットスナックも<strong><ruby>時々<rt>ときどき</rt></ruby><ruby>食<rt>た</rt></ruby>べます</strong>。",
+                  "speak": "アイスをよく食べますが、ホットスナックも時々食べます。",
+                  "sub": "아이스크림을 자주 먹지만 핫스낵도 가끔 먹어요."
+                }
+              ],
+              "emergency": [
+                {
+                  "id": "1218_p4_em1",
+                  "label": "다른 메뉴가 남아 있을 때",
+                  "jpHtml": "ホットスナックは<strong>まだありますよ</strong>。",
+                  "speak": "ホットスナックはまだありますよ。",
+                  "sub": "핫스낵은 아직 있어요."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "id": "1218_q1",
+              "kr": "아이스크림 칸에 품절이라고 적혀 있어요. 아쉽네요.",
+              "jpHtml": "アイスのところに<strong><ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れと<ruby>書<rt>か</rt></ruby>いてあります</strong>。<ruby>残念<rt>ざんねん</rt></ruby>ですね。",
+              "speak": "アイスのところに売り切れと書いてあります。残念ですね。",
+              "tip": "포인트: 売り切れと書いてあります + 残念ですね"
+            },
+            {
+              "id": "1218_q2",
+              "kr": "동전 투입구에 100엔 동전을 2개 넣고 버튼을 눌러요.",
+              "jpHtml": "コイン<strong><ruby>投入口<rt>とうにゅうぐち</rt></ruby></strong>に100<ruby>円玉<rt>えんだま</rt></ruby>を2つ<ruby>入<rt>い</rt></ruby>れて、ボタンを<ruby>押<rt>お</rt></ruby>します。",
+              "speak": "コイン投入口に百円玉を二つ入れて、ボタンを押します。",
+              "tip": "포인트: コイン投入口 + 100円玉を2つ入れて"
+            },
+            {
+              "id": "1218_q3",
+              "kr": "더운 날은 땀이 많이 나기 때문에 추운 날이 더 좋아요.",
+              "jpHtml": "<ruby>暑<rt>あつ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>は<ruby>汗<rt>あせ</rt></ruby>がたくさん<ruby>出<rt>で</rt></ruby>るから、<strong><ruby>寒<rt>さむ</rt></ruby>い<ruby>日<rt>ひ</rt></ruby>の<ruby>方<rt>ほう</rt></ruby>が</strong><ruby>好<rt>す</rt></ruby>きです。",
+              "speak": "暑い日は汗がたくさん出るから、寒い日の方が好きです。",
+              "tip": "포인트: 暑い日 (の X) + 寒い日の方が好きです"
+            },
+            {
+              "id": "1218_q4",
+              "kr": "사고 싶은 게 품절일 때는 다른 맛을 사요.",
+              "jpHtml": "<ruby>買<rt>か</rt></ruby>いたいものが<strong><ruby>売<rt>う</rt></ruby>り<ruby>切<rt>き</rt></ruby>れの<ruby>時<rt>とき</rt></ruby></strong>は、<ruby>他<rt>ほか</rt></ruby>の<ruby>味<rt>あじ</rt></ruby>を<ruby>買<rt>か</rt></ruby>います。",
+              "speak": "買いたいものが売り切れの時は、他の味を買います。",
+              "tip": "포인트: 売り切れの時 + 他の味を買います"
+            },
+            {
+              "id": "1218_q5",
+              "kr": "오뎅 자판기를 본 적은 있지만 먹어본 적은 없어요.",
+              "jpHtml": "おでんの<ruby>自販機<rt>じはんき</rt></ruby>を<strong><ruby>見<rt>み</rt></ruby>たことがあります</strong>が、<strong><ruby>食<rt>た</rt></ruby>べたことはないです</strong>。",
+              "speak": "おでんの自販機を見たことがありますが、食べたことはないです。",
+              "tip": "포인트: 〜たことがありますが + 〜たことはないです"
+            },
+            {
+              "id": "1218_q6",
+              "kr": "여름에는 인기가 많아서 유명한 가게는 줄을 서요.",
+              "jpHtml": "<ruby>夏<rt>なつ</rt></ruby>は<ruby>人気<rt>にんき</rt></ruby>なので<ruby>有名<rt>ゆうめい</rt></ruby>なお<ruby>店<rt>みせ</rt></ruby>は<strong><ruby>並<rt>なら</rt></ruby>びます</strong>。",
+              "speak": "夏は人気なので有名なお店は並びます。",
+              "tip": "포인트: 人気なので + 並びます"
+            }
+          ]
+        },
+        {
+          "id": "2026-12-16",
+          "date": "2026-12-16",
+          "dateLabel": "2026년 12월 16일",
+          "teacher": "M.M",
+          "title": "디지털 액정화면 자판기 & 전자화폐·무인 편의점·1+1 이야기",
+          "summary": "液晶画面, 読み取り機, 楽, 2つとも/2人とも, ホーム, 無人 및 店員さんがいます 교정",
+          "ready": true,
+          "goals": [
+            {
+              "title": "자판기·앱 사용법을 묻고 전자화폐·楽 표현 익히기",
+              "desc": "<strong class=\"jp\">〜の使い方が分かりません</strong>으로 사용법을 묻고, 원어민이 정말 자주 쓰는 <strong class=\"jp\">楽(らく)</strong>(편하다)을 <strong class=\"jp\">電子マネーの方が楽です</strong>처럼 활용해 봐요."
+            },
+            {
+              "title": "'둘 다'는 사물(2つとも)·사람(2人とも) 구분해서 쓰기",
+              "desc": "차와 커피 둘 다 좋다고 할 때는 <strong class=\"jp\">2つとも好きです</strong>, 부모님처럼 사람일 때는 <strong class=\"jp\">2人とも好きです</strong>라고 정확히 구분해요."
+            },
+            {
+              "title": "존재 동사(います)와 과거 시제(なかったです) 정확히 맞추기",
+              "desc": "점원처럼 사람은 <strong class=\"jp\">店員さんがいます</strong>로, 과거 경험 질문에는 <strong class=\"jp\">問題がなかったです</strong>처럼 시제를 맞춰 말해요."
+            }
+          ],
+          "pronunciation": [
+            {
+              "id": "1216_pr1",
+              "category": "탁음·청음",
+              "jpHtml": "<ruby><strong>自</strong><rt>じ</rt></ruby><ruby>販<rt>はん</rt></ruby><ruby>機<rt>き</rt></ruby>",
+              "speakWord": "じはんき",
+              "guide": "지-한-키 (× 치안키)",
+              "tip": "이번 수업에서도 '治安機(ちあんき)'처럼 첫 음이 청음으로 들리는 구간이 있었어요. 탁음 'じ(지)'로 또박또박 시작해 보세요.",
+              "exHtml": "この<strong><ruby>自販機<rt>じはんき</rt></ruby></strong>の<ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりません。",
+              "speakEx": "この自販機の使い方が分かりません。",
+              "exKr": "이 자판기 사용법을 모르겠어요."
+            },
+            {
+              "id": "1216_pr2",
+              "category": "장음·탁음",
+              "jpHtml": "<ruby>液<rt>えき</rt></ruby><ruby>晶<rt>しょう</rt></ruby><ruby><strong>画</strong><rt>が</rt></ruby><ruby>面<rt>めん</rt></ruby>",
+              "speakWord": "えきしょうがめん",
+              "guide": "에키쇼—가멘 (× 카멘)",
+              "tip": "수업 중 '液晶仮面(かめん)'처럼 탁음이 빠져 들렸던 단어예요. 'しょう'를 길게 빼고 바로 탁음 'が(가)'로 연결해 보세요.",
+              "exHtml": "これはデジタル<strong><ruby>液晶画面<rt>えきしょうがめん</rt></ruby></strong>の<ruby>自販機<rt>じはんき</rt></ruby>ですよ。",
+              "speakEx": "これはデジタル液晶画面の自販機ですよ。",
+              "exKr": "이건 디지털 액정화면 자판기예요."
+            },
+            {
+              "id": "1216_pr3",
+              "category": "첫 음 탁음",
+              "jpHtml": "<ruby><strong>電</strong><rt>でん</rt></ruby><ruby>子<rt>し</rt></ruby>マネー / <ruby><strong>現</strong><rt>げん</rt></ruby><ruby>金<rt>きん</rt></ruby>",
+              "speakWord": "でんしマネー、げんきん",
+              "guide": "덴시마네— / 겐킨 (× 텐시 / 켄킨)",
+              "tip": "둘 다 첫 글자가 탁음인데 청음으로 발음하면 '天使(てんし)'·'献金(けんきん)'처럼 전혀 다른 단어로 들려요. 'で(데)', 'げ(게)'를 힘 있게 내보세요.",
+              "exHtml": "<strong><ruby>現金<rt>げんきん</rt></ruby></strong>もいいですが、<strong><ruby>電子<rt>でんし</rt></ruby>マネー</strong>が<ruby>便利<rt>べんり</rt></ruby>ですよ。",
+              "speakEx": "現金もいいですが、電子マネーが便利ですよ。",
+              "exKr": "현금도 좋지만 전자화폐가 편해요."
+            },
+            {
+              "id": "1216_pr4",
+              "category": "촉음 주의",
+              "jpHtml": "<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>り<ruby>機<rt>き</rt></ruby> / タ<strong>ッ</strong>チ",
+              "speakWord": "よみとりき、タッチ",
+              "guide": "요미토리키 / 탓-치 (× 타치)",
+              "tip": "'タッチ'의 작은 ッ(촉음)이 빠지면 '立ち(たち)'처럼 들려요. 'タ' 뒤에 반 박자 멈췄다가 'チ'를 터뜨려 주세요.",
+              "exHtml": "この<strong><ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>り<ruby>機<rt>き</rt></ruby></strong>にカードを<strong>タッチ</strong>してください。",
+              "speakEx": "この読み取り機にカードをタッチしてください。",
+              "exKr": "이 리더기에 카드를 터치해 주세요."
+            },
+            {
+              "id": "1216_pr5",
+              "category": "청음 구분",
+              "jpHtml": "<ruby>買<rt>か</rt></ruby>えました / <ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>",
+              "speakWord": "かえました、つかいかた",
+              "guide": "카에마시타 / 츠카이카타 (× 치카이카타)",
+              "tip": "'使い方(つかいかた)'의 첫 음 'つ(츠)'가 'ち(치)'로 들리면 '近い方(가까운 쪽)'과 헷갈릴 수 있어요. 입술을 살짝 당겨 'つ'를 분명히 발음해 보세요.",
+              "exHtml": "ピッと<ruby>音<rt>おと</rt></ruby>がしました。<strong><ruby>買<rt>か</rt></ruby>えましたか</strong>？",
+              "speakEx": "ピッと音がしました。買えましたか？",
+              "exKr": "삐 소리가 났어요. 살 수 있었나요?"
+            },
+            {
+              "id": "1216_pr6",
+              "category": "수량 표현",
+              "jpHtml": "2つとも / 2<ruby>人<rt>たり</rt></ruby>とも",
+              "speakWord": "ふたつとも、ふたりとも",
+              "guide": "후타츠토모 / 후타리토모",
+              "tip": "'둘 다'라는 뜻의 자주 쓰는 표현이에요. 'ふ'는 윗니로 아랫입술을 물지 않고 촛불 끄듯 가볍게 내쉬며 발음해요.",
+              "exHtml": "お<ruby>茶<rt>ちゃ</rt></ruby>とコーヒー、<strong>2つとも</strong><ruby>好<rt>す</rt></ruby>きです。",
+              "speakEx": "お茶とコーヒー、二つとも好きです。",
+              "exKr": "차와 커피, 둘 다 좋아해요."
+            }
+          ],
+          "vocab": [
+            {
+              "id": "1216_v1",
+              "jpHtml": "<ruby>液晶画面<rt>えきしょうがめん</rt></ruby>",
+              "speakWord": "えきしょうがめん",
+              "meaning": "액정화면 (LCD 화면)",
+              "note": "TV, 스마트폰, 컴퓨터, 터치식 자판기 화면에 모두 쓰이는 단어예요.",
+              "exHtml": "これはデジタル<strong><ruby>液晶画面<rt>えきしょうがめん</rt></ruby></strong>の<ruby>自販機<rt>じはんき</rt></ruby>ですよ。",
+              "speakEx": "これはデジタル液晶画面の自販機ですよ。",
+              "exKr": "이건 디지털 액정화면 자판기예요."
+            },
+            {
+              "id": "1216_v2",
+              "jpHtml": "<ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>り<ruby>機<rt>き</rt></ruby>",
+              "speakWord": "よみとりき、タッチ",
+              "meaning": "리더기, 판독기",
+              "note": "교통카드나 전자화폐를 갖다 대는 카드 리더기를 일본어로 読み取り機라고 해요.",
+              "exHtml": "この<strong><ruby>読<rt>よ</rt></ruby>み<ruby>取<rt>と</rt></ruby>り<ruby>機<rt>き</rt></ruby></strong>にカードをタッチしてください。",
+              "speakEx": "この読み取り機にカードをタッチしてください。",
+              "exKr": "이 리더기에 카드를 터치해 주세요."
+            },
+            {
+              "id": "1216_v3",
+              "jpHtml": "<ruby>音<rt>おと</rt></ruby>",
+              "speakWord": "おと",
+              "meaning": "소리",
+              "note": "결제될 때 '삐 소리가 났다'는 ピッと音がしました라고 표현해요.",
+              "exHtml": "ピッと<strong><ruby>音<rt>おと</rt></ruby></strong>がしたら<ruby>買<rt>か</rt></ruby>えましたよ。",
+              "speakEx": "ピッと音がしたら買えましたよ。",
+              "exKr": "삐 소리가 나면 결제가 된 거예요."
+            },
+            {
+              "id": "1216_v4",
+              "jpHtml": "<ruby>増<rt>ふ</rt></ruby>える",
+              "speakWord": "ふえる",
+              "meaning": "늘어나다, 많아지다",
+              "note": "요즘 점점 늘고 있다고 말할 때는 最近増えています(さいきんふえています)를 써요.",
+              "exHtml": "<ruby>日本<rt>にほん</rt></ruby>にもタッチスクリーンの<ruby>自販機<rt>じはんき</rt></ruby>が<strong><ruby>増<rt>ふ</rt></ruby>えています</strong>。",
+              "speakEx": "日本にもタッチスクリーンの自販機が増えています。",
+              "exKr": "일본에도 터치스크린 자판기가 늘어나고 있어요."
+            },
+            {
+              "id": "1216_v5",
+              "jpHtml": "<ruby>楽<rt>らく</rt></ruby>",
+              "speakWord": "らく",
+              "meaning": "편하다, 수월하다 (な형용사)",
+              "note": "선생님이 '친구끼리도 정말 자주 쓴다'고 강조한 표현이에요! 옷이 편할 때도 パジャマはとても楽です처럼 써요.",
+              "exHtml": "お<ruby>釣<rt>つ</rt></ruby>りが<ruby>出<rt>で</rt></ruby>ないからすごく<strong><ruby>楽<rt>らく</rt></ruby></strong>ですね。",
+              "speakEx": "お釣りが出ないからすごく楽ですね。",
+              "exKr": "거스름돈이 안 나와서 엄청 편하네요."
+            },
+            {
+              "id": "1216_v6",
+              "jpHtml": "2つとも / 2<ruby>人<rt>たり</rt></ruby>とも",
+              "speakWord": "ふたつとも、ふたりとも",
+              "meaning": "둘 다 (사물 / 사람)",
+              "note": "사물은 2つとも(또는 2個とも), 사람은 2人とも를 써요.",
+              "exHtml": "お<ruby>父<rt>とう</rt></ruby>さんとお<ruby>母<rt>かあ</rt></ruby>さん、<strong>2<ruby>人<rt>たり</rt></ruby>とも</strong><ruby>好<rt>す</rt></ruby>きです。",
+              "speakEx": "お父さんとお母さん、二人とも好きです。",
+              "exKr": "아버지와 어머니, 두 분 다 좋아해요."
+            },
+            {
+              "id": "1216_v7",
+              "jpHtml": "ホーム",
+              "speakWord": "ホーム",
+              "meaning": "(역) 승강장, 플랫폼",
+              "note": "전철을 기다리고 타는 곳(乗り場)을 일본어에서는 駅のホーム라고 해요.",
+              "exHtml": "<ruby>駅<rt>えき</rt></ruby>の<strong>ホーム</strong>に<ruby>自販機<rt>じはんき</rt></ruby>がたくさんあります。",
+              "speakEx": "駅のホームに自販機がたくさんあります。",
+              "exKr": "역 승강장에 자판기가 많이 있어요."
+            },
+            {
+              "id": "1216_v8",
+              "jpHtml": "<ruby>無人<rt>むじん</rt></ruby>",
+              "speakWord": "むじん",
+              "meaning": "무인 (사람이 없음)",
+              "note": "도쿄 야마노테선(山手線) 지상 승강장에는 無人のコンビニ(무인 편의점)도 있다고 해요.",
+              "exHtml": "<ruby>山手線<rt>やまのてせん</rt></ruby>のホームには<strong><ruby>無人<rt>むじん</rt></ruby></strong>のコンビニがあります。",
+              "speakEx": "山手線のホームには無人のコンビニがあります。",
+              "exKr": "야마노테선 승강장에는 무인 편의점이 있어요."
+            },
+            {
+              "id": "1216_v9",
+              "jpHtml": "<ruby>重要<rt>じゅうよう</rt></ruby>",
+              "speakWord": "じゅうよう",
+              "meaning": "중요하다 (な형용사)",
+              "note": "무엇이 핵심인지 말할 때 〜ことが重要です(~하는 것이 중요해요) 패턴으로 써요.",
+              "exHtml": "クレジットカードが<ruby>使<rt>つか</rt></ruby>えることが<strong><ruby>重要<rt>じゅうよう</rt></ruby></strong>です。",
+              "speakEx": "クレジットカードが使えることが重要です。",
+              "exKr": "신용카드를 쓸 수 있는 게 중요해요."
+            },
+            {
+              "id": "1216_v10",
+              "jpHtml": "<ruby>不思議<rt>ふしぎ</rt></ruby>",
+              "speakWord": "ふしぎ",
+              "meaning": "신기하다, 이상하다 (な형용사)",
+              "note": "화면 전체가 터치스크린인 자판기나 무인 편의점을 보며 선생님과 함께 쓴 표현이에요.",
+              "exHtml": "<ruby>無人<rt>むじん</rt></ruby>のコンビニはとても<strong><ruby>不思議<rt>ふしぎ</rt></ruby></strong>ですね。",
+              "speakEx": "無人のコンビニはとても不思議ですね。",
+              "exKr": "무인 편의점은 정말 신기하네요."
+            }
+          ],
+          "grammar": [
+            {
+              "id": "1216_g1",
+              "category": "이유 연결",
+              "sectionLabel": "선생님 교정 · ないので로 한 문장 연결",
+              "beforeHtml": "<ruby>自販機<rt>じはんき</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>くに<strong>ありません</strong>。あまり<ruby>買<rt>か</rt></ruby>いません。",
+              "afterHtml": "<ruby>自販機<rt>じはんき</rt></ruby>が<ruby>近<rt>ちか</rt></ruby>くに<strong>ないので</strong>、<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>はあまり<ruby>買<rt>か</rt></ruby>いません。",
+              "speakAfter": "自販機が近くにないので、飲み物はあまり買いません。",
+              "reason": "이유를 말할 때 문장을 끊지 않고 ありません을 반말(ない)로 바꿔 〜ないので로 이으면 훨씬 자연스러워요."
+            },
+            {
+              "id": "1216_g2",
+              "category": "수량·표현",
+              "sectionLabel": "둘 다 · 2つとも vs 2人とも",
+              "beforeHtml": "お<ruby>茶<rt>ちゃ</rt></ruby>とコーヒー、<strong>だ</strong><ruby>好<rt>す</rt></ruby>きです。",
+              "afterHtml": "お<ruby>茶<rt>ちゃ</rt></ruby>とコーヒー、<strong>2つとも</strong><ruby>好<rt>す</rt></ruby>きです。",
+              "speakAfter": "お茶とコーヒー、二つとも好きです。",
+              "reason": "'둘 다'는 한국어 '다'가 아니라 2つとも(사물) 또는 2人とも(사람)라고 해요. 2個ともください도 가능해요."
+            },
+            {
+              "id": "1216_g3",
+              "category": "동사 선택",
+              "sectionLabel": "카드 사용 가능 · できる → 使える",
+              "beforeHtml": "クレジットカードが<strong>できる</strong><ruby>機械<rt>きかい</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>便利<rt>べんり</rt></ruby>です。",
+              "afterHtml": "クレジットカードが<strong><ruby>使<rt>つか</rt></ruby>える</strong><ruby>機械<rt>きかい</rt></ruby>は<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>便利<rt>べんり</rt></ruby>です。",
+              "speakAfter": "クレジットカードが使える機械は全部便利です。",
+              "reason": "카드를 사용할 수 있다고 할 때는 できる보다 使う의 가능형인 使える(쓸 수 있다)를 쓰는 게 정확해요."
+            },
+            {
+              "id": "1216_g4",
+              "category": "존재 동사",
+              "sectionLabel": "선생님 교정 · 사람은 ある가 아니라 いる",
+              "beforeHtml": "スーパーのレジは<ruby>店員<rt>てんいん</rt></ruby>さんが<strong>あります</strong>。",
+              "afterHtml": "スーパーのレジは<ruby>店員<rt>てんいん</rt></ruby>さんが<strong>います</strong>。",
+              "speakAfter": "スーパーのレジは店員さんがいます。",
+              "reason": "물건·장소는 あります, 점원처럼 살아 있는 사람·동물은 반드시 います를 써야 해요."
+            },
+            {
+              "id": "1216_g5",
+              "category": "시제 일치",
+              "sectionLabel": "과거 경험 질문 · ない → なかったです",
+              "beforeHtml": "<ruby>問題<rt>もんだい</rt></ruby>が<strong>ない</strong>です。",
+              "afterHtml": "<ruby>問題<rt>もんだい</rt></ruby>が<strong>なかったです</strong>。",
+              "speakAfter": "問題がなかったです。",
+              "reason": "'마트 계산대가 어렵지 않았나요?(難しくなかったですか)'처럼 과거 경험을 물었을 때는 과거형 なかったです로 답해요."
+            },
+            {
+              "id": "1216_g6",
+              "category": "문화·표현",
+              "sectionLabel": "몰랐어요 · 〜ことを知りませんでした",
+              "beforeHtml": "<ruby>日本<rt>にほん</rt></ruby>に1+1がない、<strong><ruby>知<rt>し</rt></ruby>りません</strong>。",
+              "afterHtml": "<ruby>日本<rt>にほん</rt></ruby>に1+1がない<strong>ことを<ruby>知<rt>し</rt></ruby>りませんでした</strong>。",
+              "speakAfter": "日本にワンプラスワンがないことを知りませんでした。",
+              "reason": "'~라는 사실을 몰랐다'고 말할 때는 명사화 표현 〜ことを 붙이고 과거 부정형 知りませんでした를 써요."
+            }
+          ],
+          "patterns": [
+            {
+              "num": "패턴 ①",
+              "title": "〜の使い方が分かりません (~사용법을 모르겠어요)",
+              "desc": "자판기뿐 아니라 앱, 기계 등 처음 보는 물건의 사용법을 정중하게 물어볼 때 바로 쓸 수 있어요.",
+              "examples": [
+                {
+                  "id": "1216_p1_e1",
+                  "label": "자판기 사용법",
+                  "jpHtml": "この<ruby>自販機<rt>じはんき</rt></ruby>の<strong><ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりません</strong>。",
+                  "speak": "この自販機の使い方が分かりません。",
+                  "sub": "이 자판기 사용법을 모르겠어요."
+                },
+                {
+                  "id": "1216_p1_e2",
+                  "label": "앱 사용법",
+                  "jpHtml": "このアプリの<strong><ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりません</strong>。",
+                  "speak": "このアプリの使い方が分かりません。",
+                  "sub": "이 앱 사용법을 모르겠어요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ②",
+              "title": "〜の方が楽です (~쪽이 더 편해요)",
+              "desc": "便利(편리하다) 대신 楽(편하다)을 쓰면 훨씬 원어민스러운 자연스러운 회화가 돼요.",
+              "examples": [
+                {
+                  "id": "1216_p2_e1",
+                  "label": "전자화폐가 더 편해요",
+                  "jpHtml": "<ruby>現金<rt>げんきん</rt></ruby>も<ruby>使<rt>つか</rt></ruby>えますが、<ruby>電子<rt>でんし</rt></ruby>マネーの<strong><ruby>方<rt>ほう</rt></ruby>が<ruby>楽<rt>らく</rt></ruby>ですよ</strong>。",
+                  "speak": "現金も使えますが、電子マネーの方が楽ですよ。",
+                  "sub": "현금도 쓸 수 있지만 전자화폐 쪽이 더 편해요."
+                },
+                {
+                  "id": "1216_p2_e2",
+                  "label": "파자마가 편해요",
+                  "jpHtml": "パジャマはとても<strong><ruby>楽<rt>らく</rt></ruby>です</strong>。",
+                  "speak": "パジャマはとても楽です。",
+                  "sub": "잠옷은 아주 편해요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ③",
+              "title": "〜をタッチしてください (~을 터치해 주세요)",
+              "desc": "키오스크나 터치 자판기 안내에서 가장 많이 듣는 지시 표현이에요.",
+              "examples": [
+                {
+                  "id": "1216_p3_e1",
+                  "label": "화면 터치",
+                  "jpHtml": "<ruby>画面<rt>がめん</rt></ruby>を<strong>タッチしてください</strong>。",
+                  "speak": "画面をタッチしてください。",
+                  "sub": "화면을 터치해 주세요."
+                },
+                {
+                  "id": "1216_p3_e2",
+                  "label": "2개 다 주세요",
+                  "jpHtml": "<strong>2<ruby>個<rt>こ</rt></ruby>とも</strong>ください。",
+                  "speak": "二個ともください。",
+                  "sub": "2개 다 주세요."
+                }
+              ]
+            },
+            {
+              "num": "패턴 ④",
+              "title": "평소 습관·비상 문장",
+              "desc": "역에서 잘 안 산다고 답하거나, 사용법을 모를 때 바로 꺼낼 수 있는 문장이에요.",
+              "examples": [
+                {
+                  "id": "1216_p4_e1",
+                  "label": "역에선 아무것도 안 사요",
+                  "jpHtml": "<ruby>普段<rt>ふだん</rt></ruby>は<ruby>駅<rt>えき</rt></ruby>で<ruby>何<rt>なに</rt></ruby>も<strong><ruby>買<rt>か</rt></ruby>いません</strong>。",
+                  "speak": "普段は駅で何も買いません。",
+                  "sub": "평소에는 역에서 아무것도 사지 않아요."
+                }
+              ],
+              "emergency": [
+                {
+                  "id": "1216_p4_em1",
+                  "label": "기계 앞에서 막힐 때 비상 문장",
+                  "jpHtml": "すみません、この<ruby>自販機<rt>じはんき</rt></ruby>の<strong><ruby>使<rt>つか</rt></ruby>い<ruby>方<rt>かた</rt></ruby>が<ruby>分<rt>わ</rt></ruby>かりません</strong>。",
+                  "speak": "すみません、この自販機の使い方が分かりません。",
+                  "sub": "저기요, 이 자판기 사용법을 모르겠어요."
+                }
+              ]
+            }
+          ],
+          "quiz": [
+            {
+              "id": "1216_q1",
+              "kr": "버튼이 없으니까 화면을 터치해 주세요.",
+              "jpHtml": "ボタンがないので、<strong><ruby>画面<rt>がめん</rt></ruby>をタッチしてください</strong>。",
+              "speak": "ボタンがないので、画面をタッチしてください。",
+              "tip": "포인트: ボタンがないので + 画面をタッチしてください"
+            },
+            {
+              "id": "1216_q2",
+              "kr": "현금도 쓸 수 있지만 전자화폐 쪽이 더 편해요.",
+              "jpHtml": "<ruby>現金<rt>げんきん</rt></ruby>も<ruby>使<rt>つか</rt></ruby>えますが、<strong><ruby>電子<rt>でんし</rt></ruby>マネーの<ruby>方<rt>ほう</rt></ruby>が<ruby>楽<rt>らく</rt></ruby>です</strong>。",
+              "speak": "現金も使えますが、電子マネーの方が楽です。",
+              "tip": "포인트: 現金も使えますが + 電子マネーの方が楽です"
+            },
+            {
+              "id": "1216_q3",
+              "kr": "거스름돈이 안 나와서 아주 간단하고 편하네요.",
+              "jpHtml": "お<ruby>釣<rt>つ</rt></ruby>りが<ruby>出<rt>で</rt></ruby>ないのでとても<strong><ruby>簡単<rt>かんたん</rt></ruby>で<ruby>楽<rt>らく</rt></ruby></strong>ですね。",
+              "speak": "お釣りが出ないのでとても簡単で楽ですね。",
+              "tip": "포인트: お釣りが出ないので + 簡単で楽"
+            },
+            {
+              "id": "1216_q4",
+              "kr": "차와 커피는 둘 다 좋아해요.",
+              "jpHtml": "お<ruby>茶<rt>ちゃ</rt></ruby>とコーヒーは<strong>2つとも</strong><ruby>好<rt>す</rt></ruby>きです。",
+              "speak": "お茶とコーヒーは二つとも好きです。",
+              "tip": "포인트: 사물 둘 다 = 2つとも (사람은 2人とも)"
+            },
+            {
+              "id": "1216_q5",
+              "kr": "마트 계산대는 점원이 있어서 문제가 없었어요.",
+              "jpHtml": "スーパーのレジは<strong><ruby>店員<rt>てんいん</rt></ruby>さんがいる</strong>ので<strong><ruby>問題<rt>もんだい</rt></ruby>がなかったです</strong>。",
+              "speak": "スーパーのレジは店員さんがいるので問題がなかったです。",
+              "tip": "포인트: 店員さんがいる (ある X) + 問題がなかったです"
+            },
+            {
+              "id": "1216_q6",
+              "kr": "자판기를 못 쓰면 편의점이나 마트에 가요.",
+              "jpHtml": "<ruby>自販機<rt>じはんき</rt></ruby>が<strong><ruby>使<rt>つか</rt></ruby>えなかったら</strong>、コンビニやスーパーに<ruby>行<rt>い</rt></ruby>きます。",
+              "speak": "自販機が使えなかったら、コンビニやスーパーに行きます。",
+              "tip": "포인트: 〜なかったら (~하지 못하면)"
+            }
+          ]
+        },
+        {
           "id": "2026-12-14",
           "date": "2026-12-14",
           "dateLabel": "2026년 12월 14일",
@@ -4795,8 +5567,8 @@
       }
 
       // AI Audio Sprite Engine v2 (DP-aligned + 0.5s lead silence + CBR seek accuracy)
-      const AUDIO_SPRITES = {"今日も楽しく勉強しましょう！":["audio_1209.mp3",0.15,2.72],"こうしゃボタン":["audio_1209.mp3",2.97,4.69],"降りたい時は降車ボタンを押します。":["audio_1209.mp3",4.94,8.4],"つぎとまります":["audio_1209.mp3",8.65,10.79],"ボタンを押すと「次止まります」と表示されます。":["audio_1209.mp3",11.04,15.51],"どうすればいいですか":["audio_1209.mp3",15.76,18.08],"バスを降りたい時はどうすればいいですか？":["audio_1209.mp3",18.33,21.93],"にもつをおくる":["audio_1209.mp3",22.18,24.21],"荷物を送りたいのですが、どうすればいいですか？":["audio_1209.mp3",24.46,28.44],"ていりゅうじょ":["audio_1209.mp3",28.69,30.26],"次の停留所で降ります。":["audio_1209.mp3",30.51,32.94],"きんちょうする":["audio_1209.mp3",33.19,34.96],"初めてのバスでもあまり緊張しません。":["audio_1209.mp3",35.21,38.87],"おす":["audio_1214.mp3",41.41,42.65],"早めにボタンを押してください。":["audio_1209.mp3",40.55,43.01],"こまる":["audio_1209.mp3",43.26,44.6],"言葉がわからなくて困りました。":["audio_1209.mp3",44.85,47.85],"はらう、しはらう":["audio_1209.mp3",48.1,50.69],"お金は降りる時に払います。":["audio_1209.mp3",50.94,53.84],"けしきをみる":["audio_1209.mp3",54.09,55.89],"バスから外の景色を見るのが好きです。":["audio_1209.mp3",56.14,59.56],"あぶなくみえる":["audio_1209.mp3",59.81,61.71],"人が多くてちょっと危なく見えます。":["audio_1209.mp3",61.96,65.42],"にばいからさんばい":["audio_1209.mp3",65.67,67.75],"スイスの物価は韓国より二倍から三倍ぐらい高いです。":["audio_1209.mp3",68.0,73.19],"ばすてい":["audio_1209.mp3",73.44,74.96],"次のバス停で降りたいです。":["audio_1209.mp3",75.21,77.46],"この降車ボタンを押してください。":["audio_1209.mp3",77.71,80.93],"次の停留所で止まります。":["audio_1209.mp3",81.18,84.31],"カード":["audio_1209.mp3",84.56,85.92],"降りる時にもう一度カードをタッチします。":["audio_1209.mp3",86.17,90.46],"おす、おります":["audio_1209.mp3",90.71,93.19],"ボタンを押して、前のドアから降ります。":["audio_1209.mp3",93.44,97.37],"あぶなくみえます":["audio_1209.mp3",97.62,99.64],"人がたくさんいて、ちょっと危なく見えます。":["audio_1209.mp3",99.89,104.08],"食堂を予約したいです。":["audio_1209.mp3",104.33,107.13],"緊張はしません。":["audio_1209.mp3",107.38,109.63],"日本のバスも韓国と同じでした。":["audio_1209.mp3",109.88,113.53],"外国のバスに乗りたいです。":["audio_1209.mp3",113.78,116.5],"人がたくさんいますから。":["audio_1209.mp3",116.75,119.34],"危なく見えます。":["audio_1209.mp3",119.59,121.62],"韓国より二倍から三倍ぐらい高いです。":["audio_1209.mp3",121.87,126.25],"レストランを予約する。ホテルを予約する。":["audio_1209.mp3",126.5,130.92],"外国のバスに乗る。":["audio_1209.mp3",131.17,133.44],"人がたくさんいます。":["audio_1209.mp3",133.69,135.96],"降車ボタンがあります。":["audio_1209.mp3",136.21,138.65],"どうすればいいですか？":["audio_1209.mp3",138.9,141.18],"すみません、これはどうすればいいですか？":["audio_1209.mp3",141.43,145.22],"ICカードで払いました。":["audio_1209.mp3",145.47,148.08],"バスを降りたい時は、どうすればいいですか？":["audio_1209.mp3",148.33,152.21],"次の停留所で降りたいので、降車ボタンを押してください。":["audio_1209.mp3",152.46,157.39],"食堂を予約したいのですが、どうすればいいですか？":["audio_1209.mp3",157.64,162.21],"外国のバスに乗って、外の景色を見たいです。":["audio_1209.mp3",162.46,166.74],"人がたくさんいますから、ちょっと危なく見えます。":["audio_1209.mp3",166.99,171.23],"りょうがえき":["audio_1207.mp3",0.15,1.82],"バスの前に両替機があります。":["audio_1207.mp3",2.07,5.43],"せんえんさつ、ひゃくえんだま":["audio_1207.mp3",5.68,8.91],"千円札を百円玉に両替します。":["audio_1207.mp3",9.16,13.1],"くずす":["audio_1207.mp3",13.35,14.81],"すみません、千円札を崩していただけますか？":["audio_1207.mp3",15.06,19.17],"まとめて、まとめる":["audio_1207.mp3",19.42,22.48],"小銭をまとめて入れてください。":["audio_1207.mp3",22.73,25.38],"おつり":["audio_1207.mp3",25.63,26.99],"このバスはお釣りが出ません。":["audio_1207.mp3",27.24,30.18],"きっぷ、かいさつ":["audio_1207.mp3",30.43,33.42],"切符を買って改札を通ります。":["audio_1207.mp3",33.67,36.97],"ふえる":["audio_1207.mp3",37.22,38.57],"最近、カードが使えるお店が増えました。":["audio_1207.mp3",38.82,42.58],"むじん":["audio_1207.mp3",42.83,44.12],"韓国は無人のお店が多いです。":["audio_1207.mp3",44.37,47.73],"きのにおい、つちのにおい":["audio_1207.mp3",47.98,51.33],"雨の日の土の匂いが好きです。":["audio_1207.mp3",51.58,54.55],"でかける":["audio_1207.mp3",54.8,56.28],"雨が降ると出かけるのが不便です。":["audio_1207.mp3",56.53,60.03],"ふべん":["audio_1207.mp3",60.28,61.51],"傘を持つのはちょっと不便です。":["audio_1207.mp3",61.76,65.0],"ききたいこと":["audio_1207.mp3",65.25,66.95],"先生に聞きたいことがあります。":["audio_1207.mp3",67.2,69.93],"りょうがえ、りょうがえき":["audio_1207.mp3",70.18,73.4],"バスの前にある両替機で両替できます。":["audio_1207.mp3",73.65,77.45],"こぜに":["audio_1207.mp3",77.7,78.8],"小銭がないので、両替できますか？":["audio_1207.mp3",79.05,82.63],"せんえんさつ":["audio_1207.mp3",82.88,84.72],"千円札を百円玉に崩してください。":["audio_1207.mp3",84.97,88.88],"すくない":["audio_1207.mp3",89.13,90.6],"少ない金額でもカードが使えます。":["audio_1207.mp3",90.85,94.3],"きっぷ":["audio_1207.mp3",94.55,95.94],"機械に切符を入れてください。":["audio_1207.mp3",96.19,98.83],"くずす、まとめて":["audio_1207.mp3",99.08,102.25],"お札を崩して、小銭をまとめて入れます。":["audio_1207.mp3",102.5,106.2],"こちらは雨が降っていません。":["audio_1207.mp3",106.45,109.03],"少ない金額でもカードが使えるので、問題ないです。":["audio_1207.mp3",109.28,113.69],"小銭とカードを一緒に支払うことができますので。":["audio_1207.mp3",113.94,118.02],"雨が降ったら、家でゆっくり休みます。":["audio_1207.mp3",118.27,121.69],"出かけるのが少し不便です。":["audio_1207.mp3",121.94,124.57],"まだ予定はありません。家でゆっくり休みます。":["audio_1207.mp3",124.82,128.91],"カードで支払うことができます。":["audio_1207.mp3",129.16,131.74],"バスの中で両替することができます。":["audio_1207.mp3",131.99,135.42],"雨が降ったら、家にいます。":["audio_1207.mp3",135.67,138.36],"小銭がなかったら、両替します。":["audio_1207.mp3",138.61,141.66],"日本語で何と言いますか？":["audio_1207.mp3",141.91,144.59],"千円札を崩したいです。":["audio_1207.mp3",144.84,147.55],"千円札を百円玉に崩すことができますか？":["audio_1207.mp3",147.8,152.11],"小銭とカードを一緒に支払うことができます。":["audio_1207.mp3",152.36,156.14],"このバスはお釣りが出ないので、前もって両替してください。":["audio_1207.mp3",156.39,160.9],"最近、韓国には無人のお店がたくさん増えました。":["audio_1207.mp3",161.15,165.57],"雨が降ったら出かけるのが少し不便ですが、土の匂いは好きです。":["audio_1207.mp3",165.82,171.34],"週末はまだ予定がないので、家でゆっくり休みます。":["audio_1207.mp3",171.59,175.88],"すすむ":["audio_1202.mp3",0.15,1.64],"バスが進むと運賃が上がります。":["audio_1202.mp3",1.89,5.44],"すこしずつ":["audio_1202.mp3",5.69,7.38],"日本語が少しずつ上手になっています。":["audio_1202.mp3",7.63,11.09],"あがる":["audio_1202.mp3",11.34,12.64],"最近、ガソリン代が上がりました。":["audio_1202.mp3",12.89,16.21],"りょうがえ":["audio_1202.mp3",16.46,17.93],"降りる前に両替しておきます。":["audio_1202.mp3",18.18,20.99],"おさつ、こぜに":["audio_1202.mp3",21.24,23.76],"小銭がないのでお札を崩します。":["audio_1202.mp3",24.01,27.48],"でんこうけいじばん":["audio_1202.mp3",27.73,29.81],"前の電光掲示板で運賃を確認します。":["audio_1202.mp3",30.06,34.4],"つく、さがす":["audio_1202.mp3",34.65,37.01],"家に着いたら猫を探します。":["audio_1202.mp3",37.26,40.55],"なければいけない":["audio_1202.mp3",40.8,42.73],"自分で払わなければいけません。":["audio_1202.mp3",42.98,45.8],"うらやましい":["audio_1202.mp3",46.05,47.75],"交通費が出るなんて羨ましいです。":["audio_1202.mp3",48.0,51.59],"のりかえのわりびき":["audio_1202.mp3",51.84,54.01],"韓国には乗り換えの割引があります。":["audio_1202.mp3",54.26,57.86],"そのかわりに":["audio_1202.mp3",58.11,59.88],"交通費は出ませんが、その代わりにランチが安いです。":["audio_1202.mp3",60.13,64.73],"こうつうひをだしてくれる":["audio_1202.mp3",64.98,67.47],"会社が交通費を出してくれます。":["audio_1202.mp3",67.72,70.73],"ガソリンだい、ふたんになる":["audio_1202.mp3",70.98,73.89],"ガソリン代が上がって負担になります。":["audio_1202.mp3",74.14,77.89],"バスが進むと、料金が少しずつ上がります。":["audio_1202.mp3",78.14,82.51],"ふたん、ふだん":["audio_1202.mp3",82.76,85.02],"普段の交通費がちょっと負担になります。":["audio_1202.mp3",85.27,89.23],"はらわなければいけません":["audio_1202.mp3",89.48,91.88],"運転席の上に電光掲示板があります。":["audio_1202.mp3",92.13,96.26],"うんちんひょう、すすむ":["audio_1202.mp3",96.51,99.12],"バスが進むと、運賃表の金額が変わります。":["audio_1202.mp3",99.37,103.74],"払わなければいけません。":["audio_1202.mp3",103.99,106.31],"ICカードを使っていました。":["audio_1202.mp3",106.56,109.31],"交通費を出してくれる会社は少ないです。":["audio_1202.mp3",109.56,113.11],"無料ではないです。":["audio_1202.mp3",113.36,115.55],"猫を探します。":["audio_1202.mp3",115.8,117.84],"交通費を出してくれます。":["audio_1202.mp3",118.09,120.56],"無料じゃないです。":["audio_1202.mp3",120.81,122.84],"初めてじゃないです。":["audio_1202.mp3",123.09,125.21],"小銭に両替しなければいけません。":["audio_1202.mp3",125.46,128.53],"ガソリン代が上がりました。":["audio_1202.mp3",128.78,131.24],"その代わりに。":["audio_1202.mp3",131.49,133.27],"家に着いたら、まず猫を探します。":["audio_1202.mp3",133.52,137.1],"バスが進むと、運賃が少しずつ上がります。":["audio_1202.mp3",137.35,141.32],"無料ではないので、自分で払わなければいけません。":["audio_1202.mp3",141.57,145.8],"韓国には交通費を出してくれる会社が少ないです。":["audio_1202.mp3",146.05,150.59],"交通費は出ませんが、その代わりに乗り換えの割引があります。":["audio_1202.mp3",150.84,156.03],"最近、ガソリン代が上がってちょっと負担になります。":["audio_1202.mp3",156.28,160.68],"かざす":["audio_1130.mp3",0.15,1.73],"ICカードがある人はカードをかざしてください。":["audio_1130.mp3",1.98,6.68],"りょうきんひょう":["audio_1130.mp3",6.93,9.13],"バスの前に料金表がありました。":["audio_1130.mp3",9.38,13.24],"うんちん":["audio_1130.mp3",13.49,15.11],"運賃はどうやって払いますか？":["audio_1130.mp3",15.36,18.78],"じゅうたい":["audio_1130.mp3",19.03,20.65],"電車は渋滞が起こらないので好きです。":["audio_1130.mp3",20.9,25.14],"じかんどおりにくる":["audio_1130.mp3",25.39,27.82],"電車は時間通りに来ます。":["audio_1130.mp3",28.07,31.44],"くるまよい、よう":["audio_1130.mp3",31.69,34.59],"バスで動画を見ても酔わないです。":["audio_1130.mp3",34.84,38.37],"まえもって、チャージする":["audio_1130.mp3",38.62,42.2],"前もってお金をチャージする必要があります。":["audio_1130.mp3",42.45,46.96],"うんてんしゅさん":["audio_1130.mp3",47.21,49.16],"運転手さんに質問しましたか？":["audio_1130.mp3",49.41,52.82],"ふしぎですね":["audio_1130.mp3",53.07,54.96],"それは不思議ですね。":["audio_1130.mp3",55.21,57.55],"むりょうでのる":["audio_1130.mp3",57.8,59.85],"その時は無料で乗ることができるんですか？":["audio_1130.mp3",60.1,64.31],"うんがいいと":["audio_1130.mp3",64.56,66.51],"運がいいとそうなるんですね。":["audio_1130.mp3",66.76,69.9],"しる":["audio_1130.mp3",70.15,71.5],"どうやって乗り方を知りましたか？":["audio_1130.mp3",71.75,74.99],"けんさくする":["audio_1130.mp3",75.24,77.13],"Googleマップで検索しました。":["audio_1130.mp3",77.38,80.51],"かんけいなく":["audio_1130.mp3",80.76,82.84],"平日も週末も関係なく仕事をします。":["audio_1130.mp3",83.09,87.46],"ときどき":["audio_1130.mp3",87.71,89.33],"運転手さんが時々そのまま乗せてくれます。":["audio_1130.mp3",89.58,93.76],"バス、カード":["audio_1130.mp3",94.01,96.6],"バスに乗る時、ICカードをかざします。":["audio_1130.mp3",96.85,100.91],"せいりけん":["audio_1130.mp3",101.16,102.81],"整理券を取らないでカードをタッチしてください。":["audio_1130.mp3",103.06,107.69],"じかんどおりに":["audio_1130.mp3",107.94,110.04],"電車は渋滞がないので時間通りに来ます。":["audio_1130.mp3",110.29,114.87],"しゅうまつ、こうたいきんむ":["audio_1130.mp3",115.12,118.37],"交代勤務なので、平日も週末も関係なく働きます。":["audio_1130.mp3",118.62,124.84],"ちょっと寒かったですけど、楽しかったです。":["audio_1130.mp3",125.09,128.87],"バーベキューも美味しかったです。":["audio_1130.mp3",129.12,131.95],"一ヶ月に二回ぐらい行きます。":["audio_1130.mp3",132.2,135.37],"整理券を取らないで、カードをタッチしてください。":["audio_1130.mp3",135.62,139.98],"韓国ではたいてい前から乗ります。":["audio_1130.mp3",140.23,143.88],"たぶん、どこの地域でも前から乗ります。":["audio_1130.mp3",144.13,148.01],"バスより電車の方が好きです。":["audio_1130.mp3",148.26,151.04],"渋滞が起こらないので、時間通りに来ます。":["audio_1130.mp3",151.29,155.38],"普段は車を運転するので、バスにはあまり乗らないです。":["audio_1130.mp3",155.63,160.76],"Googleマップがあれば大丈夫です。":["audio_1130.mp3",161.01,163.95],"乗り方はChatGPTに聞きました。すごく便利です。":["audio_1130.mp3",164.2,169.69],"私は交代勤務なので、平日も週末も関係なく仕事をします。":["audio_1130.mp3",169.94,176.55],"車を運転する。整理券を取る。":["audio_1130.mp3",176.8,181.0],"車で移動する。ICカードで払う。":["audio_1130.mp3",181.25,185.75],"ChatGPTに聞く。一ヶ月に二回。":["audio_1130.mp3",186.0,190.68],"月に二回ぐらい行きます。":["audio_1130.mp3",190.93,193.62],"交代勤務なので、休みが違います。":["audio_1130.mp3",193.87,197.69],"どういう意味ですか？":["audio_1130.mp3",200.88,202.97],"電車の方が好きです。":["audio_1130.mp3",203.22,205.42],"時間通りに来ます。":["audio_1130.mp3",205.67,207.86],"たいてい前から乗ります。":["audio_1130.mp3",208.11,210.51],"キャンプはちょっと寒かったですけど、楽しかったです。一ヶ月に二回ぐらい行きます。":["audio_1130.mp3",210.76,217.68],"整理券を取らないで、ICカードをかざしてください。":["audio_1130.mp3",217.93,222.31],"電車は渋滞が起こらず時間通りに来るので、バスより電車の方が好きです。":["audio_1130.mp3",222.56,230.58],"普段は車を運転するので、バスにはあまり乗りません。":["audio_1130.mp3",230.83,236.36],"バスで動画を見ても、車酔いをしないです。":["audio_1130.mp3",236.61,240.89],"交代勤務なので、平日も週末も関係なく仕事をします。":["audio_1130.mp3",241.14,247.5],"バスてい、じこくひょう":["audio_1127.mp3",0.15,3.34],"バス停の時刻表を見ます。":["audio_1127.mp3",3.59,6.59],"どにちしゅく、しゅくじつ":["audio_1127.mp3",6.84,9.78],"平日と土日祝で時間が変わります。":["audio_1127.mp3",10.03,14.19],"うまくのれる":["audio_1127.mp3",14.44,16.19],"日本のバスにうまく乗れましたか？":["audio_1127.mp3",16.44,19.84],"のれますか":["audio_1127.mp3",20.09,21.72],"京都駅行きのバスはここから乗れますか？":["audio_1127.mp3",21.97,25.82],"かわる":["audio_1127.mp3",26.07,27.41],"曜日によって時刻表が変わります。":["audio_1127.mp3",27.66,31.03],"まちじかん":["audio_1127.mp3",31.28,32.91],"電光掲示板で待ち時間がわかります。":["audio_1127.mp3",33.16,36.97],"おくれる":["audio_1127.mp3",37.22,38.67],"雨の日はバスが遅れることがあります。":["audio_1127.mp3",38.92,42.58],"やくだつ":["audio_1127.mp3",42.83,44.38],"このアプリは旅行の時にとても役立ちます。":["audio_1127.mp3",44.63,49.02],"おおにんずう":["audio_1127.mp3",49.27,50.97],"大人数ではなく、妻と二人で行きます。":["audio_1127.mp3",51.22,55.12],"とまる":["audio_1127.mp3",55.37,56.68],"キャンプ場に一泊泊まります。":["audio_1127.mp3",56.93,59.94],"なれている":["audio_1127.mp3",60.19,61.72],"よく行くキャンプ場なので慣れています。":["audio_1127.mp3",61.97,65.33],"ざいりょうをかっていく":["audio_1127.mp3",65.58,67.91],"スーパーでバーベキューの材料を買っていきます。":["audio_1127.mp3",68.16,72.14],"おゆをわかす":["audio_1127.mp3",72.39,74.19],"朝、バーナーでお湯を沸かしてドリップコーヒーをいれます。":["audio_1127.mp3",74.44,79.46],"つま、コーヒー":["audio_1127.mp3",79.71,83.39],"朝、妻と二人でドリップコーヒーを飲みます。":["audio_1127.mp3",83.64,88.29],"日本の音楽も時々聞きます。":["audio_1127.mp3",90.51,93.94],"じこくひょう":["audio_1127.mp3",94.19,96.12],"バス停の時刻表を見てください。":["audio_1127.mp3",96.37,99.48],"つかいます":["audio_1127.mp3",99.73,101.55],"電車と地下鉄をよく使います。":["audio_1127.mp3",101.8,105.09],"ききます":["audio_1127.mp3",105.34,106.95],"バスを待つ時は音楽を聞きます。":["audio_1127.mp3",107.2,110.61],"京都駅行きのバス":["audio_1127.mp3",110.86,113.52],"ここから乗れますか？":["audio_1127.mp3",113.77,115.88],"会社に行く時は、地下鉄に乗ります。":["audio_1127.mp3",116.13,119.74],"地下鉄に乗ります。":["audio_1127.mp3",119.99,122.23],"妻と二人で行きます。":["audio_1127.mp3",122.48,124.85],"会社に行く。キャンプ場に行く。":["audio_1127.mp3",127.5,131.27],"地下鉄に乗る。バスに乗る。":["audio_1127.mp3",131.52,134.95],"うまく乗れました。":["audio_1127.mp3",135.2,137.06],"すみません、このバスはここから乗れますか？":["audio_1127.mp3",137.31,141.35],"すみません、京都駅行きのバスはここから乗れますか？":["audio_1127.mp3",141.6,146.36],"平日と土日祝でバスの時刻表が変わります。":["audio_1127.mp3",146.61,151.12],"会社に行く時は、普段地下鉄に乗ります。":["audio_1127.mp3",151.37,155.41],"今週末、妻と二人でキャンプ場に一泊泊まりに行きます。":["audio_1127.mp3",155.66,161.22],"よく行くキャンプ場なので、初めてじゃないし慣れています。":["audio_1127.mp3",161.47,166.23],"材料を買っていって、朝はお湯を沸かしてドリップコーヒーをいれます。":["audio_1127.mp3",166.48,172.19],"めぐすり":["audio_1116.mp3",0.15,1.68],"この目薬はどのぐらい持ちますか？":["audio_1116.mp3",1.93,5.33],"みかいふう":["audio_1116.mp3",5.58,7.31],"未開封なら長く持ちます。":["audio_1116.mp3",7.56,10.46],"ながくもつ":["audio_1116.mp3",10.71,12.53],"冷蔵庫に入れると長く持ちます。":["audio_1116.mp3",12.78,15.96],"しょうみきげん、しようきげん":["audio_1116.mp3",16.21,19.1],"使用期限が切れた薬は捨てます。":["audio_1116.mp3",19.35,22.72],"しつおんほぞん、ほかん":["audio_1116.mp3",22.97,25.83],"これは室温保存で大丈夫ですか？":["audio_1116.mp3",26.08,29.65],"ひかりがあたらないばしょ":["audio_1116.mp3",29.9,32.34],"光が当たらない場所に保管してください。":["audio_1116.mp3",32.59,36.09],"においをかぐ、すてる":["audio_1116.mp3",36.34,39.06],"まず匂いを嗅いでみて、ダメなら捨てます。":["audio_1116.mp3",39.31,43.5],"さつまいも、やきいも":["audio_1116.mp3",43.75,46.51],"冬は温かい焼き芋が美味しいです。":["audio_1116.mp3",46.76,50.42],"とくいなりょうり":["audio_1116.mp3",50.67,52.57],"得意な料理はトマトパスタです。":["audio_1116.mp3",52.82,55.98],"ひつじのおにく、やいてたべる":["audio_1116.mp3",56.23,59.72],"今日の夕食は羊のお肉を焼いて食べます。":["audio_1116.mp3",59.97,64.02],"こうしんりょう、スパイス":["audio_1116.mp3",64.27,67.11],"スパイスをつけて食べると美味しいです。":["audio_1116.mp3",67.36,70.62],"たかいイメージがある":["audio_1116.mp3",70.87,73.17],"羊のお肉はちょっと高いイメージがあります。":["audio_1116.mp3",73.42,77.51],"ことにした":["audio_1116.mp3",77.76,79.4],"今夜は外食することにしました。":["audio_1116.mp3",79.65,82.78],"あけたら":["audio_1116.mp3",83.03,84.51],"開けたら早く使いましょう。":["audio_1116.mp3",84.76,87.75],"みかいふう、しょうみきげん":["audio_1116.mp3",88.0,90.85],"未開封なら長く持ちますが、賞味期限を確認します。":["audio_1116.mp3",91.1,96.01],"においをかいでみる":["audio_1116.mp3",96.26,98.35],"期限が切れたら、まず匂いを嗅いでみます。":["audio_1116.mp3",98.6,102.59],"つくります、つかいます":["audio_1116.mp3",102.84,105.63],"最近、家でトマトパスタを作ります。":["audio_1116.mp3",105.88,109.5],"秋はさつまいもの焼き芋が好きです。":["audio_1116.mp3",109.75,113.34],"買ってから時間が経った薬":["audio_1116.mp3",113.59,116.39],"さつまいも":["audio_1116.mp3",116.64,118.28],"光が当たらない場所に保管します。":["audio_1116.mp3",118.53,121.61],"最近パスタを作ります。":["audio_1116.mp3",121.86,124.38],"料理はあまりしませんが、時々します。":["audio_1116.mp3",124.63,128.12],"野菜でした。":["audio_1116.mp3",128.37,130.0],"好きなお店だからです。":["audio_1116.mp3",130.25,132.43],"パスタを作ります。":["audio_1116.mp3",132.68,134.61],"スパイスを使います。":["audio_1116.mp3",134.86,136.97],"冷蔵庫に保存します。":["audio_1116.mp3",137.22,139.52],"久しぶりに食べたかったからです。":["audio_1116.mp3",139.77,142.47],"今日は外食することにしました。":["audio_1116.mp3",142.72,145.48],"これはどこに保管すればいいですか？":["audio_1116.mp3",145.73,148.86],"この目薬は未開封ならどのぐらい持ちますか？":["audio_1116.mp3",149.11,153.19],"この薬は光が当たらない場所に保管してください。":["audio_1116.mp3",153.44,157.7],"賞味期限が切れたら、まず匂いを嗅いでみて、ダメなら捨てます。":["audio_1116.mp3",157.95,163.27],"料理はあまりしませんが、時々トマトパスタを作ります。":["audio_1116.mp3",163.52,168.04],"今日の夕食は好きなお店で羊のお肉を焼いて食べることにしました。":["audio_1116.mp3",168.29,173.95],"せいげん":["audio_1113.mp3",0.15,1.78],"この商品は購入の制限があります。":["audio_1113.mp3",2.03,6.27],"なんぼんまで":["audio_1113.mp3",6.52,8.35],"このお酒は一人何本まで買えますか？":["audio_1113.mp3",8.6,12.64],"おひとりさまさんこまで":["audio_1113.mp3",12.89,15.55],"「お一人様三個まで」と書いてあります。":["audio_1113.mp3",15.8,19.13],"こうにゅう、いくつまで":["audio_1113.mp3",19.38,22.4],"これはいくつまで買えますか？":["audio_1113.mp3",22.65,25.69],"かえるかずがきまっています":["audio_1113.mp3",25.94,28.99],"人気なので買える数が決まっています。":["audio_1113.mp3",29.24,33.05],"のため":["audio_1113.mp3",33.3,34.81],"人気商品のため、お一人様二本までです。":["audio_1113.mp3",35.06,39.39],"といわれたら":["audio_1113.mp3",39.64,41.66],"「一個まで」と言われたらちょっと悲しいです。":["audio_1113.mp3",41.91,46.16],"ひつようなのに":["audio_1113.mp3",46.41,48.49],"三個必要なのに、一個しか買えませんでした。":["audio_1113.mp3",48.74,52.93],"たのむ、たのまれる":["audio_1113.mp3",53.18,55.77],"友達に日本酒を頼まれました。":["audio_1113.mp3",56.02,59.48],"おみやげ、あげる":["audio_1113.mp3",59.73,62.35],"静岡でお土産を買って友達にあげました。":["audio_1113.mp3",62.6,66.99],"まっちゃ、りょくちゃ":["audio_1113.mp3",67.24,69.82],"静岡は緑茶や抹茶が有名です。":["audio_1113.mp3",70.07,73.9],"ためしてみる":["audio_1113.mp3",74.15,75.91],"まず一つだけ試してみたいです。":["audio_1113.mp3",76.16,79.19],"けしょうすい、すうりょう":["audio_1113.mp3",79.44,83.51],"この化粧水は数量に制限があります。":["audio_1113.mp3",83.76,87.97],"こうにゅう、せいげん":["audio_1113.mp3",88.22,91.43],"人気商品のため購入に制限があります。":["audio_1113.mp3",91.68,95.84],"なんぼん、なんこ":["audio_1113.mp3",96.09,99.31],"たのまれました":["audio_1113.mp3",99.56,101.47],"静岡は抹茶と緑茶が有名です。":["audio_1113.mp3",101.72,105.55],"ドラッグストア":["audio_1113.mp3",105.8,107.62],"日本のドラッグストアで買い物をしました。":["audio_1113.mp3",107.87,111.08],"人気があるお酒":["audio_1113.mp3",111.33,113.66],"すごく人気があるんだなと思います。":["audio_1113.mp3",113.91,117.15],"家に帰ります。":["audio_1113.mp3",117.4,119.43],"日本に行く時":["audio_1113.mp3",119.68,121.76],"友達に日本酒を頼まれたことがあります。":["audio_1113.mp3",122.01,125.43],"まず一つだけ試してみたいです。全部美味しかったです。":["audio_1113.mp3",125.68,130.96],"家に帰る。日本に行く。":["audio_1113.mp3",131.21,134.84],"友達に頼まれました。":["audio_1113.mp3",135.09,137.51],"一人何本まで買えますか？":["audio_1113.mp3",137.76,140.26],"買える数が決まっています。":["audio_1113.mp3",140.51,142.81],"すみません、これは一人いくつまで買えますか？":["audio_1113.mp3",143.06,146.81],"すみません、このお酒は一人何本まで買えますか？":["audio_1113.mp3",147.06,151.19],"人気があるお酒なので、買える数が決まっています。":["audio_1113.mp3",151.44,155.48],"三個必要なのに、一個までと言われたらちょっと悲しいです。":["audio_1113.mp3",155.73,160.71],"日本に行く時、友達に日本酒を頼まれたことがあります。":["audio_1113.mp3",160.96,165.69],"静岡で抹茶と緑茶を買って家に帰りました。重かったんですけど、楽しかったです。":["audio_1113.mp3",165.94,173.12],"じはんき":["audio_1214.mp3",0.15,1.86],"駅の前に自販機があります。":["audio_1214.mp3",2.11,5.61],"ボタンをおします":["audio_1214.mp3",5.86,8.04],"温かい飲み物を買いたいので、赤いボタンを押します。":["audio_1214.mp3",8.29,13.43],"コーヒー、ビール":["audio_1214.mp3",13.68,16.63],"朝はコーヒーを飲んで、夜はビールを飲みます。":["audio_1214.mp3",16.88,21.19],"あせがでる":["audio_1214.mp3",21.44,23.07],"暑い日は汗がたくさん出るので大変です。":["audio_1214.mp3",23.32,27.5],"よさそう":["audio_1214.mp3",27.75,29.24],"ハンドドリップコーヒーは匂いが良さそうです。":["audio_1214.mp3",29.49,33.57],"ときどき、おす":["audio_1214.mp3",33.82,36.16],"時々、自販機のボタンを押して飲み物を買います。":["audio_1214.mp3",36.41,41.16],"このボタンを押してください。":["audio_1214.mp3",42.9,45.31],"かんたん":["audio_1214.mp3",45.56,47.04],"ボタンの色を見れば簡単に選べます。":["audio_1214.mp3",47.29,50.96],"あたたかい、つめたい":["audio_1214.mp3",51.21,53.92],"赤いボタンは温かい飲み物で、青いボタンは冷たい飲み物です。":["audio_1214.mp3",54.17,60.31],"かんコーヒー":["audio_1214.mp3",60.56,62.4],"日本の缶コーヒーは甘くないものもあります。":["audio_1214.mp3",62.65,66.88],"おもいだせない":["audio_1214.mp3",67.13,68.93],"ボタンの色は思い出せません。":["audio_1214.mp3",69.18,72.17],"そそぐ":["audio_1214.mp3",72.42,73.91],"コーヒーの粉にお湯を注ぎます。":["audio_1214.mp3",74.16,77.49],"こおり":["audio_1214.mp3",77.74,79.14],"冷たいコーヒーは氷を入れて作ります。":["audio_1214.mp3",79.39,83.13],"はまる、きっかけ":["audio_1214.mp3",83.38,85.75],"お酒にはまったきっかけは何ですか？":["audio_1214.mp3",86.0,89.16],"ちゅうどく":["audio_1214.mp3",89.41,90.83],"お酒の中毒になりました。":["audio_1214.mp3",91.08,93.65],"あせがでる、しつない":["audio_1214.mp3",93.9,96.78],"冬は外は寒いのに、室内や電車の中は暑いです。":["audio_1214.mp3",97.03,102.29],"温かい方が好きです。":["audio_1214.mp3",102.54,104.81],"寒い日の方が好きです。":["audio_1214.mp3",105.06,107.32],"コンビニではビールだけ買います。":["audio_1214.mp3",107.57,110.5],"夏は冷たいコーヒーを飲みます。":["audio_1214.mp3",110.75,113.98],"寒い方が好きです。":["audio_1214.mp3",114.23,116.28],"冷たいものの方が好きです。":["audio_1214.mp3",116.53,119.15],"朝はコーヒーだけ飲みます。":["audio_1214.mp3",119.4,121.97],"匂いが良さそうですね。":["audio_1214.mp3",122.22,124.65],"粉にお湯を注ぎます。":["audio_1214.mp3",124.9,127.33],"思い出せません。":["audio_1214.mp3",127.58,129.41],"すみません、思い出せません。":["audio_1214.mp3",129.66,132.36],"コーヒーは温かい方が好きで、お酒は冷たい方が好きです。":["audio_1214.mp3",132.61,137.85],"朝ご飯は食べないで、家でハンドドリップコーヒーだけ飲みます。":["audio_1214.mp3",138.1,142.99],"冷たいコーヒーは氷を入れて作ります。匂いがとても良さそうです。":["audio_1214.mp3",143.24,149.07],"大学生の時に毎日飲んだのがきっかけで、お酒にはまりました。":["audio_1214.mp3",149.32,154.72],"暑い日は汗がたくさん出て大変なので、寒い日の方が好きです。":["audio_1214.mp3",154.97,160.26]};
-      const AUDIO_CACHE_VER = 'v3';
+      const AUDIO_SPRITES = {"今日も楽しく勉強しましょう！":["audio_1209.mp3",0.15,2.72],"こうしゃボタン":["audio_1209.mp3",2.97,4.69],"降りたい時は降車ボタンを押します。":["audio_1209.mp3",4.94,8.4],"つぎとまります":["audio_1209.mp3",8.65,10.79],"ボタンを押すと「次止まります」と表示されます。":["audio_1209.mp3",11.04,15.51],"どうすればいいですか":["audio_1209.mp3",15.76,18.08],"バスを降りたい時はどうすればいいですか？":["audio_1209.mp3",18.33,21.93],"にもつをおくる":["audio_1209.mp3",22.18,24.21],"荷物を送りたいのですが、どうすればいいですか？":["audio_1209.mp3",24.46,28.44],"ていりゅうじょ":["audio_1209.mp3",28.69,30.26],"次の停留所で降ります。":["audio_1209.mp3",30.51,32.94],"きんちょうする":["audio_1209.mp3",33.19,34.96],"初めてのバスでもあまり緊張しません。":["audio_1209.mp3",35.21,38.87],"おす":["audio_1214.mp3",41.41,42.65],"早めにボタンを押してください。":["audio_1209.mp3",40.55,43.01],"こまる":["audio_1209.mp3",43.26,44.6],"言葉がわからなくて困りました。":["audio_1209.mp3",44.85,47.85],"はらう、しはらう":["audio_1209.mp3",48.1,50.69],"お金は降りる時に払います。":["audio_1209.mp3",50.94,53.84],"けしきをみる":["audio_1209.mp3",54.09,55.89],"バスから外の景色を見るのが好きです。":["audio_1209.mp3",56.14,59.56],"あぶなくみえる":["audio_1209.mp3",59.81,61.71],"人が多くてちょっと危なく見えます。":["audio_1209.mp3",61.96,65.42],"にばいからさんばい":["audio_1209.mp3",65.67,67.75],"スイスの物価は韓国より二倍から三倍ぐらい高いです。":["audio_1209.mp3",68.0,73.19],"ばすてい":["audio_1209.mp3",73.44,74.96],"次のバス停で降りたいです。":["audio_1209.mp3",75.21,77.46],"この降車ボタンを押してください。":["audio_1209.mp3",77.71,80.93],"次の停留所で止まります。":["audio_1209.mp3",81.18,84.31],"カード":["audio_1209.mp3",84.56,85.92],"降りる時にもう一度カードをタッチします。":["audio_1209.mp3",86.17,90.46],"おす、おります":["audio_1209.mp3",90.71,93.19],"ボタンを押して、前のドアから降ります。":["audio_1209.mp3",93.44,97.37],"あぶなくみえます":["audio_1209.mp3",97.62,99.64],"人がたくさんいて、ちょっと危なく見えます。":["audio_1209.mp3",99.89,104.08],"食堂を予約したいです。":["audio_1209.mp3",104.33,107.13],"緊張はしません。":["audio_1209.mp3",107.38,109.63],"日本のバスも韓国と同じでした。":["audio_1209.mp3",109.88,113.53],"外国のバスに乗りたいです。":["audio_1209.mp3",113.78,116.5],"人がたくさんいますから。":["audio_1209.mp3",116.75,119.34],"危なく見えます。":["audio_1209.mp3",119.59,121.62],"韓国より二倍から三倍ぐらい高いです。":["audio_1209.mp3",121.87,126.25],"レストランを予約する。ホテルを予約する。":["audio_1209.mp3",126.5,130.92],"外国のバスに乗る。":["audio_1209.mp3",131.17,133.44],"人がたくさんいます。":["audio_1209.mp3",133.69,135.96],"降車ボタンがあります。":["audio_1209.mp3",136.21,138.65],"どうすればいいですか？":["audio_1209.mp3",138.9,141.18],"すみません、これはどうすればいいですか？":["audio_1209.mp3",141.43,145.22],"ICカードで払いました。":["audio_1209.mp3",145.47,148.08],"バスを降りたい時は、どうすればいいですか？":["audio_1209.mp3",148.33,152.21],"次の停留所で降りたいので、降車ボタンを押してください。":["audio_1209.mp3",152.46,157.39],"食堂を予約したいのですが、どうすればいいですか？":["audio_1209.mp3",157.64,162.21],"外国のバスに乗って、外の景色を見たいです。":["audio_1209.mp3",162.46,166.74],"人がたくさんいますから、ちょっと危なく見えます。":["audio_1209.mp3",166.99,171.23],"りょうがえき":["audio_1207.mp3",0.15,1.82],"バスの前に両替機があります。":["audio_1207.mp3",2.07,5.43],"せんえんさつ、ひゃくえんだま":["audio_1207.mp3",5.68,8.91],"千円札を百円玉に両替します。":["audio_1207.mp3",9.16,13.1],"くずす":["audio_1207.mp3",13.35,14.81],"すみません、千円札を崩していただけますか？":["audio_1207.mp3",15.06,19.17],"まとめて、まとめる":["audio_1207.mp3",19.42,22.48],"小銭をまとめて入れてください。":["audio_1207.mp3",22.73,25.38],"おつり":["audio_1207.mp3",25.63,26.99],"このバスはお釣りが出ません。":["audio_1207.mp3",27.24,30.18],"きっぷ、かいさつ":["audio_1207.mp3",30.43,33.42],"切符を買って改札を通ります。":["audio_1207.mp3",33.67,36.97],"ふえる":["audio_1216.mp3",43.62,44.88],"最近、カードが使えるお店が増えました。":["audio_1207.mp3",38.82,42.58],"むじん":["audio_1216.mp3",61.51,62.85],"韓国は無人のお店が多いです。":["audio_1207.mp3",44.37,47.73],"きのにおい、つちのにおい":["audio_1207.mp3",47.98,51.33],"雨の日の土の匂いが好きです。":["audio_1207.mp3",51.58,54.55],"でかける":["audio_1207.mp3",54.8,56.28],"雨が降ると出かけるのが不便です。":["audio_1207.mp3",56.53,60.03],"ふべん":["audio_1207.mp3",60.28,61.51],"傘を持つのはちょっと不便です。":["audio_1207.mp3",61.76,65.0],"ききたいこと":["audio_1207.mp3",65.25,66.95],"先生に聞きたいことがあります。":["audio_1207.mp3",67.2,69.93],"りょうがえ、りょうがえき":["audio_1207.mp3",70.18,73.4],"バスの前にある両替機で両替できます。":["audio_1207.mp3",73.65,77.45],"こぜに":["audio_1207.mp3",77.7,78.8],"小銭がないので、両替できますか？":["audio_1207.mp3",79.05,82.63],"せんえんさつ":["audio_1207.mp3",82.88,84.72],"千円札を百円玉に崩してください。":["audio_1207.mp3",84.97,88.88],"すくない":["audio_1207.mp3",89.13,90.6],"少ない金額でもカードが使えます。":["audio_1207.mp3",90.85,94.3],"きっぷ":["audio_1207.mp3",94.55,95.94],"機械に切符を入れてください。":["audio_1207.mp3",96.19,98.83],"くずす、まとめて":["audio_1207.mp3",99.08,102.25],"お札を崩して、小銭をまとめて入れます。":["audio_1207.mp3",102.5,106.2],"こちらは雨が降っていません。":["audio_1207.mp3",106.45,109.03],"少ない金額でもカードが使えるので、問題ないです。":["audio_1207.mp3",109.28,113.69],"小銭とカードを一緒に支払うことができますので。":["audio_1207.mp3",113.94,118.02],"雨が降ったら、家でゆっくり休みます。":["audio_1207.mp3",118.27,121.69],"出かけるのが少し不便です。":["audio_1207.mp3",121.94,124.57],"まだ予定はありません。家でゆっくり休みます。":["audio_1207.mp3",124.82,128.91],"カードで支払うことができます。":["audio_1207.mp3",129.16,131.74],"バスの中で両替することができます。":["audio_1207.mp3",131.99,135.42],"雨が降ったら、家にいます。":["audio_1207.mp3",135.67,138.36],"小銭がなかったら、両替します。":["audio_1207.mp3",138.61,141.66],"日本語で何と言いますか？":["audio_1207.mp3",141.91,144.59],"千円札を崩したいです。":["audio_1207.mp3",144.84,147.55],"千円札を百円玉に崩すことができますか？":["audio_1207.mp3",147.8,152.11],"小銭とカードを一緒に支払うことができます。":["audio_1207.mp3",152.36,156.14],"このバスはお釣りが出ないので、前もって両替してください。":["audio_1207.mp3",156.39,160.9],"最近、韓国には無人のお店がたくさん増えました。":["audio_1207.mp3",161.15,165.57],"雨が降ったら出かけるのが少し不便ですが、土の匂いは好きです。":["audio_1207.mp3",165.82,171.34],"週末はまだ予定がないので、家でゆっくり休みます。":["audio_1207.mp3",171.59,175.88],"すすむ":["audio_1202.mp3",0.15,1.64],"バスが進むと運賃が上がります。":["audio_1202.mp3",1.89,5.44],"すこしずつ":["audio_1202.mp3",5.69,7.38],"日本語が少しずつ上手になっています。":["audio_1202.mp3",7.63,11.09],"あがる":["audio_1202.mp3",11.34,12.64],"最近、ガソリン代が上がりました。":["audio_1202.mp3",12.89,16.21],"りょうがえ":["audio_1202.mp3",16.46,17.93],"降りる前に両替しておきます。":["audio_1202.mp3",18.18,20.99],"おさつ、こぜに":["audio_1202.mp3",21.24,23.76],"小銭がないのでお札を崩します。":["audio_1202.mp3",24.01,27.48],"でんこうけいじばん":["audio_1202.mp3",27.73,29.81],"前の電光掲示板で運賃を確認します。":["audio_1202.mp3",30.06,34.4],"つく、さがす":["audio_1202.mp3",34.65,37.01],"家に着いたら猫を探します。":["audio_1202.mp3",37.26,40.55],"なければいけない":["audio_1202.mp3",40.8,42.73],"自分で払わなければいけません。":["audio_1202.mp3",42.98,45.8],"うらやましい":["audio_1202.mp3",46.05,47.75],"交通費が出るなんて羨ましいです。":["audio_1202.mp3",48.0,51.59],"のりかえのわりびき":["audio_1202.mp3",51.84,54.01],"韓国には乗り換えの割引があります。":["audio_1202.mp3",54.26,57.86],"そのかわりに":["audio_1202.mp3",58.11,59.88],"交通費は出ませんが、その代わりにランチが安いです。":["audio_1202.mp3",60.13,64.73],"こうつうひをだしてくれる":["audio_1202.mp3",64.98,67.47],"会社が交通費を出してくれます。":["audio_1202.mp3",67.72,70.73],"ガソリンだい、ふたんになる":["audio_1202.mp3",70.98,73.89],"ガソリン代が上がって負担になります。":["audio_1202.mp3",74.14,77.89],"バスが進むと、料金が少しずつ上がります。":["audio_1202.mp3",78.14,82.51],"ふたん、ふだん":["audio_1202.mp3",82.76,85.02],"普段の交通費がちょっと負担になります。":["audio_1202.mp3",85.27,89.23],"はらわなければいけません":["audio_1202.mp3",89.48,91.88],"運転席の上に電光掲示板があります。":["audio_1202.mp3",92.13,96.26],"うんちんひょう、すすむ":["audio_1202.mp3",96.51,99.12],"バスが進むと、運賃表の金額が変わります。":["audio_1202.mp3",99.37,103.74],"払わなければいけません。":["audio_1202.mp3",103.99,106.31],"ICカードを使っていました。":["audio_1202.mp3",106.56,109.31],"交通費を出してくれる会社は少ないです。":["audio_1202.mp3",109.56,113.11],"無料ではないです。":["audio_1202.mp3",113.36,115.55],"猫を探します。":["audio_1202.mp3",115.8,117.84],"交通費を出してくれます。":["audio_1202.mp3",118.09,120.56],"無料じゃないです。":["audio_1202.mp3",120.81,122.84],"初めてじゃないです。":["audio_1202.mp3",123.09,125.21],"小銭に両替しなければいけません。":["audio_1202.mp3",125.46,128.53],"ガソリン代が上がりました。":["audio_1202.mp3",128.78,131.24],"その代わりに。":["audio_1202.mp3",131.49,133.27],"家に着いたら、まず猫を探します。":["audio_1202.mp3",133.52,137.1],"バスが進むと、運賃が少しずつ上がります。":["audio_1202.mp3",137.35,141.32],"無料ではないので、自分で払わなければいけません。":["audio_1202.mp3",141.57,145.8],"韓国には交通費を出してくれる会社が少ないです。":["audio_1202.mp3",146.05,150.59],"交通費は出ませんが、その代わりに乗り換えの割引があります。":["audio_1202.mp3",150.84,156.03],"最近、ガソリン代が上がってちょっと負担になります。":["audio_1202.mp3",156.28,160.68],"かざす":["audio_1130.mp3",0.15,1.73],"ICカードがある人はカードをかざしてください。":["audio_1130.mp3",1.98,6.68],"りょうきんひょう":["audio_1130.mp3",6.93,9.13],"バスの前に料金表がありました。":["audio_1130.mp3",9.38,13.24],"うんちん":["audio_1130.mp3",13.49,15.11],"運賃はどうやって払いますか？":["audio_1130.mp3",15.36,18.78],"じゅうたい":["audio_1130.mp3",19.03,20.65],"電車は渋滞が起こらないので好きです。":["audio_1130.mp3",20.9,25.14],"じかんどおりにくる":["audio_1130.mp3",25.39,27.82],"電車は時間通りに来ます。":["audio_1130.mp3",28.07,31.44],"くるまよい、よう":["audio_1130.mp3",31.69,34.59],"バスで動画を見ても酔わないです。":["audio_1130.mp3",34.84,38.37],"まえもって、チャージする":["audio_1130.mp3",38.62,42.2],"前もってお金をチャージする必要があります。":["audio_1130.mp3",42.45,46.96],"うんてんしゅさん":["audio_1130.mp3",47.21,49.16],"運転手さんに質問しましたか？":["audio_1130.mp3",49.41,52.82],"ふしぎですね":["audio_1130.mp3",53.07,54.96],"それは不思議ですね。":["audio_1130.mp3",55.21,57.55],"むりょうでのる":["audio_1130.mp3",57.8,59.85],"その時は無料で乗ることができるんですか？":["audio_1130.mp3",60.1,64.31],"うんがいいと":["audio_1130.mp3",64.56,66.51],"運がいいとそうなるんですね。":["audio_1130.mp3",66.76,69.9],"しる":["audio_1130.mp3",70.15,71.5],"どうやって乗り方を知りましたか？":["audio_1130.mp3",71.75,74.99],"けんさくする":["audio_1130.mp3",75.24,77.13],"Googleマップで検索しました。":["audio_1130.mp3",77.38,80.51],"かんけいなく":["audio_1130.mp3",80.76,82.84],"平日も週末も関係なく仕事をします。":["audio_1130.mp3",83.09,87.46],"ときどき":["audio_1130.mp3",87.71,89.33],"運転手さんが時々そのまま乗せてくれます。":["audio_1130.mp3",89.58,93.76],"バス、カード":["audio_1130.mp3",94.01,96.6],"バスに乗る時、ICカードをかざします。":["audio_1130.mp3",96.85,100.91],"せいりけん":["audio_1130.mp3",101.16,102.81],"整理券を取らないでカードをタッチしてください。":["audio_1130.mp3",103.06,107.69],"じかんどおりに":["audio_1130.mp3",107.94,110.04],"電車は渋滞がないので時間通りに来ます。":["audio_1130.mp3",110.29,114.87],"しゅうまつ、こうたいきんむ":["audio_1130.mp3",115.12,118.37],"交代勤務なので、平日も週末も関係なく働きます。":["audio_1130.mp3",118.62,124.84],"ちょっと寒かったですけど、楽しかったです。":["audio_1130.mp3",125.09,128.87],"バーベキューも美味しかったです。":["audio_1130.mp3",129.12,131.95],"一ヶ月に二回ぐらい行きます。":["audio_1130.mp3",132.2,135.37],"整理券を取らないで、カードをタッチしてください。":["audio_1130.mp3",135.62,139.98],"韓国ではたいてい前から乗ります。":["audio_1130.mp3",140.23,143.88],"たぶん、どこの地域でも前から乗ります。":["audio_1130.mp3",144.13,148.01],"バスより電車の方が好きです。":["audio_1130.mp3",148.26,151.04],"渋滞が起こらないので、時間通りに来ます。":["audio_1130.mp3",151.29,155.38],"普段は車を運転するので、バスにはあまり乗らないです。":["audio_1130.mp3",155.63,160.76],"Googleマップがあれば大丈夫です。":["audio_1130.mp3",161.01,163.95],"乗り方はChatGPTに聞きました。すごく便利です。":["audio_1130.mp3",164.2,169.69],"私は交代勤務なので、平日も週末も関係なく仕事をします。":["audio_1130.mp3",169.94,176.55],"車を運転する。整理券を取る。":["audio_1130.mp3",176.8,181.0],"車で移動する。ICカードで払う。":["audio_1130.mp3",181.25,185.75],"ChatGPTに聞く。一ヶ月に二回。":["audio_1130.mp3",186.0,190.68],"月に二回ぐらい行きます。":["audio_1130.mp3",190.93,193.62],"交代勤務なので、休みが違います。":["audio_1130.mp3",193.87,197.69],"どういう意味ですか？":["audio_1130.mp3",200.88,202.97],"電車の方が好きです。":["audio_1130.mp3",203.22,205.42],"時間通りに来ます。":["audio_1130.mp3",205.67,207.86],"たいてい前から乗ります。":["audio_1130.mp3",208.11,210.51],"キャンプはちょっと寒かったですけど、楽しかったです。一ヶ月に二回ぐらい行きます。":["audio_1130.mp3",210.76,217.68],"整理券を取らないで、ICカードをかざしてください。":["audio_1130.mp3",217.93,222.31],"電車は渋滞が起こらず時間通りに来るので、バスより電車の方が好きです。":["audio_1130.mp3",222.56,230.58],"普段は車を運転するので、バスにはあまり乗りません。":["audio_1130.mp3",230.83,236.36],"バスで動画を見ても、車酔いをしないです。":["audio_1130.mp3",236.61,240.89],"交代勤務なので、平日も週末も関係なく仕事をします。":["audio_1130.mp3",241.14,247.5],"バスてい、じこくひょう":["audio_1127.mp3",0.15,3.34],"バス停の時刻表を見ます。":["audio_1127.mp3",3.59,6.59],"どにちしゅく、しゅくじつ":["audio_1127.mp3",6.84,9.78],"平日と土日祝で時間が変わります。":["audio_1127.mp3",10.03,14.19],"うまくのれる":["audio_1127.mp3",14.44,16.19],"日本のバスにうまく乗れましたか？":["audio_1127.mp3",16.44,19.84],"のれますか":["audio_1127.mp3",20.09,21.72],"京都駅行きのバスはここから乗れますか？":["audio_1127.mp3",21.97,25.82],"かわる":["audio_1127.mp3",26.07,27.41],"曜日によって時刻表が変わります。":["audio_1127.mp3",27.66,31.03],"まちじかん":["audio_1127.mp3",31.28,32.91],"電光掲示板で待ち時間がわかります。":["audio_1127.mp3",33.16,36.97],"おくれる":["audio_1127.mp3",37.22,38.67],"雨の日はバスが遅れることがあります。":["audio_1127.mp3",38.92,42.58],"やくだつ":["audio_1127.mp3",42.83,44.38],"このアプリは旅行の時にとても役立ちます。":["audio_1127.mp3",44.63,49.02],"おおにんずう":["audio_1127.mp3",49.27,50.97],"大人数ではなく、妻と二人で行きます。":["audio_1127.mp3",51.22,55.12],"とまる":["audio_1127.mp3",55.37,56.68],"キャンプ場に一泊泊まります。":["audio_1127.mp3",56.93,59.94],"なれている":["audio_1127.mp3",60.19,61.72],"よく行くキャンプ場なので慣れています。":["audio_1127.mp3",61.97,65.33],"ざいりょうをかっていく":["audio_1127.mp3",65.58,67.91],"スーパーでバーベキューの材料を買っていきます。":["audio_1127.mp3",68.16,72.14],"おゆをわかす":["audio_1127.mp3",72.39,74.19],"朝、バーナーでお湯を沸かしてドリップコーヒーをいれます。":["audio_1127.mp3",74.44,79.46],"つま、コーヒー":["audio_1127.mp3",79.71,83.39],"朝、妻と二人でドリップコーヒーを飲みます。":["audio_1127.mp3",83.64,88.29],"日本の音楽も時々聞きます。":["audio_1127.mp3",90.51,93.94],"じこくひょう":["audio_1127.mp3",94.19,96.12],"バス停の時刻表を見てください。":["audio_1127.mp3",96.37,99.48],"つかいます":["audio_1127.mp3",99.73,101.55],"電車と地下鉄をよく使います。":["audio_1127.mp3",101.8,105.09],"ききます":["audio_1127.mp3",105.34,106.95],"バスを待つ時は音楽を聞きます。":["audio_1127.mp3",107.2,110.61],"京都駅行きのバス":["audio_1127.mp3",110.86,113.52],"ここから乗れますか？":["audio_1127.mp3",113.77,115.88],"会社に行く時は、地下鉄に乗ります。":["audio_1127.mp3",116.13,119.74],"地下鉄に乗ります。":["audio_1127.mp3",119.99,122.23],"妻と二人で行きます。":["audio_1127.mp3",122.48,124.85],"会社に行く。キャンプ場に行く。":["audio_1127.mp3",127.5,131.27],"地下鉄に乗る。バスに乗る。":["audio_1127.mp3",131.52,134.95],"うまく乗れました。":["audio_1127.mp3",135.2,137.06],"すみません、このバスはここから乗れますか？":["audio_1127.mp3",137.31,141.35],"すみません、京都駅行きのバスはここから乗れますか？":["audio_1127.mp3",141.6,146.36],"平日と土日祝でバスの時刻表が変わります。":["audio_1127.mp3",146.61,151.12],"会社に行く時は、普段地下鉄に乗ります。":["audio_1127.mp3",151.37,155.41],"今週末、妻と二人でキャンプ場に一泊泊まりに行きます。":["audio_1127.mp3",155.66,161.22],"よく行くキャンプ場なので、初めてじゃないし慣れています。":["audio_1127.mp3",161.47,166.23],"材料を買っていって、朝はお湯を沸かしてドリップコーヒーをいれます。":["audio_1127.mp3",166.48,172.19],"めぐすり":["audio_1116.mp3",0.15,1.68],"この目薬はどのぐらい持ちますか？":["audio_1116.mp3",1.93,5.33],"みかいふう":["audio_1116.mp3",5.58,7.31],"未開封なら長く持ちます。":["audio_1116.mp3",7.56,10.46],"ながくもつ":["audio_1116.mp3",10.71,12.53],"冷蔵庫に入れると長く持ちます。":["audio_1116.mp3",12.78,15.96],"しょうみきげん、しようきげん":["audio_1116.mp3",16.21,19.1],"使用期限が切れた薬は捨てます。":["audio_1116.mp3",19.35,22.72],"しつおんほぞん、ほかん":["audio_1116.mp3",22.97,25.83],"これは室温保存で大丈夫ですか？":["audio_1116.mp3",26.08,29.65],"ひかりがあたらないばしょ":["audio_1116.mp3",29.9,32.34],"光が当たらない場所に保管してください。":["audio_1116.mp3",32.59,36.09],"においをかぐ、すてる":["audio_1116.mp3",36.34,39.06],"まず匂いを嗅いでみて、ダメなら捨てます。":["audio_1116.mp3",39.31,43.5],"さつまいも、やきいも":["audio_1116.mp3",43.75,46.51],"冬は温かい焼き芋が美味しいです。":["audio_1116.mp3",46.76,50.42],"とくいなりょうり":["audio_1116.mp3",50.67,52.57],"得意な料理はトマトパスタです。":["audio_1116.mp3",52.82,55.98],"ひつじのおにく、やいてたべる":["audio_1116.mp3",56.23,59.72],"今日の夕食は羊のお肉を焼いて食べます。":["audio_1116.mp3",59.97,64.02],"こうしんりょう、スパイス":["audio_1116.mp3",64.27,67.11],"スパイスをつけて食べると美味しいです。":["audio_1116.mp3",67.36,70.62],"たかいイメージがある":["audio_1116.mp3",70.87,73.17],"羊のお肉はちょっと高いイメージがあります。":["audio_1116.mp3",73.42,77.51],"ことにした":["audio_1116.mp3",77.76,79.4],"今夜は外食することにしました。":["audio_1116.mp3",79.65,82.78],"あけたら":["audio_1116.mp3",83.03,84.51],"開けたら早く使いましょう。":["audio_1116.mp3",84.76,87.75],"みかいふう、しょうみきげん":["audio_1116.mp3",88.0,90.85],"未開封なら長く持ちますが、賞味期限を確認します。":["audio_1116.mp3",91.1,96.01],"においをかいでみる":["audio_1116.mp3",96.26,98.35],"期限が切れたら、まず匂いを嗅いでみます。":["audio_1116.mp3",98.6,102.59],"つくります、つかいます":["audio_1116.mp3",102.84,105.63],"最近、家でトマトパスタを作ります。":["audio_1116.mp3",105.88,109.5],"秋はさつまいもの焼き芋が好きです。":["audio_1116.mp3",109.75,113.34],"買ってから時間が経った薬":["audio_1116.mp3",113.59,116.39],"さつまいも":["audio_1116.mp3",116.64,118.28],"光が当たらない場所に保管します。":["audio_1116.mp3",118.53,121.61],"最近パスタを作ります。":["audio_1116.mp3",121.86,124.38],"料理はあまりしませんが、時々します。":["audio_1116.mp3",124.63,128.12],"野菜でした。":["audio_1116.mp3",128.37,130.0],"好きなお店だからです。":["audio_1116.mp3",130.25,132.43],"パスタを作ります。":["audio_1116.mp3",132.68,134.61],"スパイスを使います。":["audio_1116.mp3",134.86,136.97],"冷蔵庫に保存します。":["audio_1116.mp3",137.22,139.52],"久しぶりに食べたかったからです。":["audio_1116.mp3",139.77,142.47],"今日は外食することにしました。":["audio_1116.mp3",142.72,145.48],"これはどこに保管すればいいですか？":["audio_1116.mp3",145.73,148.86],"この目薬は未開封ならどのぐらい持ちますか？":["audio_1116.mp3",149.11,153.19],"この薬は光が当たらない場所に保管してください。":["audio_1116.mp3",153.44,157.7],"賞味期限が切れたら、まず匂いを嗅いでみて、ダメなら捨てます。":["audio_1116.mp3",157.95,163.27],"料理はあまりしませんが、時々トマトパスタを作ります。":["audio_1116.mp3",163.52,168.04],"今日の夕食は好きなお店で羊のお肉を焼いて食べることにしました。":["audio_1116.mp3",168.29,173.95],"せいげん":["audio_1113.mp3",0.15,1.78],"この商品は購入の制限があります。":["audio_1113.mp3",2.03,6.27],"なんぼんまで":["audio_1113.mp3",6.52,8.35],"このお酒は一人何本まで買えますか？":["audio_1113.mp3",8.6,12.64],"おひとりさまさんこまで":["audio_1113.mp3",12.89,15.55],"「お一人様三個まで」と書いてあります。":["audio_1113.mp3",15.8,19.13],"こうにゅう、いくつまで":["audio_1113.mp3",19.38,22.4],"これはいくつまで買えますか？":["audio_1113.mp3",22.65,25.69],"かえるかずがきまっています":["audio_1113.mp3",25.94,28.99],"人気なので買える数が決まっています。":["audio_1113.mp3",29.24,33.05],"のため":["audio_1113.mp3",33.3,34.81],"人気商品のため、お一人様二本までです。":["audio_1113.mp3",35.06,39.39],"といわれたら":["audio_1113.mp3",39.64,41.66],"「一個まで」と言われたらちょっと悲しいです。":["audio_1113.mp3",41.91,46.16],"ひつようなのに":["audio_1113.mp3",46.41,48.49],"三個必要なのに、一個しか買えませんでした。":["audio_1113.mp3",48.74,52.93],"たのむ、たのまれる":["audio_1113.mp3",53.18,55.77],"友達に日本酒を頼まれました。":["audio_1113.mp3",56.02,59.48],"おみやげ、あげる":["audio_1113.mp3",59.73,62.35],"静岡でお土産を買って友達にあげました。":["audio_1113.mp3",62.6,66.99],"まっちゃ、りょくちゃ":["audio_1113.mp3",67.24,69.82],"静岡は緑茶や抹茶が有名です。":["audio_1113.mp3",70.07,73.9],"ためしてみる":["audio_1113.mp3",74.15,75.91],"まず一つだけ試してみたいです。":["audio_1113.mp3",76.16,79.19],"けしょうすい、すうりょう":["audio_1113.mp3",79.44,83.51],"この化粧水は数量に制限があります。":["audio_1113.mp3",83.76,87.97],"こうにゅう、せいげん":["audio_1113.mp3",88.22,91.43],"人気商品のため購入に制限があります。":["audio_1113.mp3",91.68,95.84],"なんぼん、なんこ":["audio_1113.mp3",96.09,99.31],"たのまれました":["audio_1113.mp3",99.56,101.47],"静岡は抹茶と緑茶が有名です。":["audio_1113.mp3",101.72,105.55],"ドラッグストア":["audio_1113.mp3",105.8,107.62],"日本のドラッグストアで買い物をしました。":["audio_1113.mp3",107.87,111.08],"人気があるお酒":["audio_1113.mp3",111.33,113.66],"すごく人気があるんだなと思います。":["audio_1113.mp3",113.91,117.15],"家に帰ります。":["audio_1113.mp3",117.4,119.43],"日本に行く時":["audio_1113.mp3",119.68,121.76],"友達に日本酒を頼まれたことがあります。":["audio_1113.mp3",122.01,125.43],"まず一つだけ試してみたいです。全部美味しかったです。":["audio_1113.mp3",125.68,130.96],"家に帰る。日本に行く。":["audio_1113.mp3",131.21,134.84],"友達に頼まれました。":["audio_1113.mp3",135.09,137.51],"一人何本まで買えますか？":["audio_1113.mp3",137.76,140.26],"買える数が決まっています。":["audio_1113.mp3",140.51,142.81],"すみません、これは一人いくつまで買えますか？":["audio_1113.mp3",143.06,146.81],"すみません、このお酒は一人何本まで買えますか？":["audio_1113.mp3",147.06,151.19],"人気があるお酒なので、買える数が決まっています。":["audio_1113.mp3",151.44,155.48],"三個必要なのに、一個までと言われたらちょっと悲しいです。":["audio_1113.mp3",155.73,160.71],"日本に行く時、友達に日本酒を頼まれたことがあります。":["audio_1113.mp3",160.96,165.69],"静岡で抹茶と緑茶を買って家に帰りました。重かったんですけど、楽しかったです。":["audio_1113.mp3",165.94,173.12],"じはんき":["audio_1216.mp3",0.15,1.7],"駅の前に自販機があります。":["audio_1214.mp3",2.11,5.61],"ボタンをおします":["audio_1214.mp3",5.86,8.04],"温かい飲み物を買いたいので、赤いボタンを押します。":["audio_1214.mp3",8.29,13.43],"コーヒー、ビール":["audio_1214.mp3",13.68,16.63],"朝はコーヒーを飲んで、夜はビールを飲みます。":["audio_1214.mp3",16.88,21.19],"あせがでる":["audio_1218.mp3",31.05,32.59],"暑い日は汗がたくさん出るので大変です。":["audio_1214.mp3",23.32,27.5],"よさそう":["audio_1214.mp3",27.75,29.24],"ハンドドリップコーヒーは匂いが良さそうです。":["audio_1214.mp3",29.49,33.57],"ときどき、おす":["audio_1214.mp3",33.82,36.16],"時々、自販機のボタンを押して飲み物を買います。":["audio_1214.mp3",36.41,41.16],"このボタンを押してください。":["audio_1214.mp3",42.9,45.31],"かんたん":["audio_1214.mp3",45.56,47.04],"ボタンの色を見れば簡単に選べます。":["audio_1214.mp3",47.29,50.96],"あたたかい、つめたい":["audio_1214.mp3",51.21,53.92],"赤いボタンは温かい飲み物で、青いボタンは冷たい飲み物です。":["audio_1214.mp3",54.17,60.31],"かんコーヒー":["audio_1214.mp3",60.56,62.4],"日本の缶コーヒーは甘くないものもあります。":["audio_1214.mp3",62.65,66.88],"おもいだせない":["audio_1214.mp3",67.13,68.93],"ボタンの色は思い出せません。":["audio_1214.mp3",69.18,72.17],"そそぐ":["audio_1214.mp3",72.42,73.91],"コーヒーの粉にお湯を注ぎます。":["audio_1214.mp3",74.16,77.49],"こおり":["audio_1214.mp3",77.74,79.14],"冷たいコーヒーは氷を入れて作ります。":["audio_1214.mp3",79.39,83.13],"はまる、きっかけ":["audio_1214.mp3",83.38,85.75],"お酒にはまったきっかけは何ですか？":["audio_1214.mp3",86.0,89.16],"ちゅうどく":["audio_1214.mp3",89.41,90.83],"お酒の中毒になりました。":["audio_1214.mp3",91.08,93.65],"あせがでる、しつない":["audio_1214.mp3",93.9,96.78],"冬は外は寒いのに、室内や電車の中は暑いです。":["audio_1214.mp3",97.03,102.29],"温かい方が好きです。":["audio_1214.mp3",102.54,104.81],"寒い日の方が好きです。":["audio_1218.mp3",79.73,82.36],"コンビニではビールだけ買います。":["audio_1214.mp3",107.57,110.5],"夏は冷たいコーヒーを飲みます。":["audio_1214.mp3",110.75,113.98],"寒い方が好きです。":["audio_1214.mp3",114.23,116.28],"冷たいものの方が好きです。":["audio_1214.mp3",116.53,119.15],"朝はコーヒーだけ飲みます。":["audio_1214.mp3",119.4,121.97],"匂いが良さそうですね。":["audio_1214.mp3",122.22,124.65],"粉にお湯を注ぎます。":["audio_1214.mp3",124.9,127.33],"思い出せません。":["audio_1214.mp3",127.58,129.41],"すみません、思い出せません。":["audio_1214.mp3",129.66,132.36],"コーヒーは温かい方が好きで、お酒は冷たい方が好きです。":["audio_1214.mp3",132.61,137.85],"朝ご飯は食べないで、家でハンドドリップコーヒーだけ飲みます。":["audio_1214.mp3",138.1,142.99],"冷たいコーヒーは氷を入れて作ります。匂いがとても良さそうです。":["audio_1214.mp3",143.24,149.07],"大学生の時に毎日飲んだのがきっかけで、お酒にはまりました。":["audio_1214.mp3",149.32,154.72],"暑い日は汗がたくさん出て大変なので、寒い日の方が好きです。":["audio_1214.mp3",154.97,160.26],"この自販機の使い方が分かりません。":["audio_1216.mp3",1.95,5.38],"えきしょうがめん":["audio_1216.mp3",5.63,7.36],"これはデジタル液晶画面の自販機ですよ。":["audio_1216.mp3",7.61,11.32],"でんしマネー、げんきん":["audio_1216.mp3",11.57,14.25],"現金もいいですが、電子マネーが便利ですよ。":["audio_1216.mp3",14.5,18.54],"よみとりき、タッチ":["audio_1216.mp3",18.79,21.47],"この読み取り機にカードをタッチしてください。":["audio_1216.mp3",21.72,25.48],"かえました、つかいかた":["audio_1216.mp3",25.73,28.67],"ピッと音がしました。買えましたか？":["audio_1216.mp3",28.92,32.28],"ふたつとも、ふたりとも":["audio_1216.mp3",32.53,35.55],"お茶とコーヒー、二つとも好きです。":["audio_1216.mp3",35.8,39.03],"おと":["audio_1216.mp3",39.28,40.46],"ピッと音がしたら買えましたよ。":["audio_1216.mp3",40.71,43.37],"日本にもタッチスクリーンの自販機が増えています。":["audio_1216.mp3",45.13,48.9],"らく":["audio_1216.mp3",49.15,50.4],"お釣りが出ないからすごく楽ですね。":["audio_1216.mp3",50.65,53.61],"パジャマはとても楽です。":["audio_1216.mp3",53.86,56.24],"ホーム":["audio_1216.mp3",56.49,57.75],"駅のホームに自販機がたくさんあります。":["audio_1216.mp3",58.0,61.26],"山手線のホームには無人のコンビニがあります。":["audio_1216.mp3",63.1,67.21],"じゅうよう":["audio_1216.mp3",67.46,68.71],"クレジットカードが使えることが重要です。":["audio_1216.mp3",68.96,72.63],"ふしぎ":["audio_1216.mp3",72.88,74.19],"無人のコンビニはとても不思議ですね。":["audio_1216.mp3",74.44,77.89],"自販機が近くにないので、飲み物はあまり買いません。":["audio_1216.mp3",78.14,82.73],"お父さんとお母さん、二人とも好きです。":["audio_1216.mp3",82.98,86.3],"クレジットカードが使える機械は全部便利です。":["audio_1216.mp3",86.55,90.35],"スーパーのレジは店員さんがいます。":["audio_1216.mp3",90.6,93.67],"問題がなかったです。":["audio_1216.mp3",93.92,95.94],"日本にワンプラスワンがないことを知りませんでした。":["audio_1216.mp3",96.19,100.34],"このアプリの使い方が分かりません。":["audio_1216.mp3",100.59,103.63],"画面をタッチしてください。":["audio_1216.mp3",103.88,106.07],"現金も使えますが、電子マネーの方が楽ですよ。":["audio_1216.mp3",106.32,110.45],"普段は駅で何も買いません。":["audio_1216.mp3",110.7,113.23],"すみません、この自販機の使い方が分かりません。":["audio_1216.mp3",113.48,117.62],"ボタンがないので、画面をタッチしてください。":["audio_1216.mp3",117.87,121.28],"現金も使えますが、電子マネーの方が楽です。":["audio_1216.mp3",121.53,125.48],"お釣りが出ないのでとても簡単で楽ですね。":["audio_1216.mp3",125.73,129.45],"お茶とコーヒーは二つとも好きです。":["audio_1216.mp3",129.7,132.63],"スーパーのレジは店員さんがいるので問題がなかったです。":["audio_1216.mp3",132.88,137.12],"自販機が使えなかったら、コンビニやスーパーに行きます。":["audio_1216.mp3",137.37,141.53],"二個ともください。":["audio_1216.mp3",141.78,143.26],"とうにゅうぐち":["audio_1218.mp3",0.15,2.02],"コイン投入口はここですね。":["audio_1218.mp3",2.27,5.24],"うりきれ、しなぎれ":["audio_1218.mp3",5.49,8.36],"アイスのところに売り切れと書いてあります。":["audio_1218.mp3",8.61,12.17],"あつい、やけど":["audio_1218.mp3",12.42,14.89],"熱いですから、火傷しないように気をつけてください。":["audio_1218.mp3",15.14,19.11],"おやつ、わりびき":["audio_1218.mp3",19.36,22.18],"おやつはアイスクリームが好きです。":["audio_1218.mp3",22.43,24.95],"かきごおり":["audio_1218.mp3",25.2,26.81],"日本のかき氷はまだ食べたことがないです。":["audio_1218.mp3",27.06,30.8],"暑い日は汗がたくさん出るから大変です。":["audio_1218.mp3",32.84,36.69],"アイス":["audio_1218.mp3",36.94,38.3],"アイスの自販機がありますよ。":["audio_1218.mp3",38.55,40.95],"サービスエリア":["audio_1218.mp3",41.2,43.02],"高速道路のサービスエリアにホットスナックの自販機があります。":["audio_1218.mp3",43.27,48.06],"かんばん、えいぎょうちゅう":["audio_1218.mp3",48.31,51.31],"看板に営業中と書いてあります。":["audio_1218.mp3",51.56,54.89],"すべりやすい":["audio_1218.mp3",55.14,56.9],"雨で滑りやすいですから気をつけてください。":["audio_1218.mp3",57.15,60.7],"ひょうじされています":["audio_1218.mp3",60.95,62.96],"アイスのところに売り切れと表示されています。":["audio_1218.mp3",63.21,66.93],"やけどする":["audio_1218.mp3",67.18,68.82],"熱いので火傷しないように気をつけてください。":["audio_1218.mp3",69.07,72.5],"ならぶ":["audio_1218.mp3",72.75,74.17],"夏は人気なので、かき氷のお店は並びます。":["audio_1218.mp3",74.42,79.48],"その時は他のものを買います。":["audio_1218.mp3",82.61,86.14],"ハーゲンダッツは韓国より日本の方が安いです。":["audio_1218.mp3",86.39,91.48],"割引と書いてあります。":["audio_1218.mp3",91.73,94.56],"寒い日でもアイスクリームを食べます。":["audio_1218.mp3",94.81,98.42],"アイスをよく食べますが、ホットスナックも時々食べます。":["audio_1218.mp3",98.67,103.75],"氷を削ってシロップをかけて食べます。":["audio_1218.mp3",104.0,108.15],"百円玉を二つ入れました。":["audio_1218.mp3",108.4,111.61],"ホットスナックはまだありますよ。":["audio_1218.mp3",111.86,114.7],"アイスのところに売り切れと書いてあります。残念ですね。":["audio_1218.mp3",114.95,120.82],"コイン投入口に百円玉を二つ入れて、ボタンを押します。":["audio_1218.mp3",121.07,127.15],"雨で滑りやすいので気をつけてください。":["audio_1218.mp3",127.4,131.14],"暑い日は汗がたくさん出るから、寒い日の方が好きです。":["audio_1218.mp3",131.39,136.77],"買いたいものが売り切れの時は、他の味を買います。":["audio_1218.mp3",137.02,142.18],"おでんの自販機を見たことがありますが、食べたことはないです。":["audio_1218.mp3",142.43,147.69],"夏は人気なので有名なお店は並びます。":["audio_1218.mp3",147.94,152.39],"熱いので気をつけてくださいね。":["audio_1218.mp3",152.64,155.37]};
+      const AUDIO_CACHE_VER = 'v4';
       let jaVoice = null;
       let jaVoices = [];
       let activeSpeakBtn = null;
